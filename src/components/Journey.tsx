@@ -12,7 +12,7 @@ const milestones = [
     recruiterDescription: [
       "M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027)",
       "Concentration: Finance and Operations",
-      "Interests include ML Systems, AI Reliability, LLM Evaluation and agent systems",
+      "Coursework: NLP, Machine Learning, AI for OR and FE, Agentic AI",
     ],
     year: "Aug 2026 – Dec 2027",
     active: true,

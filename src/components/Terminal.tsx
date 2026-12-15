@@ -72,7 +72,7 @@ export default function TerminalComponent() {
       case "about":
         out = (
           <p className="text-xs font-mono text-[var(--on-surface-variant)] leading-relaxed">
-            Software engineer with four years on backend services for CashPro Search at Bank of America. Now doing an M.S. in Artificial Intelligence at Columbia (Dec 2027). Working on LLM agents, tool-calling models, forecasting and LLM evaluation.
+            Software engineer with four years on backend services for CashPro Search at Bank of America. Now doing an M.S. in Artificial Intelligence at Columbia (Dec 2027). Working on LLM agents, tool-calling models and forecasting.
           </p>
         );
         break;

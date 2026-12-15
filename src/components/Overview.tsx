@@ -14,13 +14,13 @@ const tenets = [
   {
     num: "01",
     title: "Reliability Over Hype",
-    description: "Evaluating model behavior token by token. Catching failure modes during generation, not after user delivery.",
+    description: "Catching failures before users do: a fact checker that traces an agent's numbers back to source data, and red-team tests for its guardrails.",
     icon: <Cpu size={22} className="text-[var(--primary)]" />,
   },
   {
     num: "02",
-    title: "Deterministic Governance",
-    description: "Building policy controllers, CI gates, and business-loss promotion metrics that prevent silent model degradation.",
+    title: "Honest Validation",
+    description: "Time-ordered validation, so a forecast is only judged on months it never trained on, and simple baselines every model has to beat.",
     icon: <ShieldCheck size={22} className="text-[var(--on-surface)]" />,
   },
   {
@@ -31,8 +31,8 @@ const tenets = [
   },
   {
     num: "04",
-    title: "Continuous Adaptation",
-    description: "Integrating real-time PSI & KL drift detection with shadow deployment to evaluate recovery before promotion.",
+    title: "Small Models, Real Tools",
+    description: "Fine-tuning 0.5B and 1.5B models to call tools, and measuring what they forget along the way.",
     icon: <GitBranch size={22} className="text-[var(--on-surface)]" />,
   },
 ];

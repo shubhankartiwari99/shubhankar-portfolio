@@ -55,7 +55,8 @@ export default function About() {
                   <li>Recognized as Subject Matter Expert (SME) for critical backend services, serving as the cross-team escalation point for production incidents and architecture decisions</li>
                   <li>Named inventor on a pending Bank of America patent application (2026) in AI for financial services</li>
                   <li>Kaggle Notebooks Expert (Rank #2,441 / 59,663) with certifications in ML, Deep Learning &amp; Computer Vision</li>
-                  <li>Built AI reliability and LLM evaluation systems independently: entropy-aware routing, behavioral regression detection, and model governance pipelines</li>
+                  <li>Columbia projects: tool-calling fine-tuning of small Qwen2.5 models, two agents for a multi-agent investment committee, NYC taxi demand forecasting, EV charging price forecasting</li>
+                  <li>Earlier personal projects: an LLM evaluation platform and a drift-aware fraud detection pipeline</li>
                   <li>M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027, Concentration in Finance &amp; Operations)</li>
                 </ul>
               </div>
@@ -68,10 +69,10 @@ export default function About() {
                   I spent four years at Bank of America building and maintaining backend services for CashPro Search, part of the bank&apos;s digital banking platform for corporate clients. That taught me a lot about the trade-offs in designing software that has to keep evolving without falling over. I picked up multiple Global Recognition Awards along the way and got involved in AI initiatives within the org.
                 </p>
                 <p>
-                  I bring that same systems thinking to AI. Over the past year, I&apos;ve been building LLM evaluation tools, reliability frameworks, and model governance pipelines, while getting deeper into Python, PyTorch, and Transformers.
+                  I bring that same systems thinking to AI. Before Columbia I learned the ML side on my own projects: an LLM evaluation platform, a drift-aware fraud pipeline and Kaggle notebooks.
                 </p>
                 <p>
-                  Now I&apos;m at Columbia doing an M.S. in Artificial Intelligence (Finance &amp; Operations concentration).
+                  Now I&apos;m at Columbia doing an M.S. in Artificial Intelligence (Finance &amp; Operations concentration). This semester that meant team projects: fine-tuning small models to call tools, building agents for an AI investment committee, and forecasting NYC taxi demand and electricity prices.
                 </p>
               </div>
             )}

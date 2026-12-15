@@ -36,7 +36,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Shubhankar Tiwari | M.S. AI at Columbia · Software Engineer",
   description:
-    "Software Engineer with 4+ years of enterprise backend experience. M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027). Building AI Reliability, ML Systems, and LLM Evaluation infrastructure. Kaggle Notebooks Expert (#2,441).",
+    "Software Engineer with 4+ years of enterprise backend experience. M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027). Working on LLM agents, tool-calling models and forecasting. Kaggle Notebooks Expert (#2,441).",
   metadataBase: new URL("https://shubhankar-tiwari.vercel.app"),
   alternates: {
     types: {
@@ -44,18 +44,18 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Shubhankar Tiwari · Software Engineer · AI Reliability · ML Systems",
+    title: "Shubhankar Tiwari · Software Engineer · M.S. AI at Columbia",
     description:
-      "Software Engineer with 4+ years enterprise backend experience · M.S. in AI at Columbia University. Building AI Reliability, ML Systems, and LLM Evaluation infrastructure.",
+      "Software Engineer with 4+ years enterprise backend experience · M.S. in AI at Columbia University. Working on LLM agents, tool-calling models and forecasting.",
     url: "https://shubhankar-tiwari.vercel.app",
     siteName: "Shubhankar Tiwari",
-    images: [{ url: "https://shubhankar-tiwari.vercel.app/og_final.png", width: 1200, height: 630, alt: "Shubhankar Tiwari · Software Engineer · AI Reliability · ML Systems" }],
+    images: [{ url: "https://shubhankar-tiwari.vercel.app/og_final.png", width: 1200, height: 630, alt: "Shubhankar Tiwari · Software Engineer · M.S. AI at Columbia" }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shubhankar Tiwari · Software Engineer · AI Reliability · ML Systems",
-    description: "Software Engineer with 4+ years of enterprise backend experience. M.S. in AI at Columbia (Expected Dec 2027). Building AI Reliability, ML Systems, and LLM Evaluation infrastructure.",
+    title: "Shubhankar Tiwari · Software Engineer · M.S. AI at Columbia",
+    description: "Software Engineer with 4+ years of enterprise backend experience. M.S. in AI at Columbia (Expected Dec 2027). Working on LLM agents, tool-calling models and forecasting.",
     images: ["https://shubhankar-tiwari.vercel.app/og_final.png"],
   },
 };
@@ -90,13 +90,14 @@ const jsonLd = {
   knowsAbout: [
     "Java", "Spring Boot", "Microservices", "REST APIs", "OpenShift",
     "CI/CD", "Python", "SQL", "Machine Learning", "Deep Learning",
-    "LLM Evaluation", "AI Reliability", "ML Systems", "AI Infrastructure",
+    "LLM Agents", "Tool Calling", "Fine-tuning", "Time-series Forecasting",
+    "LLM Evaluation", "ML Systems",
     "Behavioral Consistency", "Monte Carlo Sampling",
     "HuggingFace Transformers", "ROUGE-L", "Sentence Embeddings",
     "Regression Testing", "Production Incident Triage",
   ],
   description:
-    "Software Engineer with 4+ years of enterprise backend experience. M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027). Building AI Reliability, ML Systems, and LLM Evaluation infrastructure. Kaggle Notebooks Expert (#2,441 / 59,663).",
+    "Software Engineer with 4+ years of enterprise backend experience. M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027). Working on LLM agents, tool-calling models and forecasting. Kaggle Notebooks Expert (#2,441 / 59,663).",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

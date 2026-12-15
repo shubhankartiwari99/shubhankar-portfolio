@@ -110,10 +110,10 @@ export default function Skills() {
             <div className="rounded-2xl border border-[rgba(99,102,241,0.18)] bg-[rgba(99,102,241,0.08)] p-6">
               <div className="flex items-center gap-2 mb-3 text-[var(--on-surface-variant)]">
                 <Sparkles size={16} />
-                <span className="font-label-caps text-xs">Systems Readiness</span>
+                <span className="font-label-caps text-xs">Now and next</span>
               </div>
               <p className="font-body-md text-sm text-[var(--on-surface-variant)] leading-relaxed">
-                Right now I&apos;m focused on the overlap between applied ML and production engineering: building evaluation tools, deployment governance, and reliability infrastructure.
+                Right now at Columbia I&apos;m fine-tuning small models to call tools, building agents that check their own numbers, and forecasting demand and prices. Next comes an industry capstone and AI in finance this spring, and I&apos;m looking for a Summer 2027 role building ML systems.
               </p>
             </div>
           </div>
