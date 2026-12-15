@@ -3,14 +3,32 @@
 import { Children, Fragment, isValidElement, useEffect, useRef, type CSSProperties, type ReactElement, type ReactNode } from "react";
 
 // Section headings come in word by word. Each word starts slightly lower,
-// transparent and soft, and settles into place; words follow 140ms apart after
-// a 120ms pause, and the line under the heading fades in once the last word
-// lands. Plays once, when the heading scrolls into view. Styles live in
-// globals.css (.word-heading), including the reduced-motion fallback.
-const START_MS = 120;
-const STEP_MS = 140;
-const WORD_MS = 600;
-const LINE_GAP_MS = 200;
+// transparent and soft, and settles into place. The rest of the section waits
+// for its heading and comes in as the last word lands, so the two stay in step.
+// Plays once, when the heading scrolls into view. Word styles live in
+// globals.css (.word-wrap), including the reduced-motion fallback.
+const START_MS = 80;
+const STEP_MS = 85;
+const BODY_GAP_MS = 250; // after the last word starts
+const BODY_MS = 450;
+const BODY_STAGGER_MS = 60;
+const BODY_STAGGER_MAX = 4;
+
+// Everything in the section that comes after the heading: later siblings of the
+// heading and of each of its wrappers, up to the <section>.
+function sectionBody(heading: HTMLElement): HTMLElement[] {
+  const out: HTMLElement[] = [];
+  let node: HTMLElement | null = heading;
+  while (node && node.tagName !== "SECTION" && node.parentElement) {
+    let sib = node.nextElementSibling;
+    while (sib) {
+      if (sib instanceof HTMLElement) out.push(sib);
+      sib = sib.nextElementSibling;
+    }
+    node = node.parentElement;
+  }
+  return out;
+}
 
 type Styled = ReactElement<{ className?: string; children?: ReactNode }>;
 
@@ -40,23 +58,41 @@ export default function MaskReveal({ children }: { children: ReactNode }) {
     const wrap = ref.current;
     const heading = wrap?.parentElement;
     if (!wrap || !heading) return;
-    heading.classList.add("word-heading");
-    heading.style.setProperty(
-      "--line-delay",
-      `${START_MS + (list.length - 1) * STEP_MS + WORD_MS + LINE_GAP_MS}ms`
-    );
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const body = reduced ? [] : sectionBody(heading);
+    body.forEach((el) => el.classList.add("word-body-wait"));
+    const bodyDelay = START_MS + (list.length - 1) * STEP_MS + BODY_GAP_MS;
+
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          wrap.classList.add("is-in");
-          heading.classList.add("is-in");
-          io.disconnect();
-        }
+        // Also play if the heading is already above the screen (page opened
+        // scrolled down), so the section never stays hidden.
+        if (!entries.some((e) => e.isIntersecting || e.boundingClientRect.top < 0)) return;
+        wrap.classList.add("is-in");
+        body.forEach((el, i) => {
+          el.classList.remove("word-body-wait");
+          el.animate(
+            [
+              { filter: "opacity(0)", translate: "0 14px" },
+              { filter: "opacity(1)", translate: "0 0" },
+            ],
+            {
+              duration: BODY_MS,
+              delay: bodyDelay + Math.min(i, BODY_STAGGER_MAX) * BODY_STAGGER_MS,
+              easing: "cubic-bezier(0.2, 0.7, 0.2, 1)",
+              fill: "backwards",
+            }
+          );
+        });
+        io.disconnect();
       },
       { rootMargin: "0px 0px -60px 0px" }
     );
     io.observe(heading);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      body.forEach((el) => el.classList.remove("word-body-wait"));
+    };
   }, [list.length]);
 
   return (

@@ -38,9 +38,6 @@ export default function Contact() {
     <section data-testid="contact-section" id="contact" className="py-16 md:py-24 px-5 md:px-8 text-center">
       <div className="max-w-3xl mx-auto">
         <motion.div {...reveal}>
-          <span className="font-code-sm text-[12px] text-[var(--text-muted)] mb-3 block">
-            08 · Contact
-          </span>
           <h2 className="font-headline-lg text-3xl sm:text-4xl md:text-5xl text-[var(--on-surface)] mb-6">
 <MaskReveal>
             Say <span className="font-serif-italic font-normal text-[var(--on-surface-variant)]">hello.</span>
