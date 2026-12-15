@@ -219,11 +219,6 @@ export default function TerminalComponent() {
     <section data-testid="terminal-section" id="terminal" className="py-16 md:py-24 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)]">
       <div className="max-w-[1280px] mx-auto">
         <motion.div {...reveal} className="mb-8">
-          <div className="flex items-center gap-3 mb-2">
-            <span className="eyebrow-index">07</span>
-            <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="w-6 h-px bg-[rgba(255,255,255,0.2)] origin-left" />
-            <span className="font-code-sm text-[12px] text-[var(--text-muted)]">Terminal</span>
-          </div>
           <h2 className="font-headline-lg text-2xl sm:text-3xl md:text-4xl text-[var(--on-surface)]">
 <MaskReveal>
             Ask the <span className="font-serif-italic font-normal text-[var(--on-surface-variant)]">terminal.</span>

@@ -454,12 +454,6 @@ h2 > .font-serif-italic {
   mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
 }
 
-.eyebrow-index {
-  font-family: var(--font-jetbrains);
-  font-size: 12px;
-  color: var(--primary);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -53,11 +53,6 @@ export default function Skills() {
       <div className="max-w-[1280px] mx-auto">
         {/* Section Header */}
         <motion.div {...reveal} className="mb-12">
-          <div className="flex items-center gap-3 mb-2">
-            <span className="eyebrow-index">05</span>
-            <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="w-6 h-px bg-[rgba(255,255,255,0.2)] origin-left" />
-            <span className="font-code-sm text-[12px] text-[var(--text-muted)]">Skills</span>
-          </div>
           <h2 className="font-headline-lg text-2xl sm:text-3xl md:text-4xl text-[var(--on-surface)]">
 <MaskReveal>
             Tools I <span className="font-serif-italic font-normal text-[var(--on-surface-variant)]">reach for.</span>
