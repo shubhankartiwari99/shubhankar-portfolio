@@ -87,6 +87,8 @@ The idea for the non-LLM baselines and the time-horizon vote came from our cours
     slug: "small-models-real-tools",
     category: "columbia",
     title: "Small Models, Real Tools",
+    image: "https://images.unsplash.com/photo-1514443031610-8c063c7a9822?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "A workshop wall of hand tools in black and white (stock photo by Carlos Irineu da Costa on Unsplash)",
     course: "Natural Language Processing · Columbia University",
     team: "With Paramveer (data) and Dora (evaluation), mentored by Andrew Tang",
     statusNote: "Ongoing. Final report due Dec 17, 2026; results are not final yet.",
