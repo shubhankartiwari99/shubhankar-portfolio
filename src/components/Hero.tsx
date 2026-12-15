@@ -121,7 +121,7 @@ export default function Hero() {
           transition={{ duration: 0.55, ease }}
           className="absolute inset-x-0 top-[4%] xl:top-[19vh] flex justify-center z-0"
         >
-          <span className="hero-name hero-name-fill text-[18.5vw] xl:text-[15.5vw]">SHUBHANKAR</span>
+          <span className="hero-name hero-name-fill text-[14.2vw]">SHUBHANKAR</span>
         </motion.div>
 
         <motion.div
@@ -146,14 +146,14 @@ export default function Hero() {
           transition={{ duration: 0.55, ease }}
           className="absolute inset-x-0 top-[4%] xl:top-[19vh] flex justify-center z-20 pointer-events-none"
         >
-          <span className="hero-name hero-name-outline text-[18.5vw] xl:text-[15.5vw]">SHUBHANKAR</span>
+          <span className="hero-name hero-name-outline text-[14.2vw]">SHUBHANKAR</span>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.55, delay: 0.25, ease }}
-          className="absolute z-20 right-[5%] bottom-[9%] xl:bottom-auto xl:top-[calc(19vh+11.5vw)] xl:right-[8vw]"
+          className="absolute z-20 right-[5%] bottom-[9%] xl:bottom-auto xl:top-[calc(19vh+10.5vw)] xl:right-[8vw]"
         >
           <span className="font-serif-italic gradient-text-emerald text-[15vw] xl:text-[7.5vw] leading-none pr-[0.08em]">
             Tiwari
@@ -163,20 +163,27 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--bg)] to-transparent z-20 pointer-events-none" />
       </div>
 
-      {/* Below the stage on small screens, in the bottom corners on large ones */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.3, ease }}
-        className="relative z-30 max-w-[1280px] mx-auto px-5 md:px-8 pb-14 pt-2 grid gap-10 md:grid-cols-2 xl:block xl:p-0 xl:static"
-      >
-        <div className="xl:absolute xl:z-30 xl:left-[max(2rem,calc((100vw-1280px)/2+2rem))] xl:bottom-16 xl:w-[340px]">
+      {/* Below the stage on small screens, in the bottom corners on large ones.
+          The wrapper itself must not animate: a transform on it would make it the
+          positioning parent of the corner blocks and they would jump on load. */}
+      <div className="relative z-30 max-w-[1280px] mx-auto px-5 md:px-8 pb-14 pt-2 grid gap-10 md:grid-cols-2 xl:block xl:p-0 xl:static">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.3, ease }}
+          className="xl:absolute xl:z-30 xl:left-[max(2rem,calc((100vw-1280px)/2+2rem))] xl:bottom-16 xl:w-[340px]"
+        >
           <Intro />
-        </div>
-        <div className="xl:absolute xl:z-30 xl:right-[max(2rem,calc((100vw-1280px)/2+2rem))] xl:bottom-16 xl:w-[320px]">
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.35, ease }}
+          className="xl:absolute xl:z-30 xl:right-[max(2rem,calc((100vw-1280px)/2+2rem))] xl:bottom-16 xl:w-[320px]"
+        >
           <Stats />
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </section>
   );
 }

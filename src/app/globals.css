@@ -370,6 +370,12 @@ h1, h2, h3, h4 {
 
 
 /* ─── Editorial additions ─── */
+/* The space before an italic accent in a heading collapses visually next to tight
+   Syne tracking ("engineer,now"), so give the accent a little room of its own. */
+h2 > .font-serif-italic {
+  margin-left: 0.14em;
+}
+
 .font-serif-italic {
   font-family: var(--font-serif);
   font-style: italic;

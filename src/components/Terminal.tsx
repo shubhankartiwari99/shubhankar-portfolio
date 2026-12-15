@@ -104,6 +104,7 @@ export default function TerminalComponent() {
             <p className="text-[var(--primary)] font-bold">Columbia University</p>
             <p>M.S. in Artificial Intelligence • Aug 2026 – Dec 2027</p>
             <p>Concentration: Finance &amp; Operations</p>
+            <p>Coursework: Natural Language Processing, Agentic AI, AI for OR and FE, ML for OR and FE</p>
             <p>This fall: NLP, Agentic AI, ML for OR &amp; FE, AI for OR &amp; FE</p>
             <p className="text-[var(--text-muted)]">Type &apos;projects&apos; to see what I built.</p>
           </div>

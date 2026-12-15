@@ -57,7 +57,7 @@ export default function About() {
                   <li>Kaggle Notebooks Expert (Rank #2,724 / 56,582) with certifications in ML, Deep Learning &amp; Computer Vision</li>
                   <li>Columbia projects: tool-calling fine-tuning of small Qwen2.5 models, two agents for a multi-agent investment committee, NYC taxi demand forecasting, EV charging price forecasting</li>
                   <li>Earlier personal projects: an LLM evaluation platform and a drift-aware fraud detection pipeline</li>
-                  <li>M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027, Concentration in Finance &amp; Operations)</li>
+                  <li>M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027, Concentration in Finance &amp; Operations). Coursework: Natural Language Processing, Agentic AI, AI for OR and FE, ML for OR and FE</li>
                 </ul>
               </div>
             ) : (
