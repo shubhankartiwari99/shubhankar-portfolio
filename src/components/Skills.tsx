@@ -30,7 +30,7 @@ const technologies = [
 ];
 
 const credentials = [
-  { icon: <Award size={18} className="text-[var(--primary)]" />, title: "Kaggle Notebooks Expert", detail: "Rank 2,441 / 59,663 · Personal Best #707 · 10 Bronze Medals" },
+  { icon: <Award size={18} className="text-[var(--primary)]" />, title: "Kaggle Notebooks Expert", detail: "Rank 2,724 / 56,582 · Personal Best #707 · 10 Bronze Medals" },
   { icon: <GraduationCap size={18} className="text-[var(--on-surface-variant)]" />, title: "M.S. AI · Columbia University", detail: "Expected Dec 2027 · Finance & Operations Concentration" },
   { icon: <Award size={18} className="text-[var(--on-surface-variant)]" />, title: "ML & Deep Learning Certified", detail: "Kaggle & Deep Learning Specialization · 2025" },
   { icon: <GraduationCap size={18} className="text-[var(--on-surface-variant)]" />, title: "IELTS Certification", detail: "Band 8 / 9 · Dec 2025" },

@@ -55,10 +55,10 @@ const milestones = [
   },
   {
     title: "Kaggle Notebooks Expert",
-    subtitle: "Top 4.1% Globally",
-    description: "Notebooks Expert ranked #2,441 / 59,663 (personal best #707). 34 notebooks and 10 bronze medals across ML, DL, NLP, Computer Vision, and regression.",
+    subtitle: "Top 4.8% Globally",
+    description: "Notebooks Expert ranked #2,724 / 56,582 (personal best #707). 34 notebooks and 10 bronze medals across ML, DL, NLP, Computer Vision, and regression.",
     recruiterDescription: [
-      "Kaggle Notebooks Expert ranked #2,441 / 59,663 globally",
+      "Kaggle Notebooks Expert ranked #2,724 / 56,582 globally",
       "34 notebooks and 10 bronze medals across ML, DL, NLP, Computer Vision, and regression",
     ],
     year: "2022 - Present",

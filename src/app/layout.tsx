@@ -36,7 +36,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Shubhankar Tiwari | M.S. AI at Columbia · Software Engineer",
   description:
-    "Software Engineer with 4+ years of enterprise backend experience. M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027). Working on LLM agents, tool-calling models and forecasting. Kaggle Notebooks Expert (#2,441).",
+    "Software Engineer with 4+ years of enterprise backend experience. M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027). Working on LLM agents, tool-calling models and forecasting. Kaggle Notebooks Expert (#2,724).",
   metadataBase: new URL("https://shubhankar-tiwari.vercel.app"),
   alternates: {
     types: {
@@ -97,7 +97,7 @@ const jsonLd = {
     "Regression Testing", "Production Incident Triage",
   ],
   description:
-    "Software Engineer with 4+ years of enterprise backend experience. M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027). Working on LLM agents, tool-calling models and forecasting. Kaggle Notebooks Expert (#2,441 / 59,663).",
+    "Software Engineer with 4+ years of enterprise backend experience. M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027). Working on LLM agents, tool-calling models and forecasting. Kaggle Notebooks Expert (#2,724 / 56,582).",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

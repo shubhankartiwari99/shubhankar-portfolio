@@ -455,10 +455,10 @@ Billboard Top 100 lyrics were extracted via the Genius API, sentiment scores com
     category: "nlp-cv-data",
     title: "Kaggle Portfolio",
     shortDescription:
-      "Notebooks Expert rank #2,441 / 59,663 (personal best #707). 34 notebooks, 11 datasets, 3 models, 1 competition entry. 10 bronze medals across ML, DL, NLP, Computer Vision, and regression.",
+      "Notebooks Expert rank #2,724 / 56,582 (personal best #707). 34 notebooks, 11 datasets, 3 models, 1 competition entry. 10 bronze medals across ML, DL, NLP, Computer Vision, and regression.",
     fullDescription: `My Kaggle journey spanning machine learning, deep learning, NLP, and computer vision. Achieved Notebooks Expert status through consistent contributions and community engagement.
 
-Early in my career I pushed notebooks consistently across domains (regression, classification, NLP, CV) and reached a personal best rank of #707. After joining Bank of America in 2022 I shifted focus to production engineering. Returning to active Kaggle work in 2025 alongside the Indian multilingual LLM research, current rank is #2,441 out of 59,663.
+Early in my career I pushed notebooks consistently across domains (regression, classification, NLP, CV) and reached a personal best rank of #707. After joining Bank of America in 2022 I shifted focus to production engineering. Returning to active Kaggle work in 2025 alongside the Indian multilingual LLM research, current rank is #2,724 out of 56,582.
 
 The portfolio includes exploratory data analysis, model implementations, and educational notebooks across the full ML stack. The LLM reliability benchmark research is the most recent published work.`,
     tags: ["Data Science", "ML", "Deep Learning", "NLP", "CV"],
@@ -468,7 +468,7 @@ The portfolio includes exploratory data analysis, model implementations, and edu
     status: "Active",
     year: "2020-Present",
     highlights: [
-      "Notebooks Expert: current rank #2,441 / 59,663 | personal best #707",
+      "Notebooks Expert: current rank #2,724 / 56,582 | personal best #707",
       "34 published notebooks with 10 bronze medals",
       "11 datasets contributed to the community",
       "1 competition entry",

@@ -54,7 +54,7 @@ export default function About() {
                   <li>Delivered 17+ production releases across 13 CashPro services; resolved 50+ production issues in enterprise fintech environments</li>
                   <li>Recognized as Subject Matter Expert (SME) for critical backend services, serving as the cross-team escalation point for production incidents and architecture decisions</li>
                   <li>Named inventor on a pending Bank of America patent application (2026) in AI for financial services</li>
-                  <li>Kaggle Notebooks Expert (Rank #2,441 / 59,663) with certifications in ML, Deep Learning &amp; Computer Vision</li>
+                  <li>Kaggle Notebooks Expert (Rank #2,724 / 56,582) with certifications in ML, Deep Learning &amp; Computer Vision</li>
                   <li>Columbia projects: tool-calling fine-tuning of small Qwen2.5 models, two agents for a multi-agent investment committee, NYC taxi demand forecasting, EV charging price forecasting</li>
                   <li>Earlier personal projects: an LLM evaluation platform and a drift-aware fraud detection pipeline</li>
                   <li>M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027, Concentration in Finance &amp; Operations)</li>
@@ -91,10 +91,10 @@ export default function About() {
 
             <div className="p-5 rounded-2xl glass-panel border-[rgba(255,255,255,0.08)] hover:border-[rgba(255,255,255,0.18)] transition-colors">
               <div className="font-display-xl text-2xl sm:text-3xl text-[var(--on-surface)] font-bold">
-                #2,441
+                #2,724
               </div>
               <div className="font-code-sm text-xs text-[var(--text-muted)] mt-1">
-                Kaggle Expert / 59.7K
+                Kaggle Expert / 56.6K
               </div>
             </div>
 

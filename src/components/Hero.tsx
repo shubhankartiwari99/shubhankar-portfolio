@@ -11,7 +11,7 @@ const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 const stats = [
   { key: "yrs", value: <AnimatedCounter value={4} suffix="+ yrs" />, label: "Backend engineering at Bank of America" },
   { key: "ms", value: "M.S. AI", label: "Columbia University, Dec 2027" },
-  { key: "kaggle", value: "Top 4.1%", label: "Kaggle Notebooks Expert, #2,441" },
+  { key: "kaggle", value: "Top 4.8%", label: "Kaggle Notebooks Expert, #2,724" },
   { key: "patent", value: "Patent", label: "Named inventor, application pending" },
 ];
 

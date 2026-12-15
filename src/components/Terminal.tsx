@@ -146,7 +146,7 @@ export default function TerminalComponent() {
             <p>&bull; Investment committee: <span className="text-[var(--primary)]">321 / 324</span> key numbers right (team)</p>
             <p>&bull; YellowGrid: <span className="text-[var(--primary)]">39%</span> lower error than history (team)</p>
             <p>&bull; Fraud model AUC-ROC: <span className="text-[var(--primary)]">0.975</span></p>
-            <p>&bull; Kaggle Notebooks: <span className="text-[var(--primary)]">#2,441 / 59,663</span></p>
+            <p>&bull; Kaggle Notebooks: <span className="text-[var(--primary)]">#2,724 / 56,582</span></p>
           </div>
         );
         break;
