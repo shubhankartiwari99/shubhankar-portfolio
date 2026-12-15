@@ -37,10 +37,10 @@ const credentials = [
 ];
 
 const reveal = {
-  initial: { opacity: 0, y: 20 } as const,
+  initial: { opacity: 0, y: 12 } as const,
   whileInView: { opacity: 1, y: 0 } as const,
   viewport: { once: true, margin: "-60px" } as const,
-  transition: { duration: 0.45, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
+  transition: { duration: 0.3, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
 };
 
 export default function Skills() {
@@ -48,7 +48,7 @@ export default function Skills() {
   const activeGroup = skillGroups.find((group) => group.title === activeCategory) ?? skillGroups[0];
 
   return (
-    <section data-testid="skills-section" id="skills" className="py-20 md:py-32 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)]">
+    <section data-testid="skills-section" id="skills" className="py-16 md:py-24 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)]">
       <div className="max-w-[1280px] mx-auto">
         {/* Section Header */}
         <motion.div {...reveal} className="mb-12">

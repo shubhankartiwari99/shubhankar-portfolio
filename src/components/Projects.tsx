@@ -9,10 +9,10 @@ import ProjectCover from "./ProjectCover";
 import ArchitectureVisualizer from "./ArchitectureVisualizer";
 
 const reveal = {
-  initial: { opacity: 0, y: 20 } as const,
+  initial: { opacity: 0, y: 12 } as const,
   whileInView: { opacity: 1, y: 0 } as const,
   viewport: { once: true, margin: "-60px" } as const,
-  transition: { duration: 0.45, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
+  transition: { duration: 0.3, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
 };
 
 const filterTabs: { id: "all" | Exclude<ProjectCategory, "columbia">; label: string }[] = [
@@ -24,6 +24,7 @@ const filterTabs: { id: "all" | Exclude<ProjectCategory, "columbia">; label: str
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState<(typeof filterTabs)[number]["id"]>("all");
+  const [showAll, setShowAll] = useState(false);
   const allProjects = getAllProjects();
   const columbiaProjects = allProjects.filter((p) => p.category === "columbia");
   const otherProjects = allProjects.filter((p) => p.category !== "columbia");
@@ -33,6 +34,10 @@ export default function Projects() {
   const filteredProjects = otherProjects.filter(
     (p) => activeFilter === "all" || p.category === activeFilter
   );
+  // Keep the homepage short: show six cards first, the rest one click away.
+  const INITIAL_COUNT = 6;
+  const visibleProjects = showAll ? filteredProjects : filteredProjects.slice(0, INITIAL_COUNT);
+  const hiddenCount = filteredProjects.length - visibleProjects.length;
 
   const handleCardMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -43,12 +48,12 @@ export default function Projects() {
   };
 
   return (
-    <section data-testid="projects-section" id="projects" className="py-20 md:py-32 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)]">
+    <section data-testid="projects-section" id="projects" className="py-16 md:py-24 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)]">
       <div className="max-w-[1280px] mx-auto">
         {/* Header */}
         <motion.div {...reveal} className="mb-12">
           <div className="flex items-center gap-3 mb-2">
-            <span className="eyebrow-index">04</span>
+            <span className="eyebrow-index">02</span>
             <span className="w-6 h-px bg-[rgba(255,255,255,0.2)]" />
             <span className="font-code-sm text-[12px] text-[var(--text-muted)]">Work</span>
           </div>
@@ -85,7 +90,7 @@ export default function Projects() {
               initial={reveal.initial}
               whileInView={reveal.whileInView}
               viewport={reveal.viewport}
-              transition={{ ...reveal.transition, delay: idx * 0.06 }}
+              transition={{ ...reveal.transition, delay: idx * 0.04 }}
               className="relative rounded-3xl glass-panel overflow-hidden flex flex-col group"
             >
               <div className="relative w-full h-44 overflow-hidden border-b border-[rgba(255,255,255,0.06)]">
@@ -291,13 +296,13 @@ export default function Projects() {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project, idx) => (
+          {visibleProjects.map((project, idx) => (
             <motion.article
               key={project.slug}
               initial={reveal.initial}
               whileInView={reveal.whileInView}
               viewport={reveal.viewport}
-              transition={{ ...reveal.transition, delay: idx * 0.06 }}
+              transition={{ ...reveal.transition, delay: idx * 0.04 }}
               onMouseMove={handleCardMouseMove}
               className="relative rounded-3xl glass-panel spotlight-card card-hover-lift overflow-hidden flex flex-col group"
             >
@@ -367,6 +372,18 @@ export default function Projects() {
             </motion.article>
           ))}
         </div>
+
+        {(hiddenCount > 0 || (showAll && filteredProjects.length > INITIAL_COUNT)) && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((v) => !v)}
+              className="font-code-sm text-xs px-4 py-2 rounded-full border border-[rgba(255,255,255,0.14)] text-[var(--on-surface)] hover:border-[rgba(255,255,255,0.3)] hover:bg-[rgba(255,255,255,0.04)] transition-colors"
+            >
+              {showAll ? "Show fewer" : `Show all ${filteredProjects.length} projects`}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

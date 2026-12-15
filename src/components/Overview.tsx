@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import { Cpu, ShieldCheck, Database, GitBranch } from "lucide-react";
 
 const reveal = {
-  initial: { opacity: 0, y: 20 } as const,
+  initial: { opacity: 0, y: 12 } as const,
   whileInView: { opacity: 1, y: 0 } as const,
   viewport: { once: true, margin: "-60px" } as const,
-  transition: { duration: 0.45, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
+  transition: { duration: 0.3, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
 };
 
 const tenets = [
@@ -39,11 +39,11 @@ const tenets = [
 
 export default function Overview() {
   return (
-    <section id="overview" className="py-20 md:py-28 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)]">
+    <section id="overview" className="py-16 md:py-24 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)]">
       <div className="max-w-[1280px] mx-auto">
         <motion.div {...reveal} className="mb-12">
           <div className="flex items-center gap-3 mb-2">
-            <span className="eyebrow-index">02</span>
+            <span className="eyebrow-index">04</span>
             <span className="w-6 h-px bg-[rgba(255,255,255,0.2)]" />
             <span className="font-code-sm text-[12px] text-[var(--text-muted)]">How I work</span>
           </div>
@@ -60,7 +60,7 @@ export default function Overview() {
               initial={reveal.initial}
               whileInView={reveal.whileInView}
               viewport={reveal.viewport}
-              transition={{ ...reveal.transition, delay: idx * 0.1 }}
+              transition={{ ...reveal.transition, delay: idx * 0.05 }}
               className="p-6 rounded-2xl glass-panel group hover:border-[rgba(255,255,255,0.18)] hover:bg-[rgba(255,255,255,0.04)] transition-all duration-300 flex flex-col justify-between"
             >
               <div>

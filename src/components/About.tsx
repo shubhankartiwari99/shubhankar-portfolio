@@ -6,17 +6,17 @@ import { useRecruiterMode } from "./Providers";
 import AnimatedCounter from "./AnimatedCounter";
 
 const reveal = {
-  initial: { opacity: 0, y: 20 } as const,
+  initial: { opacity: 0, y: 12 } as const,
   whileInView: { opacity: 1, y: 0 } as const,
   viewport: { once: true, margin: "-60px" } as const,
-  transition: { duration: 0.45, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
+  transition: { duration: 0.3, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
 };
 
 export default function About() {
   const recruiterMode = useRecruiterMode();
 
   return (
-    <section data-testid="about-section" id="about" className="py-20 md:py-32 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)]">
+    <section data-testid="about-section" id="about" className="py-16 md:py-24 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)]">
       <div className="max-w-[1280px] mx-auto">
         <motion.div {...reveal} className="mb-8">
           <div className="flex items-center gap-3 mb-2">
@@ -63,16 +63,10 @@ export default function About() {
             ) : (
               <div className="p-6 sm:p-8 rounded-2xl glass-panel border-[rgba(255,255,255,0.08)] h-full flex flex-col justify-center space-y-4 font-body-lg text-xs sm:text-sm md:text-base text-[var(--on-surface-variant)] leading-relaxed">
                 <p>
-                  I&apos;ve always been drawn to understanding how complex systems actually work. Whether it&apos;s enterprise software or machine learning, I care most about how things behave under pressure, why they break, and how to make them more reliable.
+                  I spent four years at Bank of America building and maintaining backend services for CashPro Search, part of the bank&apos;s digital banking platform for corporate clients. I picked up multiple Global Recognition Awards and got involved in AI initiatives there, and learned the ML side on my own: an LLM evaluation platform, a drift-aware fraud pipeline and Kaggle notebooks.
                 </p>
                 <p>
-                  I spent four years at Bank of America building and maintaining backend services for CashPro Search, part of the bank&apos;s digital banking platform for corporate clients. That taught me a lot about the trade-offs in designing software that has to keep evolving without falling over. I picked up multiple Global Recognition Awards along the way and got involved in AI initiatives within the org.
-                </p>
-                <p>
-                  I bring that same systems thinking to AI. Before Columbia I learned the ML side on my own projects: an LLM evaluation platform, a drift-aware fraud pipeline and Kaggle notebooks.
-                </p>
-                <p>
-                  Now I&apos;m at Columbia doing an M.S. in Artificial Intelligence (Finance &amp; Operations concentration). This semester that meant team projects: fine-tuning small models to call tools, building agents for an AI investment committee, and forecasting NYC taxi demand and electricity prices.
+                  Now I&apos;m doing an M.S. in Artificial Intelligence at Columbia (Finance &amp; Operations concentration). This semester that meant four team projects: fine-tuning small models to call tools, building agents for an AI investment committee, and forecasting NYC taxi demand and electricity prices.
                 </p>
               </div>
             )}

@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 import { Copy, Check, Send, Github, Linkedin, GraduationCap, Sparkles, FileText } from "lucide-react";
 
 const reveal = {
-  initial: { opacity: 0, y: 20 } as const,
+  initial: { opacity: 0, y: 12 } as const,
   whileInView: { opacity: 1, y: 0 } as const,
   viewport: { once: true, margin: "-60px" } as const,
-  transition: { duration: 0.45, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
+  transition: { duration: 0.3, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
 };
 
 export default function Contact() {
@@ -34,7 +34,7 @@ export default function Contact() {
   };
 
   return (
-    <section data-testid="contact-section" id="contact" className="py-20 md:py-32 px-5 md:px-8 text-center">
+    <section data-testid="contact-section" id="contact" className="py-16 md:py-24 px-5 md:px-8 text-center">
       <div className="max-w-3xl mx-auto">
         <motion.div {...reveal}>
           <span className="font-code-sm text-[12px] text-[var(--text-muted)] mb-3 block">

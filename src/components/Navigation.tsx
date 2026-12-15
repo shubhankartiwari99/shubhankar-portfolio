@@ -8,8 +8,8 @@ import Link from "next/link";
 
 const sections = [
   { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
   { id: "projects", label: "Work" },
+  { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "journey", label: "Journey" },
   { id: "terminal", label: "Terminal" },

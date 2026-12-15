@@ -95,10 +95,10 @@ const experiences = [
 ];
 
 const reveal = {
-  initial: { opacity: 0, y: 20 } as const,
+  initial: { opacity: 0, y: 12 } as const,
   whileInView: { opacity: 1, y: 0 } as const,
   viewport: { once: true, margin: "-60px" } as const,
-  transition: { duration: 0.45, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
+  transition: { duration: 0.3, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
 };
 
 export default function Experience() {
@@ -114,7 +114,7 @@ export default function Experience() {
   };
 
   return (
-    <section data-testid="experience-section" id="experience" className="py-20 md:py-32 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)] relative">
+    <section data-testid="experience-section" id="experience" className="py-16 md:py-24 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)] relative">
       <div className="max-w-[1280px] mx-auto">
         <motion.div {...reveal} className="mb-12">
           <div className="flex items-center gap-3 mb-2">
@@ -147,7 +147,7 @@ export default function Experience() {
               initial={reveal.initial}
               whileInView={reveal.whileInView}
               viewport={reveal.viewport}
-              transition={{ ...reveal.transition, delay: i * 0.06 }}
+              transition={{ ...reveal.transition, delay: i * 0.04 }}
               onMouseMove={handleCardMouseMove}
               className={`p-5 sm:p-6 rounded-2xl glass-panel spotlight-card group transition-all duration-300 relative ${
                 exp.patent

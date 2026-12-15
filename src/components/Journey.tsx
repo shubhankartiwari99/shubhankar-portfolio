@@ -75,10 +75,10 @@ const milestones = [
 ];
 
 const reveal = {
-  initial: { opacity: 0, y: 20 } as const,
+  initial: { opacity: 0, y: 12 } as const,
   whileInView: { opacity: 1, y: 0 } as const,
   viewport: { once: true, margin: "-60px" } as const,
-  transition: { duration: 0.45, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
+  transition: { duration: 0.3, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
 };
 
 export default function Journey() {
@@ -93,7 +93,7 @@ export default function Journey() {
   };
 
   return (
-    <section data-testid="journey-section" id="journey" className="py-20 md:py-32 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)] relative">
+    <section data-testid="journey-section" id="journey" className="py-16 md:py-24 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)] relative">
       <div className="max-w-[1280px] mx-auto">
         <motion.div {...reveal} className="mb-12">
           <div className="flex items-center gap-3 mb-2">
@@ -117,7 +117,7 @@ export default function Journey() {
         </motion.div>
 
         {/* Timeline Node List */}
-        <div className="relative ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-10">
+        <div className="relative ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-6">
           {/* Radiant vertical gradient rail */}
           <div className="absolute left-0 top-3 bottom-3 w-px bg-gradient-to-b from-[rgba(255,255,255,0.25)] to-[rgba(255,255,255,0.04)]" />
           
@@ -127,7 +127,7 @@ export default function Journey() {
               initial={reveal.initial}
               whileInView={reveal.whileInView}
               viewport={reveal.viewport}
-              transition={{ ...reveal.transition, delay: idx * 0.07 }}
+              transition={{ ...reveal.transition, delay: idx * 0.04 }}
               className="relative group"
             >
               {/* Timeline Node Circle Dot */}
@@ -145,7 +145,7 @@ export default function Journey() {
               {/* Card Container */}
               <div
                 onMouseMove={handleCardMouseMove}
-                className={`p-6 sm:p-7 rounded-2xl glass-panel spotlight-card transition-all duration-300 ${
+                className={`p-5 sm:p-6 rounded-2xl glass-panel spotlight-card transition-all duration-300 ${
                   m.columbia
                     ? "border-[rgba(127,227,185,0.25)]"
                     : "border-[rgba(255,255,255,0.08)]"
