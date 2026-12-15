@@ -1,135 +1,48 @@
-# Shubhankar Tiwari
+# shubhankar-tiwari.vercel.app
 
-### Backend Systems Engineer | AI Reliability & ML Systems
+Source for my portfolio site: **[shubhankar-tiwari.vercel.app](https://shubhankar-tiwari.vercel.app)**
 
-🎓 Incoming M.S. in Artificial Intelligence at Columbia Engineering
+I'm Shubhankar Tiwari, an M.S. in Artificial Intelligence student at Columbia (Finance & Operations, Dec 2027) after four years of backend engineering at Bank of America. The site covers my Columbia projects, earlier ML work, experience and writing.
 
-I'm a software engineer with 4+ years of experience building enterprise backend systems and production software. My current interests lie in AI reliability, model evaluation, ML systems, and building production-grade intelligent systems grounded in modern AI research.
+## What's on the site
 
----
+- **Columbia, Fall 2026:** four team projects, each with the part I built
+  - AI Investment Committee (Agentic AI): multi-agent stock and portfolio assistant; I built the fact checker and market briefer
+  - Small Models, Real Tools (NLP): fine-tuning Qwen2.5 0.5B and 1.5B to call tools; I led training
+  - YellowGrid (ML for OR & FE): hourly NYC taxi demand forecasting across 262 zones; I built the validation, evaluation and final notebook
+  - Price Forecasts for EV Charging (AI for OR & FE): day-ahead electricity price forecasting judged by charging cost, with Sarthak
+- **Independent projects** from 2020 to 2026, each with its own case study page
+- **Experience** at Bank of America, HighRadius and The Sparks Foundation
+- **Blog**, an RSS feed, and a small terminal you can type commands into
+- **Résumé** as a PDF in `public/`
 
-## 📚 Research Interests
+## Stack
 
-My current interests include:
+- [Next.js 16](https://nextjs.org) (App Router), React 19, TypeScript
+- Tailwind CSS 4 and Framer Motion
+- Content lives in `src/data/projects.ts` and `src/data/posts.ts`; every project and post page is generated at build time
+- Deployed on Vercel; `main` goes to production
 
-- AI Reliability
-- ML Systems
-- LLM Evaluation
-- Causal AI
-- Mechanistic Interpretability
-- Robust and Trustworthy AI
+## Run it locally
 
----
-
-## 🔥 Featured Systems
-
-### 1. LLM Generation Control Engine
-
-**Prevents silent model instability during generation.**
-
-```
-Decoding Loop → Entropy Analysis → Stability Detection → Adaptive Intervention
-```
-
-**What I built:**
-- Token-level entropy tracking during decoding with per-token logit extraction
-- Real-time stability detectors (entropy collapse, repetition loops, token lock-in)
-- Adaptive control policy with mid-generation temperature/regeneration interventions
-- Confidence scoring combining entropy, instability events, and intervention history
-- FastAPI backend + Next.js dashboard for real-time comparison
-
-**Key Result:**
-- Reduced instability events from 18 → 0 on degenerate prompts
-- +0.10 average confidence improvement on adversarial inputs
-- +0.06 to +0.10 confidence uplift on typical workloads
-
-👉 [View Repo](https://github.com/shubhankartiwari99/llm-generation-control) | [Kaggle Notebook](https://www.kaggle.com/code/shubhankartiwari/qwen-2-5-7b-reliability-benchmark-research-report)
-
----
-
-### 2. LLM Behavioral Regression & CI Gate
-
-**Prevents silent model degradation during version upgrades.**
-
-```
-Eval Dataset → Metric Computation (accuracy, hallucination, format) → Delta Analysis → CI Gate Decision
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-**What I built:**
-- Versioned evaluation datasets with multi-category metrics
-- Accuracy, hallucination detection, and format consistency scoring
-- Policy-based promotion/rejection with configurable thresholds
-- Regression detection gate integrated into CI/CD
-- Audit logging for all promotion decisions with full decision trace
-
-**Key Result:**
-- Rejected candidate with -55% accuracy drop and consistency degradation (0.875 → 1.0)
-- Zero silent regressions post-deployment
-- Full audit trail for every model promotion decision
-
-👉 [View Repo](https://github.com/shubhankartiwari99/drift-aware-fraud-detection)
-
----
-
-### 3. Drift-Aware Fraud Detection System
-
-**Prevents model failure from silent data drift.**
+## Layout
 
 ```
-Production Data → Drift Detection (KL Divergence + PSI) → Performance Tracking → Retraining Decision → Shadow Deployment → Promotion
+src/
+  app/          pages: home, /projects/[slug], /blog/[slug], feed, sitemap
+  components/   sections of the home page (Hero, About, Projects, Experience, ...)
+  data/         projects and posts
+public/         photos, project images, résumé
 ```
 
-**What I built:**
-- Real-time drift detection via KL divergence and PSI with historical timeline
-- Feature shift explanation (identifies top shifted feature causing drift)
-- Automated retraining triggered by drift with cooldown constraints
-- Shadow deployment (candidate model scores every request, non-blocking)
-- Live observability dashboard with drift timeline, shadow vs. production comparison
-- Versioned model registry with full provenance tracking
+## Contact
 
-**Key Result:**
-- Caught model degradation automatically (production vs. candidate comparison prevented deployment failures)
-- Retraining cooldown prevented unstable loops under noisy signals
-- Feature-level drift attribution transformed drift numbers into actionable insights
-
-👉 [View Repo](https://github.com/shubhankartiwari99/drift-aware-fraud-detection) | [Live Demo](https://credit-transaction-anomaly-detectio.vercel.app)
-
----
-
-## ⚡ Highlights
-
-- Built 3 ML systems across inference control, evaluation, and deployment governance
-- Designed decision-based promotion systems using business-aware loss functions
-- Implemented CI-gated model regression detection pipelines with audit logging
-- Focused on reliability, stability, and production ML behavior across the full lifecycle
-
-## 🛠 Tech Stack
-
-**Languages**
-- Java, Python, SQL
-
-**Backend**
-- Spring Boot, FastAPI, REST APIs
-
-**AI/ML**
-- PyTorch, Transformers, Qwen 2.5-7B, sentence-transformers, XGBoost, Scikit-learn
-
-**Infrastructure**
-- OpenShift, Jenkins, Linux, Git, Kaggle T4 GPU, Vercel
-
-**Frontend**
-- Next.js, TypeScript
-
-**Concepts**
-- AI Reliability, LLM Evaluation, Model Governance, Drift Detection, CI/CD
-
-## 📫 Contact
-
-- Email: [tiwarishubhankar@gmail.com](mailto:tiwarishubhankar@gmail.com) · [st3907@columbia.edu](mailto:st3907@columbia.edu)
-- GitHub: [shubhankartiwari99](https://github.com/shubhankartiwari99)
-- LinkedIn: [Shubhankar Tiwari](https://www.linkedin.com/in/shubhankar-tiwari-514040165/)
-- Kaggle: [shubhankartiwari](https://www.kaggle.com/shubhankartiwari)
-
----
-
-[📄 Resume (PDF)](public/Shubhankar_Tiwari_Resume.pdf) | [🌐 Portfolio Site](https://shubhankar-tiwari.vercel.app)
+[st3907@columbia.edu](mailto:st3907@columbia.edu) · [LinkedIn](https://www.linkedin.com/in/shubhankar-tiwari-514040165/) · [Kaggle](https://www.kaggle.com/shubhankartiwari) · [GitHub](https://github.com/shubhankartiwari99)
