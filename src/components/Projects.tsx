@@ -16,6 +16,13 @@ const reveal = {
   transition: { duration: 0.3, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
 };
 
+// Cards come into focus as they rise: a light blur that clears.
+const cardReveal = {
+  initial: { opacity: 0, y: 18, filter: "blur(5px)" } as const,
+  whileInView: { opacity: 1, y: 0, filter: "blur(0px)" } as const,
+  viewport: { once: true, margin: "-60px" } as const,
+};
+
 const filterTabs: { id: "all" | Exclude<ProjectCategory, "columbia">; label: string }[] = [
   { id: "all", label: "All" },
   { id: "llm", label: categoryLabels.llm },
@@ -55,7 +62,7 @@ export default function Projects() {
         <motion.div {...reveal} className="mb-12">
           <div className="flex items-center gap-3 mb-2">
             <span className="eyebrow-index">02</span>
-            <span className="w-6 h-px bg-[rgba(255,255,255,0.2)]" />
+            <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="w-6 h-px bg-[rgba(255,255,255,0.2)] origin-left" />
             <span className="font-code-sm text-[12px] text-[var(--text-muted)]">Work</span>
           </div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -90,10 +97,10 @@ export default function Projects() {
           {columbiaProjects.map((project, idx) => (
             <motion.article
               key={project.slug}
-              initial={reveal.initial}
-              whileInView={reveal.whileInView}
-              viewport={reveal.viewport}
-              transition={{ ...reveal.transition, delay: idx * 0.04 }}
+              initial={cardReveal.initial}
+              whileInView={cardReveal.whileInView}
+              viewport={cardReveal.viewport}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: idx * 0.08 }}
               className="relative rounded-3xl glass-panel overflow-hidden flex flex-col group"
             >
               <div className="relative w-full h-44 overflow-hidden border-b border-[rgba(255,255,255,0.06)]">
@@ -302,10 +309,10 @@ export default function Projects() {
           {visibleProjects.map((project, idx) => (
             <motion.article
               key={project.slug}
-              initial={reveal.initial}
-              whileInView={reveal.whileInView}
-              viewport={reveal.viewport}
-              transition={{ ...reveal.transition, delay: idx * 0.04 }}
+              initial={cardReveal.initial}
+              whileInView={cardReveal.whileInView}
+              viewport={cardReveal.viewport}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: idx * 0.08 }}
               onMouseMove={handleCardMouseMove}
               className="relative rounded-3xl glass-panel spotlight-card card-hover-lift overflow-hidden flex flex-col group"
             >

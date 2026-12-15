@@ -3,9 +3,9 @@
 import { Children, Fragment, isValidElement, type ReactElement, type ReactNode } from "react";
 import { motion } from "framer-motion";
 
-// Section headings come in word by word: each word rises a short way from
-// behind its own edge, one after another. Quick and small on purpose.
-const STAGGER = 0.06;
+// Section headings come in word by word: each word rises from behind its own
+// edge, tilting upright and coming into focus, one after another.
+const STAGGER = 0.08;
 
 type Styled = ReactElement<{ className?: string; children?: ReactNode }>;
 
@@ -49,8 +49,12 @@ export default function MaskReveal({ children }: { children: ReactNode }) {
               <span className={`inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em] ${accentStart ? "ml-[0.14em]" : ""}`}>
                 <motion.span
                   className={`inline-block ${w.className ?? ""}`}
-                  variants={{ hidden: { y: "100%", opacity: 0 }, shown: { y: "0%", opacity: 1 } }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ transformOrigin: "0% 100%" }}
+                  variants={{
+                    hidden: { y: "110%", rotate: 4, opacity: 0, filter: "blur(6px)" },
+                    shown: { y: "0%", rotate: 0, opacity: 1, filter: "blur(0px)" },
+                  }}
+                  transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
                 >
                   {w.text}
                 </motion.span>

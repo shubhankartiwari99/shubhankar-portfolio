@@ -140,7 +140,7 @@ export default function Experience() {
         <motion.div {...reveal} className="mb-12">
           <div className="flex items-center gap-3 mb-2">
             <span className="eyebrow-index">03</span>
-            <span className="w-6 h-px bg-[rgba(255,255,255,0.2)]" />
+            <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="w-6 h-px bg-[rgba(255,255,255,0.2)] origin-left" />
             <span className="font-code-sm text-[12px] text-[var(--text-muted)]">Experience</span>
           </div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
