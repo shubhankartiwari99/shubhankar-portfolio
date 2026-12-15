@@ -71,7 +71,7 @@ export default function About() {
                   I bring that same systems thinking to AI. Over the past year, I&apos;ve been building LLM evaluation tools, reliability frameworks, and model governance pipelines, while getting deeper into Python, PyTorch, and Transformers.
                 </p>
                 <p>
-                  Now I&apos;m at Columbia doing an M.S. in Artificial Intelligence (Finance &amp; Operations concentration) to go deeper on the research side.
+                  Now I&apos;m at Columbia doing an M.S. in Artificial Intelligence (Finance &amp; Operations concentration).
                 </p>
               </div>
             )}

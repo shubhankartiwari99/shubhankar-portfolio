@@ -113,7 +113,7 @@ export default function Skills() {
                 <span className="font-label-caps text-xs">Systems Readiness</span>
               </div>
               <p className="font-body-md text-sm text-[var(--on-surface-variant)] leading-relaxed">
-                Right now I&apos;m focused on the overlap between ML research and production engineering: building evaluation tools, deployment governance, and reliability infrastructure.
+                Right now I&apos;m focused on the overlap between applied ML and production engineering: building evaluation tools, deployment governance, and reliability infrastructure.
               </p>
             </div>
           </div>

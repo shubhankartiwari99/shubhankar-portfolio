@@ -8,7 +8,7 @@ const milestones = [
   {
     title: "MS in Artificial Intelligence",
     subtitle: "Columbia University · New York, NY · Concentration: Finance & Operations",
-    description: "This first semester: fine-tuning small models to call tools, building two agents for a multi-agent investment committee, and forecasting NYC taxi demand and electricity prices. All four projects are under Work.",
+    description: "First semester, now in its last week: fine-tuning small models to call tools, building two agents for a multi-agent investment committee, and forecasting NYC taxi demand and electricity prices. All four projects are under Work.",
     recruiterDescription: [
       "M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027)",
       "Concentration: Finance and Operations",
