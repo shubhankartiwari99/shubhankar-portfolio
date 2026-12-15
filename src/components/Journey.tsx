@@ -1,76 +1,44 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
-import { useRecruiterMode } from "./Providers";
 
 const milestones = [
   {
-    title: "MS in Artificial Intelligence",
-    subtitle: "Columbia University · New York, NY · Concentration: Finance & Operations",
-    description: "First semester, now in its last week: fine-tuning small models to call tools, building two agents for a multi-agent investment committee, and forecasting NYC taxi demand and electricity prices. All four projects are under Work.",
-    recruiterDescription: [
-      "M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027)",
-      "Concentration: Finance and Operations",
-      "Coursework: NLP, Machine Learning, AI for OR and FE, Agentic AI",
-    ],
-    year: "Aug 2026 – Dec 2027",
-    active: true,
+    title: "M.S. in Artificial Intelligence",
+    place: "Columbia University · Finance & Operations",
+    line: "First semester almost done: four team projects in tool-calling models, agents and forecasting.",
+    year: "2026 – 2027",
     columbia: true,
   },
   {
     title: "Software Engineer I A · SME",
-    subtitle: "Bank of America",
-    description: "Promoted to Subject Matter Expert for backend services behind CashPro Search. Owned deployments, CI/CD, and release validation across 17+ cycles. Named inventor on a pending Bank of America patent application (2026).",
-    recruiterDescription: [
-      "Subject Matter Expert (SME) for backend services behind CashPro Search",
-      "Owned OpenShift deployments, CI/CD, release validation, and production stabilization across 17+ release cycles",
-      "Named inventor on a pending Bank of America patent application (2026) in AI for financial services",
-      "Contributed to modernization (JDK 17, Spring 6, cloud enablement) across 13 CashPro services",
-    ],
-    year: "2024 - 2026",
-    active: false,
+    place: "Bank of America",
+    line: "Subject Matter Expert for the backend services behind CashPro Search. Named inventor on a pending patent application.",
+    year: "2024 – 2026",
   },
   {
     title: "Software Engineer I B",
-    subtitle: "Bank of America",
-    description: "Increasing ownership of backend services through feature development, production support, and service reliability. Diagnosed and resolved 20+ production incidents spanning application and infrastructure layers.",
-    recruiterDescription: [
-      "Increasing ownership of backend services across feature development, production support, and service reliability",
-      "Diagnosed and resolved 20+ production incidents spanning application and infrastructure layers",
-    ],
-    year: "2023 - 2024",
-    active: false,
+    place: "Bank of America",
+    line: "Feature work, production support and service reliability on CashPro Search.",
+    year: "2023 – 2024",
   },
   {
     title: "Apprentice",
-    subtitle: "Bank of America",
-    description: "Built foundational experience in enterprise software engineering by contributing to CashPro Search using Java, Spring Boot, and Agile delivery practices.",
-    recruiterDescription: [
-      "Built foundational experience in enterprise software engineering on CashPro Search",
-      "Java, Spring Boot, Agile delivery practices, defect resolution, and production support",
-    ],
-    year: "2022 - 2023",
-    active: false,
+    place: "Bank of America",
+    line: "Started on CashPro Search with Java, Spring Boot and Agile delivery.",
+    year: "2022 – 2023",
   },
   {
     title: "Kaggle Notebooks Expert",
-    subtitle: "Top 4.8% Globally",
-    description: "Notebooks Expert ranked #2,724 / 56,582 (personal best #707). 34 notebooks and 10 bronze medals across ML, DL, NLP, Computer Vision, and regression.",
-    recruiterDescription: [
-      "Kaggle Notebooks Expert ranked #2,724 / 56,582 globally",
-      "34 notebooks and 10 bronze medals across ML, DL, NLP, Computer Vision, and regression",
-    ],
-    year: "2022 - Present",
-    active: false,
+    place: "Top 4.8% globally",
+    line: "#2,724 of 56,582 (best #707), 34 notebooks and 10 bronze medals.",
+    year: "2022 – now",
   },
   {
-    title: "B.Tech CSE",
-    subtitle: "SRM IST · GPA 9.44/10",
-    description: "B.Tech in Computer Science, GPA 9.44/10. Built a foundation in algorithms, data structures, and software engineering. Active in college tech/coding clubs and tech fests.",
-    recruiterDescription: ["B.Tech in Computer Science, GPA 9.44/10. First Class with Distinction. Active in college tech/coding clubs and tech fests."],
-    year: "2018 - 2022",
-    active: false,
+    title: "B.Tech in Computer Science",
+    place: "SRM IST",
+    line: "GPA 9.44/10, First Class with Distinction.",
+    year: "2018 – 2022",
   },
 ];
 
@@ -82,16 +50,6 @@ const reveal = {
 };
 
 export default function Journey() {
-  const recruiterMode = useRecruiterMode();
-
-  const handleCardMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    e.currentTarget.style.setProperty("--mouse-x", `${x}px`);
-    e.currentTarget.style.setProperty("--mouse-y", `${y}px`);
-  };
-
   return (
     <section data-testid="journey-section" id="journey" className="py-16 md:py-24 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)] relative">
       <div className="max-w-[1280px] mx-auto">
@@ -116,77 +74,46 @@ export default function Journey() {
           </div>
         </motion.div>
 
-        {/* Timeline Node List */}
-        <div className="relative ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-6">
-          {/* Radiant vertical gradient rail */}
-          <div className="absolute left-0 top-3 bottom-3 w-px bg-gradient-to-b from-[rgba(255,255,255,0.25)] to-[rgba(255,255,255,0.04)]" />
-          
+        {/* Compact timeline: one line per step; full detail lives in Experience */}
+        <ol className="relative border-l border-[rgba(255,255,255,0.12)] ml-2 sm:ml-3">
           {milestones.map((m, idx) => (
-            <motion.div
+            <motion.li
               key={m.title}
               initial={reveal.initial}
               whileInView={reveal.whileInView}
               viewport={reveal.viewport}
               transition={{ ...reveal.transition, delay: idx * 0.04 }}
-              className="relative group"
+              className="relative pl-6 sm:pl-8 py-4 group"
             >
-              {/* Timeline Node Circle Dot */}
-              <div
-                className={`absolute -left-[31px] sm:-left-[47px] top-2 w-4 h-4 rounded-full border-2 transition-all duration-300 z-10 ${
+              <span
+                aria-hidden
+                className={`absolute -left-[5px] top-[1.4rem] w-[9px] h-[9px] rounded-full border transition-colors duration-200 ${
                   m.columbia
-                    ? "bg-[var(--primary)] border-[var(--primary)] scale-125"
-                    : m.active
-                    ? "bg-white border-white"
-                    : "bg-[#0a0a0a] border-[rgba(255,255,255,0.3)] group-hover:border-white"
+                    ? "bg-[var(--primary)] border-[var(--primary)]"
+                    : "bg-[#0a0a0a] border-[rgba(255,255,255,0.35)] group-hover:border-white"
                 }`}
-              >
-              </div>
-
-              {/* Card Container */}
-              <div
-                onMouseMove={handleCardMouseMove}
-                className={`p-5 sm:p-6 rounded-2xl glass-panel spotlight-card transition-all duration-300 ${
-                  m.columbia
-                    ? "border-[rgba(127,227,185,0.25)]"
-                    : "border-[rgba(255,255,255,0.08)]"
-                }`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <div className="flex items-center gap-2">
-                    {m.columbia && <Sparkles size={16} className="text-[var(--primary)]" />}
-                    <h3 className="font-headline-md text-base sm:text-lg font-semibold text-[var(--on-surface)] transition-colors">
-                      {m.title}
-                    </h3>
-                  </div>
-
-                  <span className={`font-code-sm text-xs px-3 py-1 rounded-full border tracking-wide ${
-                    m.columbia
-                      ? "border-[rgba(127,227,185,0.35)] text-[var(--primary)]"
-                      : "border-[rgba(255,255,255,0.1)] text-[var(--text-muted)]"
-                  }`}>
-                    {m.year}
-                  </span>
-                </div>
-
-                <p className="font-code-sm text-xs text-[var(--text-muted)] mb-3">
-                  {m.subtitle}
-                </p>
-
-                {recruiterMode ? (
-                  <ul className="list-disc pl-5 space-y-1.5 font-body-md text-xs sm:text-sm text-[var(--on-surface-variant)]">
-                    {m.recruiterDescription.map((item) => (
-                      <li key={item} className="leading-relaxed">{item}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="font-body-md text-xs sm:text-sm text-[var(--on-surface-variant)] leading-relaxed">
-                    {m.description}
+              />
+              <div className="grid gap-1 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+                <span
+                  className={`font-code-sm text-xs pt-0.5 ${
+                    m.columbia ? "text-[var(--primary)]" : "text-[var(--text-muted)]"
+                  }`}
+                >
+                  {m.year}
+                </span>
+                <div>
+                  <h3 className="font-headline-md text-sm sm:text-base font-semibold text-[var(--on-surface)]">
+                    {m.title}
+                    <span className="font-normal text-[var(--text-muted)]"> · {m.place}</span>
+                  </h3>
+                  <p className="font-body-md text-xs sm:text-sm text-[var(--on-surface-variant)] leading-relaxed mt-1">
+                    {m.line}
                   </p>
-                )}
+                </div>
               </div>
-            </motion.div>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
