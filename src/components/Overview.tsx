@@ -1,5 +1,6 @@
 "use client";
 
+import MaskReveal from "./MaskReveal";
 import { motion } from "framer-motion";
 import { Cpu, ShieldCheck, Database, GitBranch } from "lucide-react";
 
@@ -48,8 +49,10 @@ export default function Overview() {
             <span className="font-code-sm text-[12px] text-[var(--text-muted)]">How I work</span>
           </div>
           <h2 className="font-headline-lg text-2xl sm:text-3xl md:text-4xl text-[var(--on-surface)]">
+<MaskReveal>
             Systems thinking, <span className="font-serif-italic font-normal text-[var(--on-surface-variant)]">applied to AI.</span>
-          </h2>
+          </MaskReveal>
+</h2>
         </motion.div>
 
         {/* 4 Tenets Grid */}

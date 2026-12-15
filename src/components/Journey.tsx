@@ -1,5 +1,6 @@
 "use client";
 
+import MaskReveal from "./MaskReveal";
 import { motion } from "framer-motion";
 
 const milestones = [
@@ -50,8 +51,10 @@ export default function Journey() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <h2 className="font-headline-lg text-2xl sm:text-3xl md:text-4xl text-[var(--on-surface)]">
+<MaskReveal>
                 How I <span className="font-serif-italic font-normal text-[var(--on-surface-variant)]">got here.</span>
-              </h2>
+              </MaskReveal>
+</h2>
               <p className="font-body-md text-[var(--text-muted)] max-w-2xl mt-2 text-sm sm:text-base">
                 Computer science at SRM, four years at Bank of America, Kaggle on the side, and now an AI master&apos;s at Columbia.
               </p>

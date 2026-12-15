@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import MaskReveal from "./MaskReveal";
 import { motion } from "framer-motion";
 import { Copy, Check, Send, Github, Linkedin, GraduationCap, Sparkles, FileText } from "lucide-react";
 
@@ -41,8 +42,10 @@ export default function Contact() {
             08 · Contact
           </span>
           <h2 className="font-headline-lg text-3xl sm:text-4xl md:text-5xl text-[var(--on-surface)] mb-6">
+<MaskReveal>
             Say <span className="font-serif-italic font-normal text-[var(--on-surface-variant)]">hello.</span>
-          </h2>
+          </MaskReveal>
+</h2>
 
           <p className="font-body-md text-sm sm:text-base text-[var(--text-muted)] max-w-xl mx-auto leading-relaxed mb-10">
             I&apos;m looking for Summer 2027 internships in ML and AI engineering. Happy to talk about agents, forecasting or backend systems.

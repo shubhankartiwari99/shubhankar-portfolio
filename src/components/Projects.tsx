@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import MaskReveal from "./MaskReveal";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Check, Sparkles, Github } from "lucide-react";
 import Link from "next/link";
@@ -60,8 +61,10 @@ export default function Projects() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <h2 className="font-headline-lg text-2xl sm:text-3xl md:text-4xl text-[var(--on-surface)]">
+<MaskReveal>
                 Things I&apos;ve <span className="font-serif-italic font-normal text-[var(--on-surface-variant)]">built.</span>
-              </h2>
+              </MaskReveal>
+</h2>
               <p className="font-body-md text-[var(--text-muted)] max-w-2xl mt-2 text-sm sm:text-base">
                 This fall&apos;s Columbia projects first, then the systems I built on my own.
               </p>

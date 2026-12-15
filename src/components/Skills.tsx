@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import MaskReveal from "./MaskReveal";
 import { motion } from "framer-motion";
 import { Cpu, Database, Server, Award, GraduationCap, Code2, Sparkles } from "lucide-react";
 
@@ -58,8 +59,10 @@ export default function Skills() {
             <span className="font-code-sm text-[12px] text-[var(--text-muted)]">Skills</span>
           </div>
           <h2 className="font-headline-lg text-2xl sm:text-3xl md:text-4xl text-[var(--on-surface)]">
+<MaskReveal>
             Tools I <span className="font-serif-italic font-normal text-[var(--on-surface-variant)]">reach for.</span>
-          </h2>
+          </MaskReveal>
+</h2>
         </motion.div>
 
         {/* Interactive Skill Domains */}

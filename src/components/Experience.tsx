@@ -1,5 +1,7 @@
 "use client";
 
+import MaskReveal from "./MaskReveal";
+
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Shield, Trophy, Award, Calendar } from "lucide-react";
@@ -144,8 +146,10 @@ export default function Experience() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <h2 className="font-headline-lg text-2xl sm:text-3xl md:text-4xl text-[var(--on-surface)]">
+<MaskReveal>
                 Where I&apos;ve <span className="font-serif-italic font-normal text-[var(--on-surface-variant)]">worked.</span>
-              </h2>
+              </MaskReveal>
+</h2>
               <p className="font-body-md text-[var(--text-muted)] max-w-2xl mt-2 text-sm sm:text-base">
                 Four years of backend engineering at Bank of America on the services behind CashPro Search, plus a pending patent application.
               </p>

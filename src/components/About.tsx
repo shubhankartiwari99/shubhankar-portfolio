@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import MaskReveal from "./MaskReveal";
 import { motion } from "framer-motion";
 import { useRecruiterMode } from "./Providers";
 import AnimatedCounter from "./AnimatedCounter";
@@ -25,8 +26,10 @@ export default function About() {
             <span className="font-code-sm text-[12px] text-[var(--text-muted)]">About</span>
           </div>
           <h2 className="font-headline-lg text-2xl sm:text-3xl md:text-4xl text-[var(--on-surface)]">
+<MaskReveal>
             Backend engineer, <span className="font-serif-italic font-normal text-[var(--on-surface-variant)]">now in AI.</span>
-          </h2>
+          </MaskReveal>
+</h2>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
