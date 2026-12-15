@@ -56,11 +56,11 @@ const experiences = [
     summary: "Built foundational experience in enterprise software engineering on the CashPro Search platform.",
     narrative: [
       "Built foundational experience in enterprise software engineering by contributing to the CashPro Search platform using Java, Spring Boot, and Agile delivery practices.",
-      "Assisted with feature development, defect resolution, and production support while collaborating with senior engineers.",
+      "Worked on feature development, defect resolution and production support alongside senior engineers.",
     ],
     bullets: [
       "Built foundational experience in enterprise software engineering contributing to the CashPro Search platform using Java, Spring Boot, and Agile delivery",
-      "Assisted with feature development, defect resolution, and production support while collaborating with senior engineers",
+      "Worked on feature development, defect resolution and production support alongside senior engineers",
     ],
     tags: ["Java", "Spring Boot", "JUnit", "Microservices", "Agile"],
   },
