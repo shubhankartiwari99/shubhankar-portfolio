@@ -8,11 +8,11 @@ const milestones = [
   {
     title: "MS in Artificial Intelligence",
     subtitle: "Columbia University · New York, NY · Concentration: Finance & Operations",
-    description: "First semester done: fine-tuned small models to call tools, built two agents for a multi-agent investment committee, and forecast NYC taxi demand and electricity prices. All four projects are under Work.",
+    description: "This first semester: fine-tuning small models to call tools, building two agents for a multi-agent investment committee, and forecasting NYC taxi demand and electricity prices. All four projects are under Work.",
     recruiterDescription: [
       "M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027)",
       "Concentration: Finance and Operations",
-      "Interests include ML Systems, AI Reliability, LLM Evaluation, and next-generation intelligent systems",
+      "Interests include ML Systems, AI Reliability, LLM Evaluation and agent systems",
     ],
     year: "Aug 2026 – Dec 2027",
     active: true,
@@ -66,9 +66,9 @@ const milestones = [
   },
   {
     title: "B.Tech CSE",
-    subtitle: "SRM IST · 94.4% GPA",
-    description: "Graduated with 94.4% GPA in Computer Science. Built foundation in algorithms, data structures, and software engineering. Active in college tech/coding clubs and tech fests.",
-    recruiterDescription: ["Graduated with 94.4% GPA in Computer Science. First Class with Distinction. Active in college tech/coding clubs and tech fests."],
+    subtitle: "SRM IST · GPA 9.44/10",
+    description: "B.Tech in Computer Science, GPA 9.44/10. Built a foundation in algorithms, data structures, and software engineering. Active in college tech/coding clubs and tech fests.",
+    recruiterDescription: ["B.Tech in Computer Science, GPA 9.44/10. First Class with Distinction. Active in college tech/coding clubs and tech fests."],
     year: "2018 - 2022",
     active: false,
   },

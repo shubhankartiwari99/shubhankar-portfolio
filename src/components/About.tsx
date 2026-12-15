@@ -99,7 +99,7 @@ export default function About() {
 
             <div className="p-5 rounded-2xl glass-panel border-[rgba(255,255,255,0.08)] hover:border-[rgba(255,255,255,0.18)] transition-colors">
               <div className="font-display-xl text-2xl sm:text-3xl text-[var(--on-surface)] font-bold">
-                94.4%
+                9.44<span className="text-base text-[var(--text-muted)] font-normal">/10</span>
               </div>
               <div className="font-code-sm text-xs text-[var(--text-muted)] mt-1">
                 B.Tech CSE GPA (SRM IST)

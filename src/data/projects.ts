@@ -36,11 +36,15 @@ export interface Project {
   keyInsight?: string;
   systemCapabilities?: string[];
   demoGif?: string;
+  imageAlt?: string;
+  imageFit?: "cover" | "contain";
 }
 
 export const projects: Project[] = [
   {
     slug: "investment-committee",
+    image: "/projects/investment-committee.jpg",
+    imageAlt: "The Investment Committee app answering whether AAPL is cheap on live data, with the value and technical analysts, the vote table and the verdict",
     category: "columbia",
     title: "AI Investment Committee",
     course: "Agentic AI · Columbia University",
@@ -114,6 +118,9 @@ The code stays private because the tool-calling dataset is gated for research us
   },
   {
     slug: "yellowgrid",
+    image: "/projects/yellowgrid.jpg",
+    imageAlt: "YellowGrid charts: forecast error by 2024 test month for each model, and Random Forest error by borough and hour",
+    imageFit: "contain",
     category: "columbia",
     title: "YellowGrid: NYC Taxi Demand Forecasting",
     course: "Machine Learning for OR & FE · Columbia University",
@@ -148,6 +155,8 @@ My part was making the comparison honest: time-ordered validation, the evaluatio
   },
   {
     slug: "ev-charging",
+    image: "/projects/ev-charging.jpg",
+    imageAlt: "The EV charging advisor agent in Google ADK answering when electricity is cheapest and how many EVs need charging",
     category: "columbia",
     title: "Price Forecasts for EV Charging",
     course: "AI for OR & FE · Columbia University",
@@ -368,7 +377,7 @@ The goal was to address a real gap: most open-source LLMs handle formal Hindi re
 
 Recognised mid-project that Sarvam AI had advanced significantly in the same space with more compute and a dedicated research team. Rather than continuing a follower project, pivoted toward the more interesting problem hiding inside the work: building rigorous behavioral reliability evaluation infrastructure for open-source LLMs. That pivot evolved into the overarching LLM Inference Systems project, moving from raw training to systemic distribution shaping, guardrails, and audit-grade performance evaluation.`,
     tags: ["Python", "LLM", "NLP", "LoRA", "HuggingFace", "Transformers"],
-    github: "https://github.com/shubhankartiwari99/indian-multilingual-llm",
+    github: "https://github.com/shubhankartiwari99/llm-behavior-evaluation",
     link: "https://www.kaggle.com/code/shubhankartiwari/canonical-dataset-for-indian-desi-multilingual-llm",
     featured: false,
     image: "https://images.pexels.com/photos/17485657/pexels-photo-17485657.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",

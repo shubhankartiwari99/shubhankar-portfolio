@@ -18,7 +18,7 @@ export default function ProjectContent({ project }: Props) {
         {project.image ? (
           <Image
             src={project.image}
-            alt={project.title}
+            alt=""
             fill
             priority
             className="object-cover opacity-40"
@@ -174,6 +174,34 @@ export default function ProjectContent({ project }: Props) {
               </>
             )}
           </motion.section>
+        )}
+
+        {/* Screenshot of the real project */}
+        {project.image?.startsWith("/projects/") && !project.demoGif && (
+          <motion.figure
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.15 }}
+            className="mb-12"
+          >
+            <div
+              className={`relative aspect-video rounded-xl overflow-hidden border ${project.imageFit === "contain" ? "bg-white" : ""}`}
+              style={{ borderColor: "var(--border)" }}
+            >
+              <Image
+                src={project.image}
+                alt={project.imageAlt ?? project.title}
+                fill
+                sizes="(max-width: 896px) 100vw, 896px"
+                className={project.imageFit === "contain" ? "object-contain p-3" : "object-cover object-top"}
+              />
+            </div>
+            {project.imageAlt && (
+              <figcaption className="mt-3 text-sm" style={{ color: "var(--muted)" }}>
+                {project.imageAlt}
+              </figcaption>
+            )}
+          </motion.figure>
         )}
 
         {/* Demo GIF */}

@@ -20,11 +20,11 @@ export default function ProjectCover({
     return (
       <Image
         src={project.image}
-        alt={project.title}
+        alt={project.imageAlt ?? project.title}
         fill
         priority={priority}
         sizes={sizes}
-        className={`object-cover ${className}`}
+        className={`${project.imageFit === "contain" ? "object-contain bg-white p-2" : "object-cover object-top"} ${className}`}
       />
     );
   }

@@ -14,8 +14,21 @@ const reveal = {
 export default function Contact() {
   const [copied, setCopied] = useState(false);
 
-  const copyEmail = (email: string) => {
-    navigator.clipboard.writeText(email);
+  const copyEmail = async (email: string) => {
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      // Older browsers and non-secure pages: fall back to a hidden text box.
+      const box = document.createElement("textarea");
+      box.value = email;
+      box.setAttribute("readonly", "");
+      box.style.position = "absolute";
+      box.style.left = "-9999px";
+      document.body.appendChild(box);
+      box.select();
+      document.execCommand("copy");
+      document.body.removeChild(box);
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
