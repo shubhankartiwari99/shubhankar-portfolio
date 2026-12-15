@@ -150,6 +150,36 @@ This part of the project doesn't make for a good demo, but every number in the r
     `,
   },
   {
+    slug: "four-untrained-tokens",
+    title: "Four tokens that stalled our fine-tuning",
+    date: "2026-12-15",
+    tags: ["LLM", "Fine-tuning", "PyTorch", "Columbia"],
+    excerpt:
+      "Our first LoRA run stalled at a dev loss of 0.74. The cause was four token embeddings that had never been trained, and that LoRA couldn't touch.",
+    readTime: "4 min read",
+    content: `
+For our NLP project at Columbia, we asked whether a small open model can learn to call tools reliably. We fine-tuned Qwen2.5 at 0.5B and 1.5B parameters on tool-calling data, and compared how much data it takes, LoRA against full fine-tuning, and how much general ability the models lose along the way.
+
+I led training, and wrote our own PyTorch training loop for both LoRA and full fine-tuning. This post is about the first problem that loop ran into.
+
+---
+
+Our first pilot run stalled. Dev loss stopped at 0.74 and wouldn't come down.
+
+A tool call has to be marked in the model's output, so the code around the model knows where a call starts and ends. Special tokens do that job, along with the tokens that mark whose turn it is in a chat.
+
+Every token the model reads or writes is looked up in an embedding table, a learned vector for each token. I traced the stall to four rows of that table, for chat and tool-call tokens, which had never been trained. The model was being asked to produce exactly the tokens it had no useful representation for.
+
+LoRA can't repair that by itself. It freezes the original weights, the embedding table included, and trains small adapter matrices on top. So those four rows stayed as they started, and the adapters had to work around them.
+
+---
+
+The fix was to train those four rows alongside the LoRA adapters. Dev loss went from 0.74 to 0.060.
+
+When a task depends on special tokens, it's worth checking their embeddings before tuning anything else: compare their norms with ordinary tokens, and confirm they change during training. A stalled loss can come from a handful of rows that the optimizer never touches.
+    `,
+  },
+  {
     slug: "building-indian-multilingual-llm",
     title: "Building an Indian Multilingual LLM: Why I Had to Solve Reliability First",
     date: "2026-01-20",
