@@ -86,7 +86,6 @@ export default function Projects() {
           <h3 className="text-lg sm:text-xl text-[var(--on-surface)] font-medium">
             Columbia <span className="font-serif-italic text-[var(--text-muted)]">· Fall 2026</span>
           </h3>
-          <span className="font-code-sm text-[12px] text-[var(--text-muted)]">Team projects · my part listed on each</span>
         </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-20">
           {columbiaProjects.map((project, idx) => (
