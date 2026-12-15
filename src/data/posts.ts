@@ -10,6 +10,146 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "worse-forecast-same-bill",
+    title: "A worse forecast, the same bill",
+    date: "2026-12-15",
+    tags: ["ML", "Forecasting", "Evaluation", "Columbia"],
+    excerpt:
+      "We shifted every electricity price forecast up by 50 EUR/MWh. The error got 4.5 times worse. The cost of charging the car didn't move at all.",
+    readTime: "5 min read",
+    content: `
+The project sounded simple. Forecast tomorrow's electricity prices, then use the forecast to decide when an electric vehicle should charge. Sarthak Agrawal and I built it for AI for OR & FE at Columbia this fall.
+
+We started where most forecasting work starts, with forecast error: how far each predicted price is from the real one. For this problem that measure didn't match the decision we cared about.
+
+---
+
+What a charging schedule needs is to know which hours will be cheapest. If the car needs four hours of charging overnight, the only thing the forecast has to get right is the order of the hours. Get the order right and you charge in the cheap hours, whatever the exact numbers are.
+
+To test this, we took our forecasts and added 50 EUR/MWh to every hour.
+
+The forecast error got 4.5 times worse. The charging cost didn't change at all. Every hour moved up by the same amount, so the cheapest hours stayed the cheapest hours.
+
+We then looked at every day in the test year. The days where the model's forecast error was low and the days where its schedule cost the least were essentially unrelated. A lower forecast error didn't mean a cheaper charge.
+
+---
+
+So we changed what we measured. For each day we worked out two schedules: a naive one, and one with perfect knowledge of the next day's prices. The gap between their costs is the most a forecast could ever save. We scored each model by how much of that gap it closed.
+
+Our target was 50%. A gradient-boosting model closed 78.3% of the gap. An ensemble of five BiLSTMs, trained with different seeds, closed 77.3%.
+
+Choosing the metric first also changed how we built the models. They predict each hour's deviation from the past 7-day average price instead of the raw price, since the shape of the day matters more than its level. And the hours when cars are plugged in carry more weight in training, because mistakes there are the ones that cost money.
+
+---
+
+What I'd do differently from the start: write down the decision the model feeds before picking a metric. Here the decision only needed a ranking of hours, and forecast error doesn't measure ranking.
+    `,
+  },
+  {
+    slug: "baselines-vs-always-up",
+    title: "None of our baselines beat \"always up\"",
+    date: "2026-12-15",
+    tags: ["ML", "Agents", "Evaluation", "Finance", "Columbia"],
+    excerpt:
+      "Before trusting our agents to make stock calls, we tested five simple prediction models. Not one beat a rule that says the price always goes up. That result shaped the whole product.",
+    readTime: "4 min read",
+    content: `
+Our Agentic AI team at Columbia built an AI investment committee: an assistant that answers plain-English questions about a stock, an ETF or a portfolio, with specialist agents working from live market data.
+
+The tempting version of that product answers "should I buy?" with a confident yes or no. Before we built anything like that, we wanted to know whether prediction was even on the table.
+
+---
+
+So Anushka Nevgi and I built five non-LLM baselines, simple models that try to predict where a price goes next. The idea for these baselines came from our course mentor. We built them and tested them walk-forward: train on the past, predict the next period, step forward, repeat. A model never sees data from after the day it's predicting.
+
+The bar to beat was the dumbest rule we could think of: the price always goes up.
+
+None of the five beat it.
+
+Over most stretches of recent market history, prices have drifted upward, so "always up" is right more often than it's wrong. A model has to find a real, repeatable signal to do better, and price moves don't give up much of one.
+
+---
+
+The result changed what we built. If simple models couldn't beat always-up, a language model wording a prediction wasn't going to either. It would just sound more convincing.
+
+So the agents don't predict. They report evidence: what the valuation, the price trend and the wider market data show, where the specialists agree and where they don't. The user gets the reasoning and the numbers behind it, and makes the call.
+
+---
+
+Of everything we tested, this negative result changed the design the most. It's also cheap to run, so I'd build these baselines first on any project that's tempted to predict prices.
+    `,
+  },
+  {
+    slug: "fact-checker-not-clever",
+    title: "A fact checker that doesn't need to be clever",
+    date: "2026-12-15",
+    tags: ["LLM", "Agents", "Reliability", "Columbia"],
+    excerpt:
+      "Our investment assistant states 321 of 324 key numbers correctly. The fact checker behind that does one simple thing: it refuses any number it can't trace to a tool call.",
+    readTime: "5 min read",
+    content: `
+Language models are fluent with numbers they don't have. Ask a chatbot for a company's price-to-earnings ratio and you'll often get a precise, plausible, made-up figure.
+
+For our Agentic AI project at Columbia, an assistant that answers questions about stocks and portfolios, that was the failure we cared about most. I owned the fact checker.
+
+---
+
+The choice that made it work came before the checker existed. Python computes every number, from real data sources: SEC filings, FRED, market prices and WRDS. Every tool call is written to a SQLite log for that run. The language model only routes the question to the right agents and words the final answer, so none of the numbers the user sees come from the model's own arithmetic.
+
+With that split in place, the fact checker can stay simple. It checks where a number came from, not whether it's true. For every number in a drafted answer, it looks for that number in this run's tool log. If a sentence carries a number it can't trace, the sentence is dropped.
+
+---
+
+We tested it on a 60-question benchmark across three live runs. The system stated 321 of 324 key numbers correctly, while a chatbot with no data access stated 4 of 108. Our system made no untraceable claims. All 51 of the chatbot's claims were untraceable.
+
+The second result matters most to me. When a traced number is wrong, you can follow the log to the call that produced it and fix the bug. A number with no source gives you nothing to follow.
+
+---
+
+We could have used a second language model to read each answer and judge whether it sounded right. That checker would make its own mistakes, and they'd be harder to find. Making the numbers traceable first let the check be a plain lookup.
+    `,
+  },
+  {
+    slug: "time-ordered-validation-taxi",
+    title: "Why I validated taxi forecasts in time order",
+    date: "2026-12-15",
+    tags: ["ML", "Forecasting", "Evaluation", "Columbia"],
+    excerpt:
+      "A random train-test split lets a forecasting model learn from the future. For our NYC taxi demand project, I built validation that never lets that happen, and a test that checks it.",
+    readTime: "5 min read",
+    content: `
+YellowGrid, our project for ML for OR & FE at Columbia, forecasts hourly yellow-taxi pickups across all 262 NYC taxi zones. We compared six models, from a simple historical average up to gradient boosting.
+
+My part was making that comparison honest.
+
+---
+
+The default way to evaluate a model is a random split: shuffle the rows, hold some back, test on those. For time series, that makes the test too easy.
+
+Taxi demand at 6 PM on a Tuesday looks a lot like demand at 5 PM and 7 PM the same day. With a random split, the model trains on the hours on either side of the hour it's tested on. That's filling in a gap rather than forecasting, and the score comes out better than the model deserves.
+
+---
+
+So everything ran in time order. Validation used five expanding monthly folds: each fold trains on everything up to a month and tests on the month after it. The final tests, December 2023 and 2024, stayed untouched until the end.
+
+I also wrote a test to check that this holds. It changes the labels in the test period and confirms that the forecasts stay the same. If any forecast could see the answers, the test would fail. Anushka wrote a separate test for leakage through the features.
+
+With that in place, a random forest cut the mean absolute error from about 5.0 trips per zone-hour, for the historical average, to about 3.0. That's 39% lower on December 2023 and 27% lower on 2024.
+
+The gap between those two numbers suggests the advantage shrinks the further the test period sits from the training data. A random split can't show that, because it has no notion of time.
+
+---
+
+I also ran a study we were curious about: does adding Uber and Lyft trips to the training data help forecast yellow taxis? It did, a little: 2.4% lower error on yellow-taxi demand.
+
+Finally, I put the whole pipeline into one Colab notebook with 16 tests, which reproduces every number in the report to within 0.75%.
+
+---
+
+This part of the project doesn't make for a good demo, but every number in the report depends on it.
+    `,
+  },
+  {
     slug: "building-indian-multilingual-llm",
     title: "Building an Indian Multilingual LLM: Why I Had to Solve Reliability First",
     date: "2026-01-20",
