@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Project } from "@/lib/content";
+import { projectHref, type Project } from "@/lib/content";
 import Status from "./Status";
 
 function teamLine(p: Project): string | null {
@@ -14,7 +14,7 @@ export default function ProjectRows({ projects }: { projects: Project[] }) {
       {projects.map((p) => {
         const team = teamLine(p);
         return (
-          <Link key={p.slug} href={`/projects/${p.slug}`} className="row">
+          <Link key={p.slug} href={projectHref(p.slug)} className="row">
             <div className="row-head">
               <span className="row-title">{p.title}</span>
               <Status status={p.status} />

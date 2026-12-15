@@ -30,7 +30,7 @@ const internalBoA = [
   /\b\d+\+?\s*production\s+(issues|incidents)\b/i,
 ];
 // 2. No stock photos.
-const stockHosts = /images\.(unsplash|pexels)\.com/i;
+const stockHosts = ["images.unsplash.com", "images.pexels.com"];
 // 3. Writing style: no em dashes in published text.
 const emDash = /—/;
 
@@ -42,7 +42,7 @@ for (const file of textFiles) {
     const m = text.match(re);
     if (m) errors.push(`${rel}: internal Bank of America count "${m[0]}" (keep only public CashPro figures)`);
   }
-  if (stockHosts.test(text)) errors.push(`${rel}: stock photo host; use your own figures or none`);
+  if (stockHosts.some((host) => text.includes(host))) errors.push(`${rel}: stock photo host; use your own figures or none`);
   if (rel.startsWith("content") && emDash.test(text)) errors.push(`${rel}: em dash in published text`);
   if (rel.startsWith("content") && /\bTODO\b/.test(text)) warnings.push(`${rel}: has a TODO`);
 }

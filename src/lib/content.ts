@@ -69,15 +69,28 @@ export interface EducationEntry {
 const STATUSES: ProjectStatus[] = ["ongoing", "submitted", "completed"];
 const GROUPS: ProjectGroup[] = ["columbia", "independent"];
 
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 function readDir(sub: string): { slug: string; raw: string }[] {
   const dir = path.join(CONTENT_DIR, sub);
   return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith(".md"))
-    .map((f) => ({
-      slug: f.replace(/\.md$/, ""),
-      raw: fs.readFileSync(path.join(dir, f), "utf8"),
-    }));
+    .map((f) => {
+      const slug = f.slice(0, -3);
+      if (!SLUG.test(slug)) {
+        throw new Error(`content/${sub}/${f}: file names must be lowercase letters, digits and hyphens`);
+      }
+      return { slug, raw: fs.readFileSync(path.join(dir, f), "utf8") };
+    });
+}
+
+export function projectHref(slug: string): string {
+  return `/projects/${encodeURIComponent(slug)}`;
+}
+
+export function postHref(slug: string): string {
+  return `/blog/${encodeURIComponent(slug)}`;
 }
 
 function requireString(value: unknown, field: string, file: string): string {

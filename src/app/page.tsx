@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ProjectRows from "@/components/ProjectRows";
-import { getExperience, getPosts, getProjects, formatDate } from "@/lib/content";
+import { getExperience, getPosts, getProjects, formatDate, postHref } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export default function Home() {
@@ -106,7 +106,7 @@ export default function Home() {
         </h2>
         <div className="rows">
           {posts.map((post) => (
-            <Link key={post.slug} href={`/blog/${post.slug}`} className="row">
+            <Link key={post.slug} href={postHref(post.slug)} className="row">
               <div className="row-head">
                 <span className="row-title">{post.title}</span>
                 <span className="meta">{formatDate(post.date)}</span>
