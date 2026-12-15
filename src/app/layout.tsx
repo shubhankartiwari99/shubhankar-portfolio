@@ -1,109 +1,79 @@
-import type { Metadata } from "next";
-import { Syne, JetBrains_Mono, Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import Providers from "@/components/Providers";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { site } from "@/lib/site";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-syne-var",
+const sans = Inter({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
+const serif = Newsreader({
+  variable: "--font-serif",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
 });
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const outfit = Outfit({
-  variable: "--font-outfit-var",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "600", "700", "800"],
-});
+const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Shubhankar Tiwari | Software Engineer · AI Reliability · ML Systems",
-  description:
-    "Software Engineer with 4+ years of enterprise backend experience. M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027). Building AI Reliability, ML Systems, and LLM Evaluation infrastructure. Kaggle Notebooks Expert (#2,441).",
-  metadataBase: new URL("https://shubhankar-tiwari.vercel.app"),
-  alternates: {
-    types: {
-      "application/rss+xml": "/feed.xml",
-    },
-  },
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s · ${site.name}` },
+  description: site.description,
+  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
-    title: "Shubhankar Tiwari · Software Engineer · AI Reliability · ML Systems",
-    description:
-      "Software Engineer with 4+ years enterprise backend experience · M.S. in AI at Columbia University. Building AI Reliability, ML Systems, and LLM Evaluation infrastructure.",
-    url: "https://shubhankar-tiwari.vercel.app",
-    siteName: "Shubhankar Tiwari",
-    images: [{ url: "https://shubhankar-tiwari.vercel.app/og_final.png", width: 1200, height: 630, alt: "Shubhankar Tiwari · Software Engineer · AI Reliability · ML Systems" }],
     type: "website",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    url: site.url,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Shubhankar Tiwari · Software Engineer · AI Reliability · ML Systems",
-    description: "Software Engineer with 4+ years of enterprise backend experience. M.S. in AI at Columbia (Expected Dec 2027). Building AI Reliability, ML Systems, and LLM Evaluation infrastructure.",
-    images: ["https://shubhankar-tiwari.vercel.app/og_final.png"],
-  },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description },
 };
 
-const jsonLd = {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf9f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#141413" },
+  ],
+};
+
+// Runs before first paint so the page never flashes the wrong theme.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})()`;
+
+const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Shubhankar Tiwari",
-  jobTitle: "Software Engineer",
-  worksFor: {
-    "@type": "Organization",
-    name: "Bank of America",
-  },
-  url: "https://shubhankar-tiwari.vercel.app",
-  sameAs: [
-    "https://github.com/shubhankartiwari99",
-    "https://www.linkedin.com/in/shubhankartiw1/",
-    "https://www.kaggle.com/shubhankartiwari",
-    "https://twitter.com/Shubhankar2911",
-  ],
+  name: site.name,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  sameAs: Object.values(site.links),
   alumniOf: [
-    {
-      "@type": "EducationalOrganization",
-      name: "SRM Institute of Science and Technology",
-    },
-    {
-      "@type": "EducationalOrganization",
-      name: "Columbia University",
-      description: "MS in Artificial Intelligence (Expected Dec 2027)",
-    },
+    { "@type": "CollegeOrUniversity", name: "Columbia University" },
+    { "@type": "CollegeOrUniversity", name: "SRM Institute of Science and Technology" },
   ],
-  knowsAbout: [
-    "Java", "Spring Boot", "Microservices", "REST APIs", "OpenShift",
-    "CI/CD", "Python", "SQL", "Machine Learning", "Deep Learning",
-    "LLM Evaluation", "AI Reliability", "ML Systems", "AI Infrastructure",
-    "Behavioral Consistency", "Monte Carlo Sampling",
-    "HuggingFace Transformers", "ROUGE-L", "Sentence Embeddings",
-    "Regression Testing", "Production Incident Triage",
-  ],
-  description:
-    "Software Engineer with 4+ years of enterprise backend experience. M.S. in Artificial Intelligence at Columbia University (Expected Dec 2027). Building AI Reliability, ML Systems, and LLM Evaluation infrastructure. Kaggle Notebooks Expert (#2,441 / 59,663).",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className={`${syne.variable} ${jetbrainsMono.variable} ${outfit.variable} antialiased`}>
-        <Providers>
-          {children}
-        </Providers>
+      <body>
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4">
+          Skip to content
+        </a>
+        <div className="wrap">
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </div>
         <Analytics />
         <SpeedInsights />
       </body>

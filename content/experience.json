@@ -1,0 +1,52 @@
+{
+  "work": [
+    {
+      "org": "Bank of America",
+      "place": "Hyderabad",
+      "period": "Apr 2022 – Jul 2026",
+      "roles": [
+        "Software Engineer I A (2024–2026)",
+        "Software Engineer I B (2023–2024)",
+        "Apprentice (2022–2023)"
+      ],
+      "context": "I worked on the backend of CashPro Search, the search feature in Bank of America's CashPro corporate banking platform. Bank of America has publicly reported 550,000+ CashPro users at 40,000 companies and 18M+ searches since CashPro Search launched.",
+      "points": [
+        "Built and maintained Java and Spring Boot microservices for CashPro Search, and handled OpenShift deployments, CI/CD and release checks.",
+        "Became my team's subject matter expert for CashPro Search and the first contact for production issues raised by other teams.",
+        "Worked on moving services to JDK 17 and Spring 6 and containerizing them for cloud deployment.",
+        "Debugged production issues across SSL certificates, database connectivity, rule-engine dependencies and deployments.",
+        "Led AI adoption sessions for colleagues in my line of business, and organized employee engagement events in Hyderabad.",
+        "Named inventor on a pending Bank of America patent application in AI for financial services.",
+        "Received Gold, Silver and Bronze Global Recognition awards."
+      ]
+    },
+    {
+      "org": "HighRadius Technologies",
+      "place": "",
+      "period": "Aug 2021 – Mar 2022",
+      "roles": [
+        "Product Development Trainee"
+      ],
+      "context": "",
+      "points": [
+        "Built full-stack modules for order-to-cash and treasury products in Java, JavaScript and Python."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "org": "Columbia University",
+      "place": "New York",
+      "period": "Aug 2026 – Dec 2027 (expected)",
+      "degree": "M.S. in Artificial Intelligence, Finance and Operations concentration",
+      "note": "Fall 2026: Natural Language Processing, Machine Learning for OR and FE, Agentic AI, AI for OR and FE."
+    },
+    {
+      "org": "SRM Institute of Science and Technology",
+      "place": "Chennai",
+      "period": "2018 – 2022",
+      "degree": "B.Tech in Computer Science and Engineering",
+      "note": "CGPA 9.44 / 10, First Class with Distinction."
+    }
+  ]
+}

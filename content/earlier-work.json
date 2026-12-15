@@ -1,0 +1,7 @@
+[
+  { "title": "Workout song recommender", "year": "2021", "note": "Clustered songs by tempo and lyric sentiment to match exercise intensity. With Tanish Maheshwari." },
+  { "title": "Headline generation with LSTMs", "year": "2021", "note": "Next-word prediction on a news headline corpus." },
+  { "title": "Trigger word detection", "year": "2021", "note": "Spectrogram-based model that detects the word \"activate\" in audio." },
+  { "title": "Face recognition with OpenCV", "year": "2020", "note": "Face, eye and smile detection with Haar cascades." },
+  { "title": "Estadísticos", "year": "2020", "note": "Stock price prediction and diabetes classification, SRM coursework." }
+]

@@ -1,44 +1,35 @@
-import { getAllPosts } from "@/data/posts";
+import { getPosts } from "@/lib/content";
+import { site } from "@/lib/site";
 
-export async function GET() {
-  const posts = getAllPosts();
-  const siteUrl = "https://shubhankar-tiwari.vercel.app";
-  
-  const rssItems = posts.map((post) => `
-    <item>
-      <title><![CDATA[${post.title}]]></title>
-      <link>${siteUrl}/blog/${post.slug}</link>
-      <guid isPermaLink="true">${siteUrl}/blog/${post.slug}</guid>
-      <pubDate>${new Date(post.date).toUTCString()}</pubDate>
-      <description><![CDATA[${post.excerpt}]]></description>
-      <category>${post.tags.join(", ")}</category>
-    </item>
-  `).join("");
+export const dynamic = "force-static";
 
-  const rss = `<?xml version="1.0" encoding="UTF-8"?>
+function escape(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+export function GET() {
+  const items = getPosts()
+    .map(
+      (p) => `    <item>
+      <title>${escape(p.title)}</title>
+      <link>${site.url}/blog/${p.slug}</link>
+      <guid isPermaLink="true">${site.url}/blog/${p.slug}</guid>
+      <pubDate>${new Date(`${p.date}T12:00:00Z`).toUTCString()}</pubDate>
+      <description>${escape(p.excerpt)}</description>
+    </item>`,
+    )
+    .join("\n");
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Shubhankar Tiwari - Blog</title>
-    <link>${siteUrl}/blog</link>
-    <description>Thoughts on backend systems, production engineering, and applied AI from a Software Engineer at Bank of America.</description>
+    <title>${site.name}: Writing</title>
+    <link>${site.url}/blog</link>
+    <description>Notes on ML evaluation, reliability and moving from backend engineering into AI.</description>
     <language>en-us</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    <atom:link href="${siteUrl}/feed.xml" rel="self" type="application/rss+xml"/>
-    <managingEditor>tiwarishubhankar@gmail.com (Shubhankar Tiwari)</managingEditor>
-    <webMaster>tiwarishubhankar@gmail.com (Shubhankar Tiwari)</webMaster>
-    <image>
-      <url>${siteUrl}/og_final.png</url>
-      <title>Shubhankar Tiwari - Blog</title>
-      <link>${siteUrl}/blog</link>
-    </image>
-    ${rssItems}
+    <atom:link href="${site.url}/feed.xml" rel="self" type="application/rss+xml"/>
+${items}
   </channel>
 </rss>`;
-
-  return new Response(rss, {
-    headers: {
-      "Content-Type": "application/xml",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600",
-    },
-  });
+  return new Response(xml, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });
 }
