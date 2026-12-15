@@ -428,6 +428,11 @@ h2 > .font-serif-italic {
   line-height: 0.8;
   white-space: nowrap;
   user-select: none;
+  /* The tight letter-spacing pulls the last letter past the text box, and a
+     background-clip: text fill stops at that box, cutting the R's right edge.
+     Equal padding on both sides gives the fill room and keeps both copies of
+     the name centred on top of each other. */
+  padding-inline: 0.08em;
 }
 
 .hero-name-fill {
