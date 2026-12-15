@@ -9,10 +9,6 @@ export const metadata: Metadata = {
   description: "Columbia coursework from Fall 2026 and independent projects in LLMs, ML systems and data science.",
 };
 
-function statusLabel(status: Project["status"]) {
-  return status === "In Progress" ? "Fall 2026" : status;
-}
-
 function ProjectRow({ project }: { project: Project }) {
   return (
     <article className="relative group rounded-3xl border border-[rgba(255,255,255,0.08)] bg-[#121212] overflow-hidden transition-colors duration-200 hover:border-[rgba(255,255,255,0.18)]">
@@ -27,15 +23,17 @@ function ProjectRow({ project }: { project: Project }) {
 
         <div className="p-6 flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 mb-2 font-code-sm text-[11px]">
+            {project.status !== "In Progress" && (
             <span
               className={`px-2 py-0.5 rounded-full border ${
-                project.status === "In Progress" || project.status === "Active"
+                project.status === "Active"
                   ? "border-[rgba(127,227,185,0.35)] text-[var(--primary)]"
                   : "border-[rgba(255,255,255,0.12)] text-[var(--text-muted)]"
               }`}
             >
-              {statusLabel(project.status)}
+              {project.status}
             </span>
+            )}
             <span className="text-[var(--text-muted)]">{project.course ?? categoryLabels[project.category]}</span>
             <span className="text-[var(--muted-fg)]">· {project.year}</span>
           </div>

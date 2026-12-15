@@ -63,19 +63,17 @@ export default function ProjectContent({ project }: Props) {
           transition={{ duration: 0.4, delay: 0.1 }}
         >
           <div className="flex flex-wrap items-center gap-3 mb-4">
+            {project.status !== "In Progress" && (
             <span
               className="font-mono text-xs px-2.5 py-1 rounded-full"
               style={{
-                background: project.status === "Active" ? "rgba(34, 197, 94, 0.15)" :
-                           project.status === "In Progress" ? "var(--accent-dim)" :
-                           "rgba(100, 100, 100, 0.15)",
-                color: project.status === "Active" ? "#22c55e" :
-                       project.status === "In Progress" ? "var(--accent)" :
-                       "var(--muted)",
+                background: project.status === "Active" ? "rgba(34, 197, 94, 0.15)" : "rgba(100, 100, 100, 0.15)",
+                color: project.status === "Active" ? "#22c55e" : "var(--muted)",
               }}
             >
-              {project.status === "In Progress" ? "Fall 2026" : project.status}
+              {project.status}
             </span>
+            )}
             <span className="font-mono text-xs flex items-center gap-1" style={{ color: "var(--muted-fg)" }}>
               <Calendar size={12} />
               {project.year}
