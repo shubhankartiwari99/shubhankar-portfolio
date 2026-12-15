@@ -160,7 +160,7 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--bg)] to-transparent z-20" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--bg)] to-transparent z-20 pointer-events-none" />
       </div>
 
       {/* Below the stage on small screens, in the bottom corners on large ones */}
@@ -170,10 +170,10 @@ export default function Hero() {
         transition={{ duration: 0.7, delay: 0.45, ease }}
         className="relative z-30 max-w-[1280px] mx-auto px-5 md:px-8 pb-14 pt-2 grid gap-10 md:grid-cols-2 xl:block xl:p-0 xl:static"
       >
-        <div className="xl:absolute xl:left-[max(2rem,calc((100vw-1280px)/2+2rem))] xl:bottom-16 xl:w-[340px]">
+        <div className="xl:absolute xl:z-30 xl:left-[max(2rem,calc((100vw-1280px)/2+2rem))] xl:bottom-16 xl:w-[340px]">
           <Intro />
         </div>
-        <div className="xl:absolute xl:right-[max(2rem,calc((100vw-1280px)/2+2rem))] xl:bottom-16 xl:w-[320px]">
+        <div className="xl:absolute xl:z-30 xl:right-[max(2rem,calc((100vw-1280px)/2+2rem))] xl:bottom-16 xl:w-[320px]">
           <Stats />
         </div>
       </motion.div>
