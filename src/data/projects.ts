@@ -51,7 +51,7 @@ export const projects: Project[] = [
     team: "Team of five with Jai Gupta, Saakshi Mittal, Dora Chatterjee and Anushka Nevgi",
     statusNote: "Ongoing. Final report and code due Dec 18, 2026.",
     shortDescription:
-      "A multi-agent assistant that answers plain-English questions about a stock, ETF or portfolio. I built the fact checker and the market briefer.",
+      "A multi-agent assistant that answers plain-English questions about a stock, ETF or portfolio. Specialist agents work from live market data, fixed rules settle their disagreements, and every number in an answer is checked against the data it came from.",
     fullDescription: `A multi-agent assistant for plain-English questions about a stock, an ETF or a portfolio. A language model routes each question to four specialist agents, Python computes every number from real data sources, fixed rules settle disagreements between the specialists, and a fact checker drops any sentence whose number isn't in the run's tool log.
 
 Every tool call is written to a SQLite log, so each number in an answer can be traced back to the call that produced it. On a 60-question benchmark across three live runs, the system stated 321 of 324 key numbers correctly; a chatbot with no data access stated 4 of 108. The app made zero untraceable claims; the chatbot made 51 out of 51.
@@ -93,7 +93,7 @@ The idea for the non-LLM baselines and the time-horizon vote came from our cours
     team: "With Paramveer (data) and Dora (evaluation), mentored by Andrew Tang",
     statusNote: "Ongoing. Final report due Dec 17, 2026; results are not final yet.",
     shortDescription:
-      "Fine-tuning 0.5B and 1.5B Qwen2.5 models to call tools, and measuring how data size and data mixing affect tool use and forgetting. I led training.",
+      "Can a small open model learn to call tools reliably? We fine-tuned Qwen2.5 0.5B and 1.5B and measured how data size, LoRA versus full fine-tuning, and data mixing affect tool use and what the models forget.",
     fullDescription: `Can a small open model learn to call tools reliably? We fine-tuned Qwen2.5 0.5B and 1.5B on tool-calling data and studied three questions: how performance scales with the amount of training data, LoRA versus full fine-tuning, and how much general ability the models forget along the way.
 
 I led training. I wrote our own PyTorch training loop for LoRA and full fine-tuning, and found and fixed a bug where the new tool-call tokens kept untrained embeddings. Final numbers are still being scored, so this page will be updated after the report is in.
@@ -129,7 +129,7 @@ The code stays private because the tool-calling dataset is gated for research us
     team: "With Saakshi, Anushka, Praneeth and Dora",
     statusNote: "Finished Dec 13, 2026.",
     shortDescription:
-      "Forecasting hourly yellow-taxi demand across 262 NYC zones with six models, plus a plan for moving empty taxis. I built the validation, evaluation and the final notebook.",
+      "Forecasting hourly yellow-taxi demand across all 262 NYC zones with six models, plus a plan for moving empty taxis. A random forest cut forecast error from about 5.0 to 3.0 trips per zone-hour.",
     fullDescription: `YellowGrid forecasts hourly yellow-taxi pickups across all 262 NYC taxi zones and compares six models, from a historical mean to gradient boosting. A random forest cut mean absolute error from about 5.0 to about 3.0 trips per zone-hour: 39% lower on December 2023 and 27% lower on 2024.
 
 The team also built a linear program that repositions empty taxis using the forecasts (Dora's part), and a feature-leakage test (Anushka's).
@@ -165,7 +165,7 @@ My part was making the comparison honest: time-ordered validation, the evaluatio
     team: "With Sarthak Agrawal",
     statusNote: "Submitted. Revisions allowed until Dec 18, 2026.",
     shortDescription:
-      "Forecasting day-ahead electricity prices to schedule EV charging, judged by charging cost rather than forecast error. Built with Sarthak.",
+      "Forecasting day-ahead electricity prices to schedule EV charging, judged by charging cost rather than forecast error. Gradient boosting closed 78% of the gap between naive charging and perfect foresight.",
     fullDescription: `We forecast day-ahead electricity prices to decide when to charge an electric vehicle, and judged models by what matters: how much of the gap between naive charging and perfect-foresight charging they close.
 
 A gradient-boosting model closed 78.3% of that cost gap and a five-seed BiLSTM ensemble closed 77.3%, against a 50% target. Both predict the price's deviation from its 7-day mean, use 20 engineered features, and weight the hours when cars actually charge.
