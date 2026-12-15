@@ -6,7 +6,7 @@ I'm Shubhankar Tiwari, an M.S. in Artificial Intelligence student at Columbia (F
 
 ## What's on the site
 
-- **Columbia, Fall 2026:** four team projects, each with the part I built
+- **Columbia, Fall 2026:** four projects
   - AI Investment Committee (Agentic AI): multi-agent stock and portfolio assistant; I built the fact checker and market briefer
   - Small Models, Real Tools (NLP): fine-tuning Qwen2.5 0.5B and 1.5B to call tools; I led training
   - YellowGrid (ML for OR & FE): hourly NYC taxi demand forecasting across 262 zones; I built the validation, evaluation and final notebook
