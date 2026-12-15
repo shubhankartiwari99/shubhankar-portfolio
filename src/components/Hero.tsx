@@ -19,7 +19,7 @@ function Pills() {
     <div className="flex flex-wrap items-center gap-2">
       <span className="font-code-sm inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#131313] border border-[rgba(127,227,185,0.25)] text-[var(--primary)] text-[11px]">
         <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)] status-pulse" />
-        Open to Summer 2027 ML internships
+        Open to Summer 2027 ML/AI internships
       </span>
       <span className="font-code-sm inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#131313] border border-[rgba(255,255,255,0.1)] text-[var(--on-surface-variant)] text-[11px]">
         <GraduationCap size={13} />

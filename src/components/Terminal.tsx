@@ -187,7 +187,7 @@ export default function TerminalComponent() {
             <div className="space-y-1 text-xs font-mono text-[var(--on-surface-variant)]">
               <p><span className="text-[var(--primary)] font-bold">name:</span> Shubhankar Tiwari</p>
               <p><span className="text-[var(--primary)] font-bold">now:</span> M.S. AI at Columbia, ex-Bank of America engineer</p>
-              <p><span className="text-[var(--primary)] font-bold">looking for:</span> Summer 2027 ML internships</p>
+              <p><span className="text-[var(--primary)] font-bold">looking for:</span> Summer 2027 ML/AI internships</p>
             </div>
           </div>
         );
