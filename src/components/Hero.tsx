@@ -141,7 +141,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.1, ease }}
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[90%] xl:h-[76vh] aspect-square z-10"
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[90%] xl:h-[calc(81vh-11.5vw)] aspect-square z-10"
         >
           <Image
             src="/profile-cutout.webp"
