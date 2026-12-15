@@ -8,6 +8,7 @@ period: "Sep – Dec 2025"
 results:
   - "On DistilGPT2 (5 prompts, 3 runs each) the controller didn't reduce repetition. Small models don't have enough spread in their token distributions for entropy signals to act on, and the repo reports that as is."
   - "In a related Kaggle sweep of 400 generations over 4 temperatures and 5 top-p values, temperature mattered more for stability than top-p."
+highlight: { value: "400", label: "generations in the sampling stability sweep" }
 stack: ["Python", "PyTorch", "Transformers", "FastAPI", "Next.js"]
 links:
   - { label: "Code", href: "https://github.com/shubhankartiwari99/llm-generation-control" }

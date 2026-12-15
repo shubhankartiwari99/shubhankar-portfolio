@@ -1,123 +1,111 @@
-import Image from "next/image";
 import Link from "next/link";
-import ProjectRows from "@/components/ProjectRows";
-import { getExperience, getPosts, getProjects, formatDate, postHref } from "@/lib/content";
-import { site } from "@/lib/site";
+import { ArrowRight } from "lucide-react";
+import About from "@/components/About";
+import Contact from "@/components/Contact";
+import Experience from "@/components/Experience";
+import Hero from "@/components/Hero";
+import PostCard from "@/components/PostCard";
+import ProjectCard from "@/components/ProjectCard";
+import RecruiterSummary from "@/components/RecruiterSummary";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
+import Skills from "@/components/Skills";
+import Terminal from "@/components/Terminal";
+import { getExperience, getPosts, getProfile, getProjects, projectHref, statusLabel } from "@/lib/content";
 
-export default function Home() {
+export default function HomePage() {
+  const profile = getProfile();
   const projects = getProjects();
   const columbia = projects.filter((p) => p.group === "columbia");
-  const independent = projects.filter((p) => p.group === "independent").slice(0, 2);
+  const independent = projects.filter((p) => p.group === "independent");
   const { work, education } = getExperience();
   const posts = getPosts().slice(0, 3);
 
   return (
     <>
-      <section className="pt-6">
-        <Image
-          src="/profile-white.jpg"
-          alt="Shubhankar Tiwari"
-          width={144}
-          height={144}
-          className="photo"
-          priority
+      <Hero profile={profile} />
+      <RecruiterSummary
+        projects={columbia.map((p) => ({ title: p.title, href: projectHref(p.slug), role: p.role, course: p.course }))}
+      />
+      <About profile={profile} />
+
+      <section id="projects" className="container-x py-24 md:py-32">
+        <SectionHeading
+          eyebrow="Fall 2026 · Columbia"
+          title={
+            <>
+              What I&apos;m building <span className="gradient-text">at Columbia</span>
+            </>
+          }
+          intro="Four team projects from this semester. Each page says which part was mine and who I built it with."
         />
-        <h1 className="title mt-6">Shubhankar Tiwari</h1>
-        <p className="lead mt-4">
-          I&apos;m a master&apos;s student in Artificial Intelligence at Columbia. Before that I spent four
-          years as a backend engineer at Bank of America, working on CashPro Search.
-        </p>
-        <p className="mt-4 muted">
-          The work I like most is evaluation: designing tests that show whether a model or an agent
-          actually does what it claims, and building the checks that keep it that way once it&apos;s
-          running. I&apos;m looking for ML engineering internships for Summer 2027.
-        </p>
-        <p className="link-row mt-5">
-          <a href={`mailto:${site.email}`}>Email</a>
-          <a href={site.links.github}>GitHub</a>
-          <a href={site.links.linkedin}>LinkedIn</a>
-          <a href={site.links.kaggle}>Kaggle</a>
-          <a href={site.resume}>Résumé (PDF)</a>
-        </p>
-      </section>
+        <div className="grid gap-5 md:grid-cols-2">
+          {columbia.map((p, i) => (
+            <Reveal key={p.slug} delay={(i % 2) * 0.08}>
+              <ProjectCard project={p} />
+            </Reveal>
+          ))}
+        </div>
 
-      <section className="section" aria-labelledby="columbia">
-        <h2 id="columbia" className="section-title">
-          Columbia projects, Fall 2026
-        </h2>
-        <p className="section-sub">Team projects, each with a clear note on which part was mine.</p>
-        <ProjectRows projects={columbia} />
-      </section>
-
-      <section className="section" aria-labelledby="independent">
-        <h2 id="independent" className="section-title">
-          Independent projects
-        </h2>
-        <ProjectRows projects={independent} />
-        <Link href="/projects" className="more">
-          All projects and earlier work →
-        </Link>
-      </section>
-
-      <section className="section" aria-labelledby="experience">
-        <h2 id="experience" className="section-title">
-          Experience
-        </h2>
-        <div className="rows">
-          {work.map((w) => (
-            <div key={w.org} className="entry">
-              <div className="row-head">
-                <span className="row-title">{w.org}</span>
-                <span className="meta">{w.period}</span>
-              </div>
-              <p className="muted text-[0.95rem]">{w.roles.join(" · ")}</p>
-              {w.context && <p className="mt-3 text-[0.98rem]">{w.context}</p>}
-              <ul>
-                {w.points.map((pt) => (
-                  <li key={pt}>{pt}</li>
-                ))}
-              </ul>
-            </div>
+        <div className="mt-20 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="eyebrow">Independent</span>
+            <h3 className="mt-3 font-display text-2xl font-bold text-ink md:text-3xl">Projects I built on my own</h3>
+          </div>
+          <Link href="/projects" className="inline-flex items-center gap-2 text-sm text-ink-3 hover:text-emerald">
+            All projects, including earlier work <ArrowRight size={16} />
+          </Link>
+        </div>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {independent.map((p, i) => (
+            <Reveal key={p.slug} delay={(i % 2) * 0.08}>
+              <ProjectCard project={p} compact />
+            </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="section" aria-labelledby="education">
-        <h2 id="education" className="section-title">
-          Education
-        </h2>
-        <div className="rows">
-          {education.map((e) => (
-            <div key={e.org} className="entry">
-              <div className="row-head">
-                <span className="row-title">{e.org}</span>
-                <span className="meta">{e.period}</span>
-              </div>
-              <p className="muted text-[0.95rem]">{e.degree}</p>
-              <p className="mt-2 text-[0.95rem] muted">{e.note}</p>
-            </div>
+      <Experience work={work} education={education} />
+      <Skills profile={profile} />
+      <Terminal
+        data={{
+          projects: projects.map((p) => ({
+            title: p.title,
+            href: projectHref(p.slug),
+            role: p.role,
+            status: statusLabel[p.status].toLowerCase(),
+          })),
+          work: work.map((w) => ({ org: w.org, period: w.period, roles: w.roles })),
+          education: education.map((e) => ({ org: e.org, degree: e.degree, period: e.period })),
+          skills: profile.skills,
+          now: profile.now,
+        }}
+      />
+
+      <section id="writing" className="container-x py-24 md:py-32">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading
+            eyebrow="Writing"
+            title={
+              <>
+                Notes from <span className="gradient-text">the work</span>
+              </>
+            }
+          />
+          <Link href="/blog" className="mb-12 inline-flex items-center gap-2 text-sm text-ink-3 hover:text-emerald">
+            All posts <ArrowRight size={16} />
+          </Link>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {posts.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 0.08}>
+              <PostCard post={p} />
+            </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="section" aria-labelledby="writing">
-        <h2 id="writing" className="section-title">
-          Writing
-        </h2>
-        <div className="rows">
-          {posts.map((post) => (
-            <Link key={post.slug} href={postHref(post.slug)} className="row">
-              <div className="row-head">
-                <span className="row-title">{post.title}</span>
-                <span className="meta">{formatDate(post.date)}</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-        <Link href="/blog" className="more">
-          All writing →
-        </Link>
-      </section>
+      <Contact />
     </>
   );
 }

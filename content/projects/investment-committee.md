@@ -20,6 +20,7 @@ results:
   - "Stated 321 of 324 key numbers from the answer key, against 4 of 108 for a chatbot with no data access."
   - "Zero numeric claims that couldn't be traced to a tool call. The chatbot had 51 of 51 untraceable."
   - "Routed 60 of 60 test questions to the right agents, in each of 3 runs."
+highlight: { value: "321 / 324", label: "key numbers matched the answer key" }
 stack: ["Python", "LangGraph", "FastAPI", "SQLite", "SEC EDGAR", "FRED", "yfinance", "WRDS"]
 links: []
 ---

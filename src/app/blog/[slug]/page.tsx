@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown from "@/components/Markdown";
+import PageHeader from "@/components/PageHeader";
 import { formatDate, getPost, getPosts } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -28,15 +28,25 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
   return (
     <article>
-      <Link href="/blog" className="meta no-underline">
-        ← All writing
-      </Link>
-      <h1 className="title mt-8">{post.title}</h1>
-      <p className="meta mt-3">
-        {formatDate(post.date)} · {post.readingMinutes} min read
-      </p>
-      <div className="mt-10">
-        <Markdown>{post.body}</Markdown>
+      <PageHeader
+        back={{ href: "/blog", label: "All writing" }}
+        eyebrow={`${formatDate(post.date)} · ${post.readingMinutes} min read`}
+        title={post.title}
+      >
+        {post.tags.length > 0 && (
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {post.tags.map((t) => (
+              <li key={t} className="chip">
+                {t}
+              </li>
+            ))}
+          </ul>
+        )}
+      </PageHeader>
+      <div className="container-x pb-16">
+        <div className="max-w-3xl">
+          <Markdown>{post.body}</Markdown>
+        </div>
       </div>
     </article>
   );

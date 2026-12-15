@@ -19,6 +19,7 @@ myPart:
 results:
   - "Random Forest reached an MAE of about 3.0 trips, against 5.0 for a historical-average baseline."
   - "That's 39% lower error on December 2023 and 27% lower across 2024."
+highlight: { value: "39%", label: "lower error than a historical-average forecast (Dec 2023 test)" }
 stack: ["Python", "pandas", "scikit-learn", "NYC TLC trip data", "Google Colab"]
 links: []
 ---

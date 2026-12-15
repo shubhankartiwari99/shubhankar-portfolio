@@ -27,6 +27,7 @@ export interface Project {
   myPart: string[];
   results: string[];
   resultsNote?: string;
+  highlight?: { value: string; label: string };
   stack: string[];
   links: ProjectLink[];
   image?: { src: string; alt: string };
@@ -137,6 +138,13 @@ function parseProject(slug: string, raw: string): Project {
     myPart: stringList(data.myPart, "myPart", file),
     results: stringList(data.results, "results", file),
     resultsNote: typeof data.resultsNote === "string" ? data.resultsNote : undefined,
+    highlight:
+      data.highlight === undefined
+        ? undefined
+        : {
+            value: requireString(data.highlight?.value, "highlight.value", file),
+            label: requireString(data.highlight?.label, "highlight.label", file),
+          },
     stack: stringList(data.stack, "stack", file),
     links,
     image: data.image,
@@ -210,4 +218,19 @@ export function formatDate(iso: string): string {
     day: "numeric",
     timeZone: "UTC",
   });
+}
+
+export interface Profile {
+  available: string;
+  focus: string[];
+  intro: string;
+  heroStack: string[];
+  stats: { value: number; decimals?: number; prefix?: string; suffix?: string; label: string }[];
+  now: string[];
+  skills: { group: string; items: string[] }[];
+  credentials: { title: string; detail: string }[];
+}
+
+export function getProfile(): Profile {
+  return JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, "profile.json"), "utf8"));
 }

@@ -6,6 +6,7 @@ order: 3
 status: completed
 period: "2025"
 results: []
+highlight: { value: "2 checks", label: "both must fail before a summary is regenerated" }
 stack: ["Python", "pandas", "ROUGE-L", "Sentence embeddings"]
 links:
   - { label: "Kaggle notebook", href: "https://www.kaggle.com/code/shubhankartiwari/conservative-auto-regeneration-policy" }

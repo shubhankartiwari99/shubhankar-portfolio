@@ -8,6 +8,7 @@ period: "Feb – Jul 2026"
 results:
   - "Baseline AUC-ROC of 0.97+. Under simulated drift it fell to about 0.82, and the retrained candidate brought it back above 0.97."
   - "The promotion gate rejects candidates with a higher AUC but a higher estimated business loss."
+highlight: { value: "0.82 → 0.97", label: "AUC recovered after simulated drift" }
 stack: ["Python", "XGBoost", "scikit-learn", "FastAPI", "Next.js", "Render", "Vercel"]
 links:
   - { label: "Live demo", href: "https://credit-transaction-anomaly-detectio.vercel.app" }

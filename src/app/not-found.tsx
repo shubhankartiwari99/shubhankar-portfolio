@@ -1,13 +1,25 @@
 import Link from "next/link";
+import PageHeader from "@/components/PageHeader";
 
 export default function NotFound() {
   return (
-    <section className="pt-6">
-      <h1 className="title">Page not found</h1>
-      <p className="lead mt-4 muted">There&apos;s nothing at this address.</p>
-      <Link href="/" className="more">
-        Go to the home page →
-      </Link>
-    </section>
+    <PageHeader
+      eyebrow="404"
+      title={
+        <>
+          This page <span className="gradient-text">doesn&apos;t exist</span>
+        </>
+      }
+      intro="The link may be old, or the page may have moved."
+    >
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link href="/" className="btn btn-primary">
+          Go home
+        </Link>
+        <Link href="/projects" className="btn btn-ghost">
+          See projects
+        </Link>
+      </div>
+    </PageHeader>
   );
 }

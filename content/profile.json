@@ -1,0 +1,30 @@
+{
+  "available": "Open to Summer 2027 ML engineering internships",
+  "focus": ["LLM evaluation", "agentic AI", "forecasting and optimization", "backend systems"],
+  "intro": "M.S. in AI student at Columbia. Before this, I spent four years as a backend engineer at Bank of America, working on CashPro Search. Now I build ML systems and the checks that show whether they actually work.",
+  "heroStack": ["Python", "PyTorch", "LangGraph", "Java", "Spring Boot", "Next.js"],
+  "stats": [
+    { "value": 4, "suffix": "+", "label": "years as a backend engineer at Bank of America" },
+    { "value": 4, "label": "Columbia AI projects this fall" },
+    { "value": 9.44, "decimals": 2, "label": "B.Tech CGPA out of 10" },
+    { "value": 4.1, "decimals": 1, "prefix": "Top ", "suffix": "%", "label": "Kaggle Notebooks Expert" }
+  ],
+  "now": [
+    "Writing up our tool-calling fine-tuning results for NLP (due Dec 17).",
+    "Finishing the AI investment committee for Agentic AI (due Dec 18).",
+    "Looking for ML engineering internships for Summer 2027."
+  ],
+  "skills": [
+    { "group": "ML and LLMs", "items": ["Python", "PyTorch", "Hugging Face Transformers", "LoRA / PEFT", "LangGraph", "scikit-learn", "XGBoost"] },
+    { "group": "Evaluation and data", "items": ["LLM evaluation", "Red-teaming", "Time-ordered validation", "Drift detection (PSI, KL)", "pandas", "SQL", "Linear programming"] },
+    { "group": "Backend and infra", "items": ["Java", "Spring Boot", "FastAPI", "REST APIs", "OpenShift", "Jenkins", "Linux"] },
+    { "group": "Web", "items": ["Next.js", "React", "TypeScript", "Tailwind CSS"] }
+  ],
+  "credentials": [
+    { "title": "M.S. in Artificial Intelligence, Columbia", "detail": "Expected Dec 2027, Finance and Operations concentration" },
+    { "title": "Kaggle Notebooks Expert", "detail": "Rank 2,441 of 59,663, personal best #707, 10 bronze medals" },
+    { "title": "Patent application pending", "detail": "Named inventor on a pending Bank of America patent application in AI for financial services" },
+    { "title": "Global Recognition Awards", "detail": "Gold, Silver and Bronze, Bank of America" },
+    { "title": "IELTS Band 8", "detail": "December 2025" }
+  ]
+}

@@ -6,6 +6,7 @@ order: 4
 status: completed
 period: "2025"
 results: []
+highlight: { value: "6", label: "notebooks, from raw data to a LoRA model" }
 stack: ["Python", "PyTorch", "Hugging Face Transformers", "PEFT / LoRA", "Kaggle"]
 links:
   - { label: "Code", href: "https://github.com/shubhankartiwari99/indian-multilingual-llm" }

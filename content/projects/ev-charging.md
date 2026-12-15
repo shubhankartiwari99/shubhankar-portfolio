@@ -14,6 +14,7 @@ myPart:
 results:
   - "A gradient-boosting model closed 78.3% of the charging-cost gap to a perfect-foresight schedule. A 5-seed BiLSTM ensemble closed 77.3%. The course target was 50%."
   - "Shifting every forecast up by 50 EUR/MWh made the error 4.5 times worse but left the charging cost unchanged."
+highlight: { value: "78.3%", label: "of the charging-cost gap closed, against a 50% target" }
 stack: ["Python", "Gradient boosting", "BiLSTM", "EV2Gym", "Google ADK", "Gemini"]
 links: []
 ---

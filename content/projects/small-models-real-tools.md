@@ -15,6 +15,7 @@ myPart:
   - "Ran the extra seeds, a fixed-step control, the larger-model repeat, full fine-tuning and the data-mixing runs."
 results: []
 resultsNote: "Final numbers go here once the team locks results for the Dec 17 report."
+highlight: { value: "0.5B, 1.5B", label: "Qwen2.5 models fine-tuned to call tools" }
 stack: ["Python", "PyTorch", "Hugging Face Transformers", "PEFT / LoRA", "Qwen2.5"]
 links: []
 ---

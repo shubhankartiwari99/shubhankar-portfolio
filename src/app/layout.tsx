@@ -1,46 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Outfit, Syne } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import Header from "@/components/Header";
+import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { RecruiterProvider } from "@/components/Recruiter";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const sans = Inter({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
-const serif = Newsreader({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-});
-const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], display: "swap" });
+const syne = Syne({ variable: "--font-syne", subsets: ["latin"], display: "swap", weight: ["600", "700", "800"] });
+const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"], display: "swap" });
+const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s · ${site.name}` },
+  title: { default: `${site.name} · ML engineering, LLM evaluation, backend systems`, template: `%s · ${site.name}` },
   description: site.description,
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: site.title,
+    title: site.name,
     description: site.description,
     url: site.url,
   },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  twitter: { card: "summary_large_image", title: site.name, description: site.description },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#141413" },
-  ],
-};
-
-// Runs before first paint so the page never flashes the wrong theme.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})()`;
+export const viewport: Viewport = { themeColor: "#06080e", colorScheme: "dark" };
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -57,23 +44,19 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+    <html lang="en" className={`${syne.variable} ${outfit.variable} ${jetbrains.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       </head>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4">
+        <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <div className="wrap">
-          <Header />
+        <RecruiterProvider>
+          <Navigation />
           <main id="main">{children}</main>
           <Footer />
-        </div>
+        </RecruiterProvider>
         <Analytics />
         <SpeedInsights />
       </body>
