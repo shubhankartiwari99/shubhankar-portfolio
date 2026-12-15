@@ -49,7 +49,7 @@ export const projects: Project[] = [
     title: "AI Investment Committee",
     course: "Agentic AI · Columbia University",
     team: "Team of five with Jai Gupta, Saakshi Mittal, Dora Chatterjee and Anushka Nevgi",
-    statusNote: "Ongoing. Final report and code due Dec 18, 2026.",
+    statusNote: "Final report and code due Dec 18, 2026.",
     shortDescription:
       "A multi-agent assistant that answers plain-English questions about a stock, ETF or portfolio. Specialist agents work from live market data, fixed rules settle their disagreements, and every number in an answer is checked against the data it came from.",
     fullDescription: `A multi-agent assistant for plain-English questions about a stock, an ETF or a portfolio. A language model routes each question to four specialist agents, Python computes every number from real data sources, fixed rules settle disagreements between the specialists, and a fact checker drops any sentence whose number isn't in the run's tool log.
@@ -91,7 +91,7 @@ The idea for the non-LLM baselines and the time-horizon vote came from our cours
     imageAlt: "A workshop wall of hand tools in black and white (stock photo by Carlos Irineu da Costa on Unsplash)",
     course: "Natural Language Processing · Columbia University",
     team: "With Paramveer (data) and Dora (evaluation), mentored by Andrew Tang",
-    statusNote: "Ongoing. Final report due Dec 17, 2026; results are not final yet.",
+    statusNote: "Final report due Dec 17, 2026; results are not final yet.",
     shortDescription:
       "Can a small open model learn to call tools reliably? We fine-tuned Qwen2.5 0.5B and 1.5B and measured how data size, LoRA versus full fine-tuning, and data mixing affect tool use and what the models forget.",
     fullDescription: `Can a small open model learn to call tools reliably? We fine-tuned Qwen2.5 0.5B and 1.5B on tool-calling data and studied three questions: how performance scales with the amount of training data, LoRA versus full fine-tuning, and how much general ability the models forget along the way.
