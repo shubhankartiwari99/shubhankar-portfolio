@@ -74,7 +74,7 @@ export default function ProjectContent({ project }: Props) {
                        "var(--muted)",
               }}
             >
-              {project.status === "In Progress" ? "Ongoing" : project.status}
+              {project.status === "In Progress" ? "Fall 2026" : project.status}
             </span>
             <span className="font-mono text-xs flex items-center gap-1" style={{ color: "var(--muted-fg)" }}>
               <Calendar size={12} />

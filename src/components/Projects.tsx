@@ -104,7 +104,7 @@ export default function Projects() {
                     ? "border-[rgba(255,255,255,0.15)] text-[var(--on-surface-variant)]"
                     : "border-[rgba(127,227,185,0.35)] text-[var(--primary)]"
                 }`}>
-                  {project.status === "In Progress" ? "Ongoing" : project.status}
+                  {project.status === "In Progress" ? "Fall 2026" : project.status}
                 </span>
               </div>
               <div className="p-6 sm:p-7 flex flex-col flex-grow">

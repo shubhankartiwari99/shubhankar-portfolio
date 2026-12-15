@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 function statusLabel(status: Project["status"]) {
-  return status === "In Progress" ? "Ongoing" : status;
+  return status === "In Progress" ? "Fall 2026" : status;
 }
 
 function ProjectRow({ project }: { project: Project }) {
