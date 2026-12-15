@@ -72,7 +72,7 @@ export default function About() {
           {/* Quick Stat Cards */}
           <motion.div {...reveal} className="lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-4">
             <div className="p-5 rounded-2xl glass-panel border-[rgba(255,255,255,0.08)] hover:border-[rgba(255,255,255,0.18)] transition-colors">
-              <div className="font-display-xl text-2xl sm:text-3xl text-[var(--on-surface)] font-bold">
+              <div className="font-display-xl text-2xl sm:text-3xl text-[var(--primary)] font-bold">
                 4+ Years
               </div>
               <div className="font-code-sm text-xs text-[var(--text-muted)] mt-1">
