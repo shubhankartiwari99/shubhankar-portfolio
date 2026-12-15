@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { GraduationCap, ArrowUpRight, Terminal, FileText, Briefcase } from "lucide-react";
+import { ArrowUpRight, Terminal, FileText, Briefcase } from "lucide-react";
 import HeroCanvas from "./HeroCanvas";
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
@@ -19,11 +19,7 @@ function Pills() {
     <div className="flex flex-wrap items-center gap-2">
       <span className="font-code-sm inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#131313] border border-[rgba(127,227,185,0.25)] text-[var(--primary)] text-[11px]">
         <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)] status-pulse" />
-        Open to Summer 2027 ML internships
-      </span>
-      <span className="font-code-sm inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#131313] border border-[rgba(255,255,255,0.1)] text-[var(--on-surface-variant)] text-[11px]">
-        <GraduationCap size={13} />
-        Columbia M.S. AI &apos;27
+        Open to Summer 2027 ML/AI internships
       </span>
     </div>
   );
