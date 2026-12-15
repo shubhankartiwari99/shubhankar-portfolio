@@ -1,89 +1,173 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Award, BadgeCheck, GraduationCap, Lightbulb, Trophy } from "lucide-react";
-import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
-import type { Profile } from "@/lib/content";
+import { motion } from "framer-motion";
+import { Cpu, Database, Server, Award, GraduationCap, Code2, Sparkles } from "lucide-react";
 
-const credentialIcons = [GraduationCap, Trophy, Lightbulb, Award, BadgeCheck];
+const skillGroups = [
+  {
+    title: "AI & ML Systems",
+    icon: <Cpu size={22} className="text-[var(--primary)]" />,
+    skills: ["Evaluation pipelines", "Control policies", "Drift detection", "Failure-mode metrics", "Shadow deployment"],
+  },
+  {
+    title: "Modeling & Deep Learning",
+    icon: <Database size={22} className="text-[var(--on-surface-variant)]" />,
+    skills: ["Transformers", "XGBoost", "Probabilistic metrics", "Statistical modeling", "Entropy analysis"],
+  },
+  {
+    title: "Backend & Infrastructure",
+    icon: <Server size={22} className="text-[var(--on-surface-variant)]" />,
+    skills: ["Spring Boot", "FastAPI", "OpenShift", "CI/CD Gates", "Model Serving"],
+  },
+];
 
-export default function Skills({ profile }: { profile: Profile }) {
-  const [active, setActive] = useState(0);
-  const group = profile.skills[active];
+const technologies = [
+  { category: "AI & Machine Learning", items: ["Python", "PyTorch", "Transformers", "Scikit-learn", "XGBoost", "Time-series forecasting", "Keras", "OpenCV", "TensorFlow"] },
+  { category: "Agents & LLMs", items: ["LangGraph", "Multi-agent systems", "Tool calling", "LoRA & full fine-tuning", "Hugging Face", "Google ADK", "FastAPI"] },
+  { category: "ML Systems & Reliability", items: ["LLM Evaluation", "AI Reliability", "Model Governance", "Behavioral Testing", "LLM Guardrails", "Prompt Engineering", "PSI & KL Drift"] },
+  { category: "Enterprise Backend", items: ["Java", "Spring Boot", "REST APIs", "SQL", "OpenShift", "Jenkins", "Ansible", "Linux", "JUnit"] },
+];
+
+const credentials = [
+  { icon: <Award size={18} className="text-[var(--primary)]" />, title: "Kaggle Notebooks Expert", detail: "Rank 2,441 / 59,663 · Personal Best #707 · 10 Bronze Medals" },
+  { icon: <GraduationCap size={18} className="text-[var(--on-surface-variant)]" />, title: "M.S. AI · Columbia University", detail: "Expected Dec 2027 · Finance & Operations Concentration" },
+  { icon: <Award size={18} className="text-[var(--on-surface-variant)]" />, title: "ML & Deep Learning Certified", detail: "Kaggle & Deep Learning Specialization · 2025" },
+  { icon: <GraduationCap size={18} className="text-[var(--on-surface-variant)]" />, title: "IELTS Certification", detail: "Band 8 / 9 · Dec 2025" },
+];
+
+const reveal = {
+  initial: { opacity: 0, y: 20 } as const,
+  whileInView: { opacity: 1, y: 0 } as const,
+  viewport: { once: true, margin: "-60px" } as const,
+  transition: { duration: 0.45, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
+};
+
+export default function Skills() {
+  const [activeCategory, setActiveCategory] = useState(skillGroups[0].title);
+  const activeGroup = skillGroups.find((group) => group.title === activeCategory) ?? skillGroups[0];
 
   return (
-    <section id="skills" className="container-x py-24 md:py-32">
-      <SectionHeading
-        eyebrow="Skills"
-        title={
-          <>
-            What I <span className="gradient-text">work with</span>
-          </>
-        }
-      />
+    <section data-testid="skills-section" id="skills" className="py-20 md:py-32 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)]">
+      <div className="max-w-[1280px] mx-auto">
+        {/* Section Header */}
+        <motion.div {...reveal} className="mb-12">
+          <div className="flex items-center gap-3 mb-2">
+            <span className="eyebrow-index">05</span>
+            <span className="w-6 h-px bg-[rgba(255,255,255,0.2)]" />
+            <span className="font-code-sm text-[12px] text-[var(--text-muted)]">Skills</span>
+          </div>
+          <h2 className="font-headline-lg text-2xl sm:text-3xl md:text-4xl text-[var(--on-surface)]">
+            Tools I <span className="font-serif-italic font-normal text-[var(--on-surface-variant)]">reach for.</span>
+          </h2>
+        </motion.div>
 
-      <Reveal className="card p-6 md:p-8">
-        <div role="tablist" aria-label="Skill areas" className="flex flex-wrap gap-2">
-          {profile.skills.map((g, i) => (
-            <button
-              key={g.group}
-              type="button"
-              role="tab"
-              id={`skills-tab-${i}`}
-              aria-selected={i === active}
-              aria-controls="skills-panel"
-              onClick={() => setActive(i)}
-              className={`rounded-full border px-4 py-2 text-sm transition-colors ${
-                i === active
-                  ? "border-emerald/50 bg-emerald/10 text-emerald"
-                  : "border-white/10 text-ink-3 hover:border-white/25 hover:text-ink"
-              }`}
-            >
-              {g.group}
-            </button>
-          ))}
-        </div>
-        <div id="skills-panel" role="tabpanel" aria-labelledby={`skills-tab-${active}`} className="mt-7 min-h-[5.5rem]">
-          <AnimatePresence mode="wait">
-            <motion.ul
-              key={group.group}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
-              className="flex flex-wrap gap-2.5"
-            >
-              {group.items.map((s) => (
-                <li
-                  key={s}
-                  className="rounded-xl border border-white/10 bg-[#0d111c] px-4 py-2.5 font-mono text-sm text-ink transition-colors hover:border-emerald/50 hover:text-emerald"
+        {/* Interactive Skill Domains */}
+        <motion.div {...reveal} className="mb-12">
+          <div className="flex flex-wrap gap-2 mb-6">
+            {skillGroups.map((group) => {
+              const isActive = activeCategory === group.title;
+              return (
+                <button
+                  key={group.title}
+                  type="button"
+                  onClick={() => setActiveCategory(group.title)}
+                  className={`rounded-full border px-3.5 py-2 text-[13px] transition-all duration-200 ${
+                    isActive
+                      ? "border-[rgba(255,255,255,0.25)] bg-[rgba(255,255,255,0.08)] text-white"
+                      : "border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] text-[var(--text-muted)] hover:border-[rgba(255,255,255,0.2)]"
+                  }`}
                 >
-                  {s}
-                </li>
-              ))}
-            </motion.ul>
-          </AnimatePresence>
-        </div>
-      </Reveal>
+                  {group.title}
+                </button>
+              );
+            })}
+          </div>
 
-      <h3 className="mt-16 font-display text-2xl font-bold text-ink">Credentials and recognition</h3>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {profile.credentials.map((c, i) => {
-          const Icon = credentialIcons[i % credentialIcons.length];
-          return (
-            <Reveal key={c.title} delay={i * 0.06} className="card card-hover flex gap-4 p-5">
-              <span className="grid h-10 w-10 flex-none place-items-center rounded-xl bg-emerald/10 text-emerald">
-                <Icon size={19} />
-              </span>
-              <span>
-                <span className="block font-semibold text-ink">{c.title}</span>
-                <span className="mt-1 block text-sm leading-snug text-ink-3">{c.detail}</span>
-              </span>
-            </Reveal>
-          );
-        })}
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="rounded-2xl glass-panel border-[rgba(255,255,255,0.08)] p-6">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] p-2.5">
+                  {activeGroup.icon}
+                </div>
+                <div>
+                  <h3 className="font-headline-md text-lg text-[var(--on-surface)]">{activeGroup.title}</h3>
+                  <p className="font-code-sm text-xs text-[var(--text-muted)]">Core skills in this area</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {activeGroup.skills.map((s) => (
+                  <span
+                    key={s}
+                    className="font-code-sm rounded-full border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] px-3 py-1.5 text-xs text-[var(--on-surface-variant)]"
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[rgba(99,102,241,0.18)] bg-[rgba(99,102,241,0.08)] p-6">
+              <div className="flex items-center gap-2 mb-3 text-[var(--on-surface-variant)]">
+                <Sparkles size={16} />
+                <span className="font-label-caps text-xs">Systems Readiness</span>
+              </div>
+              <p className="font-body-md text-sm text-[var(--on-surface-variant)] leading-relaxed">
+                Right now I&apos;m focused on the overlap between ML research and production engineering: building evaluation tools, deployment governance, and reliability infrastructure.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Explicit Technologies List */}
+        <motion.div {...reveal} className="mb-14 p-6 sm:p-8 rounded-2xl glass-panel border-[rgba(255,255,255,0.08)]">
+          <h3 className="font-headline-md text-lg text-[var(--on-surface)] mb-6 flex items-center gap-2">
+            <Code2 size={20} className="text-[var(--primary)]" /> Technologies
+          </h3>
+
+          <div className="space-y-6">
+            {technologies.map((tech) => (
+              <div key={tech.category}>
+                <span className="font-label-caps text-xs text-[var(--primary)] mb-2.5 block tracking-wider">
+                  {tech.category}
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {tech.items.map((item) => (
+                    <span
+                      key={item}
+                      className="font-code-sm text-xs px-3 py-1.5 rounded-full border border-[rgba(255,255,255,0.1)] text-[var(--on-surface)] hover:border-[rgba(255,255,255,0.3)] hover:text-white transition-colors"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Credentials Grid */}
+        <motion.div {...reveal}>
+          <h3 className="font-headline-md text-lg text-[var(--on-surface)] mb-6">
+            Credentials &amp; Recognition
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            {credentials.map((cred) => (
+              <div
+                key={cred.title}
+                className="p-5 rounded-2xl glass-panel border-[rgba(255,255,255,0.08)] hover:border-[rgba(127,227,185,0.25)] transition-all duration-300"
+              >
+                <div>{cred.icon}</div>
+                <h4 className="font-headline-md text-sm font-semibold text-[var(--on-surface)] mt-3">
+                  {cred.title}
+                </h4>
+                <p className="font-code-sm text-xs text-[var(--text-muted)] mt-1.5 leading-relaxed">
+                  {cred.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

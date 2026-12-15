@@ -1,285 +1,293 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useState, useRef, useEffect } from "react";
+import { motion } from "framer-motion";
+import { Terminal as TermIcon, Play } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { Terminal as TerminalIcon } from "lucide-react";
-import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
-import { site } from "@/lib/site";
 
-export type TerminalData = {
-  projects: { title: string; href: string; role?: string; status: string }[];
-  work: { org: string; period: string; roles: string[] }[];
-  education: { org: string; degree: string; period: string }[];
-  skills: { group: string; items: string[] }[];
-  now: string[];
-};
-
-type Line = { cmd: string; out: ReactNode };
-
-const COMMANDS = ["help", "about", "projects", "experience", "education", "skills", "now", "contact", "resume", "clear"];
-
-function List({ items }: { items: ReactNode[] }) {
-  return (
-    <ul className="space-y-1">
-      {items.map((it, i) => (
-        <li key={i} className="flex gap-2">
-          <span className="text-emerald" aria-hidden="true">
-            ›
-          </span>
-          <span>{it}</span>
-        </li>
-      ))}
-    </ul>
-  );
+interface HistoryItem {
+  command: string;
+  output: string | React.ReactNode;
 }
 
-export default function Terminal({ data }: { data: TerminalData }) {
+const reveal = {
+  initial: { opacity: 0, y: 20 } as const,
+  whileInView: { opacity: 1, y: 0 } as const,
+  viewport: { once: true, margin: "-60px" } as const,
+  transition: { duration: 0.45, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
+};
+
+export default function TerminalComponent() {
   const [input, setInput] = useState("");
-  const [lines, setLines] = useState<Line[]>([
+  const [history, setHistory] = useState<HistoryItem[]>([
     {
-      cmd: "",
-      out: (
-        <p>
-          Welcome. Type <span className="text-emerald">help</span> to see what you can ask, or tap a command below.
-        </p>
+      command: "welcome",
+      output: (
+        <div className="space-y-1 text-xs font-mono">
+          <p className="text-[var(--primary)] font-bold">
+            shubhankar tiwari · portfolio terminal
+          </p>
+          <p className="text-[var(--text-muted)]">
+            Type <span className="text-[var(--primary)] font-bold">&apos;help&apos;</span> to see available commands or click quick suggestions below.
+          </p>
+        </div>
       ),
     },
   ]);
-  const [history, setHistory] = useState<string[]>([]);
-  const [cursor, setCursor] = useState(-1);
-  const scroller = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+
+  // Scroll only the terminal body, never the page (the old scrollIntoView
+  // pulled the whole page down to the terminal on first load).
   useEffect(() => {
-    scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
-  }, [lines]);
+    const el = bodyRef.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+  }, [history]);
 
-  function respond(raw: string): ReactNode | null {
-    const cmd = raw.trim().toLowerCase();
+  const handleCommand = (cmdStr: string) => {
+    const cmd = cmdStr.trim().toLowerCase();
+    let out: React.ReactNode = "";
+
     switch (cmd) {
-      case "":
-        return "";
       case "help":
-        return (
-          <List
-            items={[
-              ["about", "who I am"],
-              ["projects", "what I'm building"],
-              ["experience", "where I've worked"],
-              ["education", "where I studied"],
-              ["skills", "tools I use"],
-              ["now", "what I'm doing this month"],
-              ["contact", "how to reach me"],
-              ["resume", "open my résumé"],
-              ["clear", "clear the screen"],
-            ].map(([c, d]) => (
-              <>
-                <span className="text-emerald">{c.padEnd(11, " ")}</span>
-                <span className="text-ink-3">{d}</span>
-              </>
-            ))}
-          />
+        out = (
+          <div className="space-y-1.5 text-xs font-mono text-[var(--on-surface-variant)]">
+            <p className="text-[var(--primary)] font-bold">Commands</p>
+            <p><span className="text-[var(--primary)] font-semibold">about</span> &bull; Short background</p>
+            <p><span className="text-[var(--primary)] font-semibold">columbia</span> &bull; The M.S. AI program</p>
+            <p><span className="text-[var(--primary)] font-semibold">projects</span> &bull; This fall&apos;s Columbia projects</p>
+            <p><span className="text-[var(--primary)] font-semibold">metrics</span> &bull; A few numbers from my projects</p>
+            <p><span className="text-[var(--primary)] font-semibold">experience</span> &bull; Four years at Bank of America</p>
+            <p><span className="text-[var(--primary)] font-semibold">awards</span> &bull; Bank of America Global Recognition Awards</p>
+            <p><span className="text-[var(--primary)] font-semibold">patent</span> &bull; Pending patent application</p>
+            <p><span className="text-[var(--primary)] font-semibold">resume</span> &bull; Open my résumé (PDF)</p>
+            <p><span className="text-[var(--primary)] font-semibold">blog</span> &bull; My writing</p>
+            <p><span className="text-[var(--primary)] font-semibold">whoami</span> &bull; Who you&apos;re talking to</p>
+            <p><span className="text-[var(--primary)] font-semibold">clear</span> &bull; Clear the screen</p>
+          </div>
         );
+        break;
+
       case "about":
-      case "whoami":
-        return (
-          <p>
-            Shubhankar Tiwari. M.S. in AI student at Columbia, previously a backend engineer at Bank of America on
-            CashPro Search. Interested in LLM evaluation, agents, and ML systems you can check.
+        out = (
+          <p className="text-xs font-mono text-[var(--on-surface-variant)] leading-relaxed">
+            Software engineer with four years on backend services for CashPro Search at Bank of America. Now doing an M.S. in Artificial Intelligence at Columbia (Dec 2027). Working on LLM agents, tool-calling models, forecasting and LLM evaluation.
           </p>
         );
-      case "projects":
-      case "ls":
-        return (
-          <List
-            items={data.projects.map((p) => (
-              <>
-                <Link href={p.href} className="text-ink underline decoration-white/20 underline-offset-4 hover:text-emerald">
-                  {p.title}
-                </Link>{" "}
-                <span className="text-ink-4">[{p.status}]</span>
-                {p.role && <span className="block text-ink-3">my part: {p.role}</span>}
-              </>
-            ))}
-          />
-        );
-      case "experience":
-        return (
-          <List
-            items={data.work.map((w) => (
-              <>
-                <span className="text-ink">{w.org}</span> <span className="text-ink-4">{w.period}</span>
-                <span className="block text-ink-3">{[...w.roles].reverse().join(" → ")}</span>
-              </>
-            ))}
-          />
-        );
-      case "education":
-        return (
-          <List
-            items={data.education.map((e) => (
-              <>
-                <span className="text-ink">{e.org}</span> <span className="text-ink-4">{e.period}</span>
-                <span className="block text-ink-3">{e.degree}</span>
-              </>
-            ))}
-          />
-        );
-      case "skills":
-        return (
-          <List
-            items={data.skills.map((g) => (
-              <>
-                <span className="text-emerald">{g.group}:</span> <span className="text-ink-3">{g.items.join(", ")}</span>
-              </>
-            ))}
-          />
-        );
-      case "now":
-        return <List items={data.now} />;
-      case "contact":
-        return (
-          <List
-            items={[
-              <a key="e" href={`mailto:${site.email}`} className="text-ink hover:text-emerald">
-                {site.email}
-              </a>,
-              <a key="l" href={site.links.linkedin} target="_blank" rel="noopener noreferrer" className="text-ink hover:text-emerald">
-                LinkedIn
-              </a>,
-              <a key="g" href={site.links.github} target="_blank" rel="noopener noreferrer" className="text-ink hover:text-emerald">
-                GitHub
-              </a>,
-            ]}
-          />
-        );
+        break;
+
       case "resume":
       case "cv":
-        window.open(site.resume, "_blank", "noopener,noreferrer");
-        return <p>Opening my résumé in a new tab.</p>;
-      case "sudo hire-me":
-      case "sudo hire me":
-        return (
-          <p>
-            Permission granted. Next step: <a href={`mailto:${site.email}`} className="text-emerald">{site.email}</a>
+        out = (
+          <div className="space-y-2 text-xs font-mono text-[var(--on-surface-variant)]">
+            <p className="text-[var(--primary)] font-bold">Résumé (PDF)</p>
+            <p>Shubhankar Tiwari · M.S. in Artificial Intelligence @ Columbia University</p>
+            <p>Software Engineer at Bank of America, 2022 to 2026</p>
+            <div className="pt-1.5">
+              <a
+                href="/Shubhankar_Tiwari_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[rgba(127,227,185,0.12)] border border-[rgba(127,227,185,0.3)] text-[var(--primary)] hover:bg-[rgba(127,227,185,0.2)] font-bold transition-all"
+              >
+                Open résumé ↗
+              </a>
+            </div>
+          </div>
+        );
+        break;
+
+      case "columbia":
+        out = (
+          <div className="space-y-1 text-xs font-mono text-[var(--on-surface-variant)]">
+            <p className="text-[var(--primary)] font-bold">Columbia University</p>
+            <p>M.S. in Artificial Intelligence • Aug 2026 – Dec 2027</p>
+            <p>Concentration: Finance &amp; Operations</p>
+            <p>This fall: NLP, Agentic AI, ML for OR &amp; FE, AI for OR &amp; FE</p>
+            <p className="text-[var(--text-muted)]">Type &apos;projects&apos; to see what I built.</p>
+          </div>
+        );
+        break;
+
+      case "blog":
+        out = (
+          <p className="text-xs font-mono text-[var(--on-surface-variant)] leading-relaxed">
+            Notes on LLM reliability, Kaggle and moving from enterprise engineering into AI.{" "}
+            <Link href="/blog" className="text-[var(--primary)] underline underline-offset-4">Open the blog ↗</Link>
           </p>
         );
+        break;
+
+      case "projects":
+        out = (
+          <div className="space-y-1 text-xs font-mono text-[var(--on-surface-variant)]">
+            <p><Link href="/projects/investment-committee" className="text-[var(--primary)]">investment-committee</Link> &bull; Agentic AI, team of five, multi-agent stock analyst</p>
+            <p><Link href="/projects/small-models-real-tools" className="text-[var(--primary)]">small-models-real-tools</Link> &bull; NLP, fine-tuning small models to call tools</p>
+            <p><Link href="/projects/yellowgrid" className="text-[var(--primary)]">yellowgrid</Link> &bull; ML for OR &amp; FE, NYC taxi demand forecasting</p>
+            <p><Link href="/projects/ev-charging" className="text-[var(--primary)]">ev-charging</Link> &bull; AI for OR &amp; FE, price forecasts for EV charging</p>
+          </div>
+        );
+        break;
+
+      case "patent":
+        out = (
+          <div className="space-y-1 text-xs font-mono text-[var(--on-surface-variant)]">
+            <p className="text-amber-300 font-bold">Named inventor on a pending Bank of America patent application (2026)</p>
+            <p>Status: pending</p>
+            <p>Area: AI for financial services</p>
+          </div>
+        );
+        break;
+
+      case "metrics":
+        out = (
+          <div className="grid grid-cols-2 gap-2 text-xs font-mono text-[var(--on-surface-variant)]">
+            <p>&bull; Investment committee: <span className="text-[var(--primary)]">321 / 324</span> key numbers right (team)</p>
+            <p>&bull; YellowGrid: <span className="text-[var(--primary)]">39%</span> lower error than history (team)</p>
+            <p>&bull; Fraud model AUC-ROC: <span className="text-[var(--primary)]">0.975</span></p>
+            <p>&bull; Kaggle Notebooks: <span className="text-[var(--primary)]">#2,441 / 59,663</span></p>
+          </div>
+        );
+        break;
+
+      case "experience":
+        out = (
+          <div className="space-y-1 text-xs font-mono text-[var(--on-surface-variant)]">
+            <p><span className="text-[var(--primary)]">2024-2026:</span> Software Engineer I A &bull; SME, CashPro Search</p>
+            <p><span className="text-[var(--primary)]">2023-2024:</span> Software Engineer I B &bull; Backend services</p>
+            <p><span className="text-[var(--primary)]">2022-2023:</span> Apprentice &bull; CashPro Search</p>
+          </div>
+        );
+        break;
+
+      case "awards":
+        out = (
+          <div className="space-y-1 text-xs font-mono text-[var(--on-surface-variant)]">
+            <p><span className="text-amber-400">Gold Award:</span> Backend delivery, release ownership &amp; lead</p>
+            <p><span className="text-slate-300">Silver Award:</span> Cloud enablement &amp; OpenShift migration</p>
+            <p><span className="text-amber-600">Bronze Award:</span> Production incident stabilization</p>
+          </div>
+        );
+        break;
+
+      case "whoami":
+        out = (
+          <div className="space-y-3">
+            <div className="relative w-32 h-32 rounded-lg overflow-hidden border border-[rgba(127,227,185,0.3)]">
+              <Image 
+                src="/profile-white.jpg" 
+                alt="Shubhankar Tiwari Identity" 
+                fill 
+                className="object-cover grayscale opacity-90"
+              />
+                          </div>
+            <div className="space-y-1 text-xs font-mono text-[var(--on-surface-variant)]">
+              <p><span className="text-[var(--primary)] font-bold">name:</span> Shubhankar Tiwari</p>
+              <p><span className="text-[var(--primary)] font-bold">now:</span> M.S. AI at Columbia, ex-Bank of America engineer</p>
+              <p><span className="text-[var(--primary)] font-bold">looking for:</span> Summer 2027 ML internships</p>
+            </div>
+          </div>
+        );
+        break;
+
       case "clear":
-        return null;
+        setHistory([]);
+        return;
+
       default:
-        return (
-          <p>
-            <span className="text-amber">command not found: {cmd}</span>. Try <span className="text-emerald">help</span>.
+        out = (
+          <p className="text-xs font-mono text-red-400">
+            Command not recognized: &apos;{cmdStr}&apos;. Type &apos;help&apos; for available commands.
           </p>
         );
     }
-  }
 
-  function run(raw: string) {
-    const out = respond(raw);
-    if (out === null) setLines([]);
-    else setLines((l) => [...l, { cmd: raw.trim(), out }]);
-    if (raw.trim()) setHistory((h) => [...h, raw.trim()]);
-    setCursor(-1);
+    setHistory((prev) => [...prev, { command: cmdStr, output: out }]);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!input.trim()) return;
+    handleCommand(input);
     setInput("");
-  }
+  };
 
   return (
-    <section id="terminal" className="container-x py-24 md:py-32">
-      <SectionHeading
-        eyebrow="Terminal"
-        title={
-          <>
-            Prefer the <span className="gradient-text">command line?</span>
-          </>
-        }
-        intro="Same information, different interface."
-      />
-      <Reveal className="card overflow-hidden !rounded-2xl shadow-[0_30px_80px_-40px_rgba(0,255,157,0.35)]">
-        <div className="flex items-center gap-3 border-b border-white/[0.08] bg-white/[0.02] px-4 py-3">
-          <span className="flex gap-1.5" aria-hidden="true">
-            <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-            <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-            <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-          </span>
-          <span className="flex items-center gap-2 font-mono text-xs text-ink-4">
-            <TerminalIcon size={13} /> shubhankar@portfolio: ~
-          </span>
-        </div>
+    <section data-testid="terminal-section" id="terminal" className="py-20 md:py-32 px-5 md:px-8 border-b border-[rgba(255,255,255,0.08)]">
+      <div className="max-w-[1280px] mx-auto">
+        <motion.div {...reveal} className="mb-8">
+          <div className="flex items-center gap-3 mb-2">
+            <span className="eyebrow-index">07</span>
+            <span className="w-6 h-px bg-[rgba(255,255,255,0.2)]" />
+            <span className="font-code-sm text-[12px] text-[var(--text-muted)]">Terminal</span>
+          </div>
+          <h2 className="font-headline-lg text-2xl sm:text-3xl md:text-4xl text-[var(--on-surface)]">
+            Ask the <span className="font-serif-italic font-normal text-[var(--on-surface-variant)]">terminal.</span>
+          </h2>
+        </motion.div>
 
-        <div
-          ref={scroller}
-          className="h-[380px] overflow-y-auto px-5 py-4 font-mono text-[13px] leading-relaxed text-ink-2"
-          onClick={() => inputRef.current?.focus()}
-          role="log"
-          aria-live="polite"
-        >
-          {lines.map((l, i) => (
-            <div key={i} className="mb-3">
-              {l.cmd && (
-                <p>
-                  <span className="text-emerald">➜</span> <span className="text-cyan">~</span> <span className="text-ink">{l.cmd}</span>
-                </p>
-              )}
-              <div className="mt-1">{l.out}</div>
+        {/* Terminal Window */}
+        <motion.div {...reveal} className="rounded-2xl overflow-hidden glass-panel relative">
+          {/* Title Bar */}
+          <div className="px-5 py-3 bg-[#0f0f0f] border-b border-[rgba(255,255,255,0.08)] flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-[#3a3a3a]" />
+              <span className="w-3 h-3 rounded-full bg-[#3a3a3a]" />
+              <span className="w-3 h-3 rounded-full bg-[#3a3a3a]" />
+              <span className="font-mono text-xs text-[var(--text-muted)] ml-2">shubhankar@columbia: ~</span>
             </div>
-          ))}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              run(input);
-            }}
-            className="flex items-center gap-2"
-          >
-            <label htmlFor="terminal-input" className="flex-none">
-              <span className="text-emerald">➜</span> <span className="text-cyan">~</span>
-              <span className="sr-only">Type a command</span>
-            </label>
-            <input
-              id="terminal-input"
-              ref={inputRef}
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "ArrowUp" && history.length) {
-                  e.preventDefault();
-                  const next = cursor < 0 ? history.length - 1 : Math.max(0, cursor - 1);
-                  setCursor(next);
-                  setInput(history[next]);
-                } else if (e.key === "ArrowDown" && cursor >= 0) {
-                  e.preventDefault();
-                  const next = cursor + 1;
-                  if (next >= history.length) {
-                    setCursor(-1);
-                    setInput("");
-                  } else {
-                    setCursor(next);
-                    setInput(history[next]);
-                  }
-                }
-              }}
-              autoComplete="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              className="flex-1 bg-transparent text-ink caret-emerald outline-none"
-            />
-          </form>
-        </div>
+            <TermIcon size={16} className="text-[var(--text-muted)]" />
+          </div>
 
-        <div className="flex flex-wrap gap-2 border-t border-white/[0.08] px-4 py-3">
-          {COMMANDS.map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => run(c)}
-              className="rounded-md border border-white/10 px-2.5 py-1 font-mono text-xs text-ink-3 transition-colors hover:border-emerald/50 hover:text-emerald"
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-      </Reveal>
+          {/* Body Window */}
+          <div ref={bodyRef} className="p-6 bg-[#0c0c0c] min-h-[320px] max-h-[480px] overflow-y-auto font-mono text-sm space-y-4">
+            {history.map((h, i) => (
+              <div key={i} className="space-y-1.5">
+                <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+                  <span className="text-[var(--primary)]">&gt;</span>
+                  <span className="text-white font-bold">{h.command}</span>
+                </div>
+                <div className="pl-4">{h.output}</div>
+              </div>
+            ))}
+          </div>
+          {/* Quick Suggestions & Prompt Bar */}
+          <div className="p-4 bg-[#0f0f0f] border-t border-[rgba(255,255,255,0.08)] space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-code-sm text-[10px] text-[var(--text-muted)]">Try:</span>
+              {["about", "projects", "columbia", "metrics", "experience", "awards", "patent", "resume", "blog", "clear"].map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => handleCommand(c)}
+                  className="font-code-sm text-[11px] px-2.5 py-0.5 rounded-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] text-[var(--on-surface-variant)] hover:border-[rgba(255,255,255,0.25)] hover:text-white transition-all cursor-pointer"
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+
+            <form onSubmit={handleSubmit} className="flex items-center gap-2">
+              <span className="text-[var(--primary)] font-mono text-sm font-bold">&gt;</span>
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Type a command, or 'help'"
+                className="flex-1 bg-transparent font-mono text-xs sm:text-sm text-white focus:outline-none placeholder:text-[var(--muted-fg)]"
+              />
+              <button
+                type="submit"
+                className="p-1.5 rounded bg-white text-black hover:bg-[#e6e6e6] transition-colors"
+                title="Run" aria-label="Run command"
+              >
+                <Play size={12} />
+              </button>
+            </form>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }

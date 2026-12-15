@@ -1,177 +1,182 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Download, GraduationCap, Server } from "lucide-react";
+import { GraduationCap, ArrowUpRight, Terminal, Award, FileText, Briefcase } from "lucide-react";
 import HeroCanvas from "./HeroCanvas";
-import SocialIcons from "./SocialIcons";
-import { useRecruiter } from "./Recruiter";
-import { site } from "@/lib/site";
-import type { Profile } from "@/lib/content";
+import AnimatedCounter from "./AnimatedCounter";
 
-// Types each focus area out, holds it, deletes it, then moves to the next.
-function useTypewriter(words: string[]) {
-  const [index, setIndex] = useState(0);
-  const [text, setText] = useState("");
-  const [deleting, setDeleting] = useState(false);
+const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const t = setTimeout(() => setText(words[0]), 0);
-      return () => clearTimeout(t);
-    }
-    const word = words[index % words.length];
-    let delay = deleting ? 35 : 70;
-    if (!deleting && text === word) delay = 1800;
-    if (deleting && text === "") delay = 300;
-    const t = setTimeout(() => {
-      if (!deleting && text === word) setDeleting(true);
-      else if (deleting && text === "") {
-        setDeleting(false);
-        setIndex((i) => i + 1);
-      } else setText(word.slice(0, text.length + (deleting ? -1 : 1)));
-    }, delay);
-    return () => clearTimeout(t);
-  }, [text, deleting, index, words]);
+const stats = [
+  { key: "yrs", value: <AnimatedCounter value={4} suffix="+ yrs" />, label: "Backend engineering at Bank of America" },
+  { key: "ms", value: "M.S. AI", label: "Columbia University, Dec 2027" },
+  { key: "kaggle", value: "Top 4.1%", label: "Kaggle Notebooks Expert, #2,441" },
+  { key: "patent", value: "Patent", label: "Named inventor, application pending" },
+];
 
-  return text;
+function Pills() {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="font-code-sm inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#131313] border border-[rgba(127,227,185,0.25)] text-[var(--primary)] text-[11px]">
+        <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)] status-pulse" />
+        Open to Summer 2027 ML internships
+      </span>
+      <span className="font-code-sm inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#131313] border border-[rgba(255,255,255,0.1)] text-[var(--on-surface-variant)] text-[11px]">
+        <GraduationCap size={13} />
+        Columbia M.S. AI &apos;27
+      </span>
+      <span className="font-code-sm inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#131313] border border-[rgba(255,255,255,0.1)] text-[var(--on-surface-variant)] text-[11px]">
+        <Award size={12} />
+        Patent pending
+      </span>
+    </div>
+  );
 }
 
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 22 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay, ease: [0.25, 0.1, 0.25, 1] as const },
-});
-
-export default function Hero({ profile }: { profile: Profile }) {
-  const typed = useTypewriter(profile.focus);
-  const { on: recruiter } = useRecruiter();
-
+function Intro() {
   return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28">
-      {!recruiter && <HeroCanvas />}
-
-      <div className="container-x relative z-10 grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
-          <motion.div {...fadeUp(0)}>
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-emerald/25 bg-emerald/[0.08] px-3.5 py-1.5 font-mono text-xs text-emerald shadow-[0_0_18px_rgba(0,255,157,0.12)]">
-              <span className="pulse-dot" aria-hidden="true" />
-              {profile.available}
-            </span>
-          </motion.div>
-
-          <motion.p {...fadeUp(0.08)} className="mt-7 text-xl text-ink-3 md:text-2xl">
-            Hey there, I&apos;m
-          </motion.p>
-          <motion.h1
-            {...fadeUp(0.14)}
-            className="mt-1 font-display text-[clamp(3rem,8.5vw,6.5rem)] font-extrabold leading-[0.95] tracking-tight text-ink"
-          >
-            Shubhankar
-            <br />
-            <span className="gradient-text">Tiwari</span>
-          </motion.h1>
-
-          <motion.p {...fadeUp(0.22)} className="mt-6 min-h-[2.2em] font-display text-2xl font-bold text-ink md:text-3xl">
-            I work on{" "}
-            <span className="caret text-emerald" aria-live="off">
-              {typed}
-            </span>
-            <span className="sr-only">{profile.focus.join(", ")}</span>
-          </motion.p>
-
-          <motion.p {...fadeUp(0.3)} className="mt-4 max-w-xl text-lg leading-relaxed text-ink-3">
-            {profile.intro}
-          </motion.p>
-
-          <motion.ul {...fadeUp(0.36)} className="mt-6 flex flex-wrap gap-2" aria-label="Main tools">
-            {profile.heroStack.map((s) => (
-              <li key={s} className="chip">
-                {s}
-              </li>
-            ))}
-          </motion.ul>
-
-          <motion.div {...fadeUp(0.42)} className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#projects" className="btn btn-primary">
-              View my work <ArrowRight size={17} />
-            </a>
-            <a href={site.resume} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-              <Download size={17} /> Download CV
-            </a>
-          </motion.div>
-
-          <motion.div {...fadeUp(0.48)} className="mt-8 flex items-center gap-4">
-            <span className="text-sm text-ink-4">Find me on</span>
-            <SocialIcons />
-          </motion.div>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-          className="relative mx-auto aspect-square w-full max-w-[400px]"
+    <div className="space-y-5">
+      <p className="font-body-md text-[15px] leading-relaxed text-[var(--on-surface-variant)]">
+        Software engineer, now an AI grad student. Four years on backend services for{" "}
+        <span className="text-white">CashPro Search</span> at Bank of America. This fall at Columbia:{" "}
+        <span className="text-white">LLM agents, tool-calling models and forecasting.</span>
+      </p>
+      <div className="flex flex-wrap items-center gap-2.5">
+        <a
+          href="#projects"
+          className="font-code-sm inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-medium text-xs hover:bg-[#e6e6e6] transition-all active:scale-95"
         >
-          <div className="absolute inset-[6%] rounded-full bg-emerald/20 blur-3xl" aria-hidden="true" />
-          <div className="photo-ring absolute inset-[8%] rounded-full" aria-hidden="true" />
-          <div className="absolute inset-[calc(8%_+_5px)] overflow-hidden rounded-full border-4 border-[#06080e] bg-[#0b0f19]">
-            <Image
-              src="/profile-black.jpg"
-              alt="Shubhankar Tiwari"
-              fill
-              priority
-              sizes="(min-width: 1024px) 360px, 80vw"
-              className="object-cover"
-            />
-          </div>
+          See my work <ArrowUpRight size={14} />
+        </a>
+        <a
+          href="/Shubhankar_Tiwari_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-code-sm inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[rgba(255,255,255,0.14)] text-[var(--on-surface)] text-xs hover:border-[rgba(255,255,255,0.3)] hover:text-white transition-all active:scale-95"
+        >
+          <FileText size={14} /> Résumé
+        </a>
+        <a
+          href="#experience"
+          className="font-code-sm inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[rgba(255,255,255,0.08)] text-[var(--text-muted)] text-xs hover:text-white hover:border-[rgba(255,255,255,0.2)] transition-all active:scale-95"
+        >
+          <Briefcase size={14} /> Experience
+        </a>
+        <a
+          href="#terminal"
+          className="font-code-sm inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[rgba(255,255,255,0.08)] text-[var(--text-muted)] text-xs hover:text-white hover:border-[rgba(255,255,255,0.2)] transition-all active:scale-95"
+        >
+          <Terminal size={14} /> Terminal
+        </a>
+      </div>
+    </div>
+  );
+}
 
-          <div className="float-a glass absolute -right-2 -top-6 w-[230px] rounded-xl p-3.5 shadow-2xl sm:-right-10 md:w-[255px]">
-            <div className="mb-2.5 flex gap-1.5" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-            </div>
-            <pre className="font-mono text-[11px] leading-relaxed text-ink-2 md:text-xs">
-              <span className="text-indigo">const</span> <span className="text-cyan">shubhankar</span> = {"{"}
-              {"\n  "}school: <span className="text-amber">&quot;Columbia&quot;</span>,
-              {"\n  "}focus: [<span className="text-amber">&quot;LLM eval&quot;</span>, <span className="text-amber">&quot;agents&quot;</span>],
-              {"\n  "}shipping: <span className="text-emerald">true</span>,
-              {"\n"}
-              {"}"};
-            </pre>
-          </div>
+function Stats() {
+  return (
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-5">
+      {stats.map((s) => (
+        <div key={s.key} className="border-t border-[rgba(255,255,255,0.1)] pt-3">
+          <dt className="font-headline-md text-xl text-white">{s.value}</dt>
+          <dd className="font-code-sm text-[11px] leading-snug text-[var(--text-muted)] mt-1">{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
-          <div className="float-b glass absolute -left-3 bottom-[12%] flex items-center gap-3 rounded-xl px-4 py-3 shadow-2xl sm:-left-10">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-emerald/15 text-emerald">
-              <Server size={18} />
-            </span>
-            <span>
-              <span className="block font-display text-xl font-bold leading-none text-ink">4+ yrs</span>
-              <span className="text-xs text-ink-3">backend at Bank of America</span>
-            </span>
-          </div>
+export default function Hero() {
+  return (
+    <section
+      data-testid="hero-section"
+      id="top"
+      className="relative overflow-hidden border-b border-[rgba(255,255,255,0.06)] xl:min-h-[100svh]"
+    >
+      <h1 className="sr-only">Shubhankar Tiwari</h1>
 
-          <div className="float-a glass absolute -right-1 bottom-[2%] flex items-center gap-3 rounded-xl px-4 py-3 shadow-2xl sm:-right-6">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-indigo/15 text-indigo">
-              <GraduationCap size={18} />
-            </span>
-            <span>
-              <span className="block font-display text-xl font-bold leading-none text-ink">M.S. AI</span>
-              <span className="text-xs text-ink-3">Columbia, class of 2027</span>
-            </span>
-          </div>
-        </motion.div>
+      <div className="absolute inset-0 opacity-50 pointer-events-none" aria-hidden>
+        <HeroCanvas />
       </div>
 
-      <a
-        href="#about"
-        aria-label="Scroll to About"
-        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 text-ink-4 transition-colors hover:text-emerald md:block"
+      {/* Pills: top on every size */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease }}
+        className="relative z-30 max-w-[1280px] mx-auto px-5 md:px-8 pt-28 xl:pt-32"
       >
-        <ChevronDown className="float-a" size={26} />
-      </a>
+        <Pills />
+      </motion.div>
+
+      {/* Stage: name, photo, then the name again over the photo */}
+      <div
+        className="relative mt-4 h-[clamp(400px,112vw,660px)] xl:absolute xl:inset-0 xl:mt-0 xl:h-auto"
+        aria-hidden
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease }}
+          className="absolute inset-x-0 top-[4%] xl:top-[19vh] flex justify-center z-0"
+        >
+          <span className="hero-name hero-name-fill text-[18.5vw] xl:text-[15.5vw]">SHUBHANKAR</span>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.15, ease }}
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[90%] xl:h-[76vh] aspect-square z-10"
+        >
+          <Image
+            src="/profile-cutout.webp"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 1280px) 112vw, 76vh"
+            className="object-contain object-bottom hero-photo"
+          />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease }}
+          className="absolute inset-x-0 top-[4%] xl:top-[19vh] flex justify-center z-20 pointer-events-none"
+        >
+          <span className="hero-name hero-name-outline text-[18.5vw] xl:text-[15.5vw]">SHUBHANKAR</span>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.9, delay: 0.35, ease }}
+          className="absolute z-20 right-[5%] bottom-[9%] xl:bottom-auto xl:top-[calc(19vh+11.5vw)] xl:right-[8vw]"
+        >
+          <span className="font-serif-italic gradient-text-emerald text-[15vw] xl:text-[7.5vw] leading-none pr-[0.08em]">
+            Tiwari
+          </span>
+        </motion.div>
+
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--bg)] to-transparent z-20" />
+      </div>
+
+      {/* Below the stage on small screens, in the bottom corners on large ones */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.45, ease }}
+        className="relative z-30 max-w-[1280px] mx-auto px-5 md:px-8 pb-14 pt-2 grid gap-10 md:grid-cols-2 xl:block xl:p-0 xl:static"
+      >
+        <div className="xl:absolute xl:left-[max(2rem,calc((100vw-1280px)/2+2rem))] xl:bottom-16 xl:w-[340px]">
+          <Intro />
+        </div>
+        <div className="xl:absolute xl:right-[max(2rem,calc((100vw-1280px)/2+2rem))] xl:bottom-16 xl:w-[320px]">
+          <Stats />
+        </div>
+      </motion.div>
     </section>
   );
 }

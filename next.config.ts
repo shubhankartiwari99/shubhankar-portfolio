@@ -1,31 +1,21 @@
 import type { NextConfig } from "next";
 
-const removedProjects = [
-  "song-recommender-system",
-  "headlines-text-generation",
-  "trigger-word-detection",
-  "face-recognition-system",
-  "estadisticos",
-];
-
 const nextConfig: NextConfig = {
   reactCompiler: true,
-  images: { formats: ["image/avif", "image/webp"] },
-  async redirects() {
-    return [
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
       {
-        source: "/projects/ai-quality-assurance-financial-services",
-        destination: "/projects/auto-regeneration-policy",
-        permanent: true,
+        protocol: "https",
+        hostname: "images.unsplash.com",
       },
-      { source: "/projects/kaggle-portfolio", destination: "/", permanent: true },
-      ...removedProjects.map((slug) => ({
-        source: `/projects/${slug}`,
-        destination: "/projects#earlier",
-        permanent: true,
-      })),
-    ];
+      {
+        protocol: "https",
+        hostname: "images.pexels.com",
+      },
+    ],
   },
+  compress: true,
 };
 
 export default nextConfig;

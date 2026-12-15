@@ -25,7 +25,6 @@ export default function HeroCanvas() {
 
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let animationFrameId: number;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -73,7 +72,7 @@ export default function HeroCanvas() {
     const particles: FlowPoint[] = [];
 
     const colors = [
-      "rgba(0, 255, 157,",   // emerald
+      "rgba(127,227,185,",   // emerald
       "rgba(99, 102, 241,",  // indigo
       "rgba(56, 189, 248,",  // cyan
     ];
@@ -96,6 +95,7 @@ export default function HeroCanvas() {
       });
     }
 
+    let time = 0;
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
@@ -104,6 +104,7 @@ export default function HeroCanvas() {
       mouse.x += (mouse.targetX - mouse.x) * 0.06;
       mouse.y += (mouse.targetY - mouse.y) * 0.06;
 
+      time += 0.01;
 
       // Draw faint cybernetic crosshairs grid
       const gridSize = 80;
@@ -120,7 +121,7 @@ export default function HeroCanvas() {
 
           if (dist < maxDist) {
             const intensity = (1 - dist / maxDist) * 0.22;
-            ctx.fillStyle = `rgba(0, 255, 157, ${intensity})`;
+            ctx.fillStyle = `rgba(127,227,185, ${intensity})`;
             ctx.fillRect(x - 1, y - 1, 2, 2);
 
             // Subtle crosshair lines
@@ -150,7 +151,7 @@ export default function HeroCanvas() {
           mouse.y,
           260
         );
-        gradient.addColorStop(0, "rgba(0, 255, 157, 0.07)");
+        gradient.addColorStop(0, "rgba(127,227,185, 0.07)");
         gradient.addColorStop(0.5, "rgba(99, 102, 241, 0.04)");
         gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
 
@@ -214,7 +215,6 @@ export default function HeroCanvas() {
   return (
     <canvas
       ref={canvasRef}
-      aria-hidden="true"
       className="absolute inset-0 pointer-events-none z-0"
       style={{ opacity: 0.75 }}
     />
