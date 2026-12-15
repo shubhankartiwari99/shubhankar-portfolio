@@ -167,9 +167,9 @@ export default function Hero() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.55, delay: 0.25, ease }}
-          className="absolute z-20 right-[5%] bottom-[9%] xl:bottom-auto xl:top-[calc(19vh+10.5vw)] xl:right-[8vw]"
+          className="absolute z-20 right-[6%] top-[calc(4%+10.5vw)] xl:top-[calc(19vh+10.5vw)] xl:right-[8vw]"
         >
-          <span className="font-serif-italic gradient-text-emerald text-[15vw] xl:text-[7.5vw] leading-none pr-[0.08em]">
+          <span className="font-serif-italic gradient-text-emerald text-[10vw] xl:text-[7.5vw] leading-none pr-[0.08em]">
             Tiwari
           </span>
         </motion.div>
