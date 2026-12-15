@@ -38,7 +38,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <header className="mb-12">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="font-mono text-xs" style={{ color: "var(--muted-fg)" }}>
-              {new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+              {new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
             </span>
             <span className="font-mono text-xs" style={{ color: "var(--muted-fg)" }}>&middot;</span>
             <span className="font-mono text-xs" style={{ color: "var(--muted-fg)" }}>{post.readTime}</span>

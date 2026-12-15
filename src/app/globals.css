@@ -7,27 +7,27 @@
 
 :root {
   /* ─── Core Palette ─── */
-  --bg: #06080e;
-  --bg-secondary: #090c15;
-  --fg: #e2e8f0;
+  --bg: #0a0a0a;
+  --bg-secondary: #101010;
+  --fg: #ececee;
   
   /* ─── Glassmorphism & Surface Tokens ─── */
-  --surface: rgba(13, 17, 28, 0.6);
+  --surface: rgba(255, 255, 255, 0.03);
   --surface-elevated: rgba(255, 255, 255, 0.025);
   --surface-hover: rgba(255, 255, 255, 0.05);
   --surface-active: rgba(255, 255, 255, 0.08);
-  --surface-stroke: rgba(255, 255, 255, 0.08);
-  --surface-stroke-hover: rgba(0, 255, 157, 0.3);
+  --surface-stroke: rgba(255, 255, 255, 0.07);
+  --surface-stroke-hover: rgba(127,227,185, 0.3);
   --surface-stroke-indigo: rgba(99, 102, 241, 0.3);
 
   /* ─── Primary (Cyber Emerald) — System Healthy / Live ─── */
-  --primary: #00ff9d;
-  --primary-glow: rgba(0, 255, 157, 0.25);
-  --primary-dim: rgba(0, 255, 157, 0.1);
-  --on-primary: #022013;
+  --primary: #7fe3b9;
+  --primary-glow: rgba(127, 227, 185, 0.18);
+  --primary-dim: rgba(127, 227, 185, 0.08);
+  --on-primary: #03140c;
 
   /* ─── Secondary (Electric Indigo) — AI Intelligence ─── */
-  --secondary: #818cf8;
+  --secondary: #a5b0f5;
   --secondary-glow: rgba(99, 102, 241, 0.25);
   --secondary-dim: rgba(99, 102, 241, 0.12);
 
@@ -41,15 +41,16 @@
   --amber-stroke: rgba(245, 158, 11, 0.3);
 
   /* ─── Neutral / Text ─── */
-  --on-surface: #f1f5f9;
-  --on-surface-variant: #cbd5e1;
-  --text-muted: #94a3b8;
-  --muted-fg: #64748b;
+  --on-surface: #f4f4f5;
+  --on-surface-variant: #b9b9bf;
+  --text-muted: #8e8e96;
+  --muted-fg: #6b6b78;
 
   /* ─── Typography Fonts ─── */
   --font-syne: var(--font-syne-var), 'Syne', sans-serif;
   --font-jetbrains: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
   --font-outfit: var(--font-outfit-var), 'Outfit', sans-serif;
+  --font-serif: var(--font-serif-var), 'Instrument Serif', Georgia, serif;
 
   /* ─── Spacing & Layout ─── */
   --container-max: 1280px;
@@ -99,28 +100,18 @@ body::before {
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(circle at 20% 15%, rgba(0, 255, 157, 0.12), transparent 25%),
-    radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.14), transparent 28%),
-    radial-gradient(circle at 50% 60%, rgba(56, 189, 248, 0.06), transparent 30%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.02), transparent 45%);
-  animation: meshShift 24s ease-in-out infinite alternate;
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(255, 255, 255, 0.045), transparent 70%);
 }
 
+/* Fine film grain instead of scanlines */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: -1;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.02),
-    rgba(255, 255, 255, 0.02) 1px,
-    transparent 1px,
-    transparent 4px
-  );
-  opacity: 0.14;
-  mix-blend-mode: screen;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 section[id] {
@@ -183,7 +174,7 @@ h1, h2, h3, h4 {
 
 /* ─── Selection ─── */
 ::selection {
-  background-color: rgba(0, 255, 157, 0.25);
+  background-color: rgba(127, 227, 185, 0.25);
   color: #ffffff;
 }
 
@@ -199,29 +190,25 @@ h1, h2, h3, h4 {
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
+  background: rgba(255, 255, 255, 0.25);
 }
 
 /* ─── Utility Classes ─── */
 .glass-panel {
-  background: rgba(13, 17, 28, 0.65);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: #121212;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 30px 60px -40px rgba(0, 0, 0, 0.9);
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .glass-panel:hover {
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .glass-panel-glow {
-  background: rgba(13, 17, 28, 0.75);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(0, 255, 157, 0.25);
-  box-shadow: 0 0 35px -5px rgba(0, 255, 157, 0.18);
+  background: #131313;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .card-hover-lift {
@@ -230,12 +217,12 @@ h1, h2, h3, h4 {
 
 .card-hover-lift:hover {
   transform: translateY(-3px);
-  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.7), 0 0 24px -6px rgba(0, 255, 157, 0.15);
-  border-color: rgba(0, 255, 157, 0.35);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
+  border-color: rgba(255, 255, 255, 0.18);
 }
 
 .glow-emerald {
-  box-shadow: 0 0 30px -5px rgba(0, 255, 157, 0.2);
+  box-shadow: 0 0 30px -5px rgba(127,227,185, 0.2);
 }
 
 .glow-indigo {
@@ -255,7 +242,7 @@ h1, h2, h3, h4 {
 }
 
 .gradient-text-emerald {
-  background: linear-gradient(135deg, #ffffff 0%, #00ff9d 100%);
+  background: linear-gradient(120deg, #ffffff 20%, #7fe3b9 110%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -277,10 +264,6 @@ h1, h2, h3, h4 {
   position: relative;
   overflow: hidden;
   border-radius: 1rem;
-  background: rgba(13, 17, 28, 0.65);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .spotlight-card::before {
@@ -291,7 +274,7 @@ h1, h2, h3, h4 {
   padding: 1px;
   background: radial-gradient(
     400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(0, 255, 157, 0.35),
+    rgba(255, 255, 255, 0.16),
     transparent 60%
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -384,3 +367,96 @@ h1, h2, h3, h4 {
   font-weight: 800;
   line-height: 1.1;
 }
+
+
+/* ─── Editorial additions ─── */
+/* Word-by-word section headings (see MaskReveal.tsx) */
+.word-wrap .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.5em);
+  filter: blur(4px);
+  transition:
+    opacity 0.45s ease,
+    filter 0.45s ease,
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--word-delay, 0ms);
+}
+
+.word-wrap.is-in .word {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Section content waits for its heading (MaskReveal adds and removes this). */
+.word-body-wait {
+  filter: opacity(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-wrap .word {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+/* The space before an italic accent in a heading collapses visually next to tight
+   Syne tracking ("engineer,now"), so give the accent a little room of its own. */
+h2 > .font-serif-italic {
+  margin-left: 0.14em;
+}
+
+.font-serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+}
+
+.hero-name {
+  font-family: var(--font-syne);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.8;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.hero-name-fill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 255, 255, 0.08) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-name-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+}
+
+.hero-photo {
+  filter: saturate(0.9) contrast(1.04) drop-shadow(0 0 60px rgba(127, 227, 185, 0.1));
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Calm card system: large radius on the main panels */
+.glass-panel.rounded-2xl, .glass-panel.rounded-xl { border-radius: 1.5rem; }
+.glow-emerald, .glow-indigo { box-shadow: none; }

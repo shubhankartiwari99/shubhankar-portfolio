@@ -72,7 +72,7 @@ export default function HeroCanvas() {
     const particles: FlowPoint[] = [];
 
     const colors = [
-      "rgba(0, 255, 157,",   // emerald
+      "rgba(127,227,185,",   // emerald
       "rgba(99, 102, 241,",  // indigo
       "rgba(56, 189, 248,",  // cyan
     ];
@@ -121,7 +121,7 @@ export default function HeroCanvas() {
 
           if (dist < maxDist) {
             const intensity = (1 - dist / maxDist) * 0.22;
-            ctx.fillStyle = `rgba(0, 255, 157, ${intensity})`;
+            ctx.fillStyle = `rgba(127,227,185, ${intensity})`;
             ctx.fillRect(x - 1, y - 1, 2, 2);
 
             // Subtle crosshair lines
@@ -151,7 +151,7 @@ export default function HeroCanvas() {
           mouse.y,
           260
         );
-        gradient.addColorStop(0, "rgba(0, 255, 157, 0.07)");
+        gradient.addColorStop(0, "rgba(127,227,185, 0.07)");
         gradient.addColorStop(0.5, "rgba(99, 102, 241, 0.04)");
         gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
 

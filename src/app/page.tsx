@@ -14,9 +14,9 @@ export default function Page() {
     <main>
       <Hero />
       <About />
-      <Overview />
-      <Experience />
       <Projects />
+      <Experience />
+      <Overview />
       <Skills />
       <Journey />
       <Terminal />

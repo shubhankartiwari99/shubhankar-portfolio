@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Github, ExternalLink, Calendar, Zap, Code, Lightbulb, AlertTriangle } from "lucide-react";
+import { ArrowLeft, Github, ExternalLink, Calendar, Zap, Code, Lightbulb, AlertTriangle, Users } from "lucide-react";
 import type { Project } from "@/data/projects";
 
 interface Props {
@@ -15,14 +15,20 @@ export default function ProjectContent({ project }: Props) {
     <div className="min-h-screen" style={{ background: "var(--bg)", color: "var(--fg)" }}>
       {/* Hero Section */}
       <div className="relative h-64 sm:h-80 md:h-96 overflow-hidden">
-        <Image
-          src={project.image}
-          alt={project.title}
-          fill
-          priority
-          className="object-cover opacity-40"
-          sizes="100vw"
-        />
+        {project.image ? (
+          <Image
+            src={project.image}
+            alt=""
+            fill
+            priority
+            className="object-cover opacity-40"
+            sizes="100vw"
+          />
+        ) : (
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_80%_at_70%_0%,rgba(127,227,185,0.08),transparent_70%)]">
+            <div className="absolute inset-0 cyber-dots opacity-30" />
+          </div>
+        )}
         <div
           className="absolute inset-0"
           style={{
@@ -68,7 +74,7 @@ export default function ProjectContent({ project }: Props) {
                        "var(--muted)",
               }}
             >
-              {project.status}
+              {project.status === "In Progress" ? "Ongoing" : project.status}
             </span>
             <span className="font-mono text-xs flex items-center gap-1" style={{ color: "var(--muted-fg)" }}>
               <Calendar size={12} />
@@ -96,7 +102,7 @@ export default function ProjectContent({ project }: Props) {
                 style={{ color: "var(--fg)", borderColor: "var(--border)" }}
               >
                 <Github size={16} />
-                View Source
+                Code
               </a>
             )}
             {project.link && (
@@ -109,7 +115,7 @@ export default function ProjectContent({ project }: Props) {
                 style={{ background: "var(--accent)", color: "var(--bg)" }}
               >
                 <ExternalLink size={16} />
-                View Live
+                Open
               </a>
             )}
           </div>
@@ -127,6 +133,76 @@ export default function ProjectContent({ project }: Props) {
             ))}
           </div>
         </motion.div>
+
+        {/* Coursework: course, team, status and my part */}
+        {project.course && (
+          <motion.section
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.12 }}
+            className="mb-12 p-6 sm:p-7 rounded-3xl border border-[rgba(255,255,255,0.08)] bg-[#121212]"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-sm">
+              <div>
+                <p className="font-code-sm text-[11px] text-[var(--text-muted)] mb-1">Course</p>
+                <p className="text-[var(--on-surface)]">{project.course}</p>
+              </div>
+              {project.team && (
+                <div>
+                  <p className="font-code-sm text-[11px] text-[var(--text-muted)] mb-1 flex items-center gap-1.5"><Users size={12} /> Team</p>
+                  <p className="text-[var(--on-surface)]">{project.team}</p>
+                </div>
+              )}
+              {project.statusNote && (
+                <div className="sm:col-span-2">
+                  <p className="font-code-sm text-[11px] text-[var(--text-muted)] mb-1">Status</p>
+                  <p className="text-[var(--on-surface)]">{project.statusNote}</p>
+                </div>
+              )}
+            </div>
+            {project.myPart && (
+              <>
+                <h2 className="font-code-sm text-[12px] text-[var(--primary)] mb-3">My part</h2>
+                <ul className="space-y-2.5">
+                  {project.myPart.map((item) => (
+                    <li key={item} className="flex gap-3 text-sm sm:text-base leading-relaxed text-[var(--on-surface-variant)]">
+                      <span className="text-[var(--text-muted)] flex-shrink-0">–</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </motion.section>
+        )}
+
+        {/* Screenshot of the real project */}
+        {project.image?.startsWith("/projects/") && !project.demoGif && (
+          <motion.figure
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.15 }}
+            className="mb-12"
+          >
+            <div
+              className={`relative aspect-video rounded-xl overflow-hidden border ${project.imageFit === "contain" ? "bg-white" : ""}`}
+              style={{ borderColor: "var(--border)" }}
+            >
+              <Image
+                src={project.image}
+                alt={project.imageAlt ?? project.title}
+                fill
+                sizes="(max-width: 896px) 100vw, 896px"
+                className={project.imageFit === "contain" ? "object-contain p-3" : "object-cover object-top"}
+              />
+            </div>
+            {project.imageAlt && (
+              <figcaption className="mt-3 text-sm" style={{ color: "var(--muted)" }}>
+                {project.imageAlt}
+              </figcaption>
+            )}
+          </motion.figure>
+        )}
 
         {/* Demo GIF */}
         {project.demoGif && (

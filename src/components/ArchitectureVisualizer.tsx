@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Cpu, ShieldCheck, Activity, RefreshCw, Zap, Play, CheckCircle2, AlertTriangle, ArrowRight } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Cpu, Activity, RefreshCw, Zap, Play, CheckCircle2, AlertTriangle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface NodeStep {
@@ -99,26 +99,40 @@ const pipelines: Record<string, { title: string; steps: NodeStep[] }> = {
   },
 };
 
-export default function ArchitectureVisualizer({ projectSlug = "ai-reliability" }: { projectSlug?: string }) {
-  const [activePipelineKey, setActivePipelineKey] = useState<string>("ai-reliability");
-  const pipeline = pipelines[activePipelineKey] || pipelines["ai-reliability"];
+type PipelineKey = keyof typeof pipelines;
+
+export default function ArchitectureVisualizer({ initialPipeline = "ai-reliability" }: { initialPipeline?: PipelineKey }) {
+  const [activePipelineKey, setActivePipelineKey] = useState<PipelineKey>(initialPipeline);
+  const pipeline = pipelines[activePipelineKey] ?? pipelines["ai-reliability"];
   const [activeStep, setActiveStep] = useState(0);
   const [isSimulating, setIsSimulating] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  // Simulation run
+  const stopSimulation = () => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    timerRef.current = null;
+    setIsSimulating(false);
+  };
+
+  // Clear the walkthrough timer if the section unmounts mid-run.
+  useEffect(() => () => {
+    if (timerRef.current) clearInterval(timerRef.current);
+  }, []);
+
+  // Step through the stages one by one.
   const runSimulation = () => {
     if (isSimulating) return;
     setIsSimulating(true);
     setActiveStep(0);
 
+    const total = pipeline.steps.length;
     let step = 0;
-    const interval = setInterval(() => {
+    timerRef.current = setInterval(() => {
       step += 1;
-      if (step < pipeline.steps.length) {
+      if (step < total) {
         setActiveStep(step);
       } else {
-        clearInterval(interval);
-        setIsSimulating(false);
+        stopSimulation();
       }
     }, 1100);
   };
@@ -127,24 +141,21 @@ export default function ArchitectureVisualizer({ projectSlug = "ai-reliability" 
 
   return (
     <div
-      className="p-5 sm:p-7 rounded-2xl glass-panel relative overflow-hidden border border-[rgba(255,255,255,0.08)] bg-[rgba(9,12,21,0.85)] shadow-2xl"
+      className="p-5 sm:p-7 rounded-3xl glass-panel relative overflow-hidden"
     >
       {/* Background Grid Highlight */}
-      <div className="absolute inset-0 cyber-grid opacity-25 pointer-events-none" />
+      <div className="absolute inset-0 cyber-grid opacity-10 pointer-events-none" />
 
       {/* Header Bar */}
       <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-[rgba(0,255,157,0.1)] border border-[rgba(0,255,157,0.25)] text-[var(--primary)]">
-            <Activity size={18} className="status-pulse" />
+          <div className="p-2 rounded-lg bg-[rgba(127,227,185,0.1)] border border-[rgba(127,227,185,0.25)] text-[var(--primary)]">
+            <Activity size={18} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-label-caps text-xs text-[var(--primary)] tracking-wider">
-                Interactive Architecture Simulation
-              </span>
-              <span className="font-code-sm text-[10px] px-2 py-0.5 rounded-full bg-[rgba(0,255,157,0.1)] text-[var(--primary)] border border-[rgba(0,255,157,0.2)]">
-                LIVE
+              <span className="font-code-sm text-[12px] text-[var(--text-muted)]">
+                How it works · click a stage
               </span>
             </div>
             <h3 className="font-headline-md text-base sm:text-lg text-[var(--on-surface)] mt-0.5 font-semibold">
@@ -158,27 +169,28 @@ export default function ArchitectureVisualizer({ projectSlug = "ai-reliability" 
           <button
             type="button"
             onClick={() => {
+              stopSimulation();
               setActivePipelineKey(activePipelineKey === "ai-reliability" ? "fraud-detection" : "ai-reliability");
               setActiveStep(0);
             }}
-            className="font-code-sm text-xs px-3 py-1.5 rounded-lg border border-[rgba(255,255,255,0.1)] text-[var(--text-muted)] hover:text-white hover:border-[rgba(255,255,255,0.25)] bg-[rgba(255,255,255,0.02)] transition-colors cursor-pointer"
+            className="text-xs px-3 py-1.5 rounded-full border border-[rgba(255,255,255,0.1)] text-[var(--text-muted)] hover:text-white hover:border-[rgba(255,255,255,0.25)] bg-[rgba(255,255,255,0.02)] transition-colors cursor-pointer"
             title="Switch pipeline architecture"
           >
-            Switch: {activePipelineKey === "ai-reliability" ? "Fraud Model Drift" : "LLM Entropy"}
+            Show {activePipelineKey === "ai-reliability" ? "fraud drift pipeline" : "LLM pipeline"}
           </button>
 
           <button
             type="button"
             onClick={runSimulation}
             disabled={isSimulating}
-            className={`font-code-sm text-xs px-3.5 py-1.5 rounded-lg font-semibold inline-flex items-center gap-1.5 transition-all duration-200 cursor-pointer ${
+            className={`text-xs px-3.5 py-1.5 rounded-full font-medium inline-flex items-center gap-1.5 transition-all duration-200 cursor-pointer ${
               isSimulating
-                ? "bg-[rgba(0,255,157,0.2)] text-[var(--primary)] border border-[var(--primary)]"
-                : "bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-110 shadow-[0_0_15px_rgba(0,255,157,0.25)]"
+                ? "border border-[rgba(255,255,255,0.2)] text-[var(--on-surface-variant)]"
+                : "bg-white text-black hover:bg-[#e6e6e6]"
             }`}
           >
-            <Play size={12} className={isSimulating ? "animate-spin" : ""} />
-            {isSimulating ? "Simulating..." : "Run Pulse"}
+            <Play size={12} />
+            {isSimulating ? "Walking through…" : "Walk through"}
           </button>
         </div>
       </div>
@@ -194,25 +206,22 @@ export default function ArchitectureVisualizer({ projectSlug = "ai-reliability" 
           return (
             <div key={step.id} className="relative">
               <button
-                onClick={() => setActiveStep(idx)}
+                onClick={() => { stopSimulation(); setActiveStep(idx); }}
                 type="button"
                 className={`w-full p-3.5 rounded-xl border text-left transition-all duration-200 relative cursor-pointer ${
                   isSelected
-                    ? "bg-[rgba(0,255,157,0.08)] border-[var(--primary)] text-white shadow-[0_0_20px_rgba(0,255,157,0.18)]"
+                    ? "bg-[rgba(255,255,255,0.05)] border-[rgba(255,255,255,0.3)] text-white"
                     : "bg-[rgba(255,255,255,0.02)] border-[rgba(255,255,255,0.08)] text-[var(--text-muted)] hover:border-[rgba(255,255,255,0.2)] hover:bg-[rgba(255,255,255,0.04)]"
                 }`}
               >
                 {/* Active Indicator Pip */}
                 {isSelected && (
-                  <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--primary)] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--primary)]" />
-                  </span>
+                  <span className="absolute -top-1 -right-1 inline-flex rounded-full h-2 w-2 bg-[var(--primary)]" />
                 )}
 
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-code-sm text-[10px] text-[var(--text-muted)] uppercase tracking-wider">
-                    Node 0{idx + 1}
+                    Stage {idx + 1}
                   </span>
                   {idx === 0 && <Cpu size={14} className="text-[var(--primary)]" />}
                   {idx === 1 && (
@@ -247,7 +256,7 @@ export default function ArchitectureVisualizer({ projectSlug = "ai-reliability" 
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.2 }}
-          className="relative z-10 p-4 sm:p-5 rounded-xl border border-[rgba(255,255,255,0.08)] bg-[rgba(6,8,14,0.7)]"
+          className="relative z-10 p-4 sm:p-5 rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#0e0e0e]"
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1.5 max-w-xl">
@@ -256,9 +265,6 @@ export default function ArchitectureVisualizer({ projectSlug = "ai-reliability" 
                 <h4 className="font-headline-md text-sm sm:text-base font-semibold text-[var(--on-surface)]">
                   {currentStep.name}
                 </h4>
-                <span className="font-code-sm text-[10px] px-2 py-0.5 rounded bg-[rgba(255,255,255,0.06)] text-[var(--text-muted)]">
-                  Active Focus
-                </span>
               </div>
               <p className="font-body-md text-xs sm:text-sm text-[var(--on-surface-variant)] leading-relaxed">
                 {currentStep.detail}
@@ -267,11 +273,11 @@ export default function ArchitectureVisualizer({ projectSlug = "ai-reliability" 
 
             {/* Code & Metric Callout */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-shrink-0">
-              <div className="p-3 rounded-lg border border-[rgba(255,255,255,0.06)] bg-[rgba(0,0,0,0.4)] font-mono text-[11px] text-[var(--secondary)]">
+              <div className="p-3 rounded-lg border border-[rgba(255,255,255,0.06)] bg-[rgba(0,0,0,0.4)] font-mono text-[11px] text-[var(--on-surface-variant)]">
                 <code>{currentStep.codeSnippet}</code>
               </div>
 
-              <div className="p-3 rounded-lg border border-[rgba(0,255,157,0.2)] bg-[rgba(0,255,157,0.08)] text-right">
+              <div className="p-3 rounded-lg border border-[rgba(127,227,185,0.2)] bg-[rgba(127,227,185,0.08)] text-right">
                 <div className="font-display-xl text-base text-[var(--primary)] font-bold">
                   {currentStep.metric}
                 </div>

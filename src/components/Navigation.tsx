@@ -7,12 +7,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 
 const sections = [
-  { id: "about", label: "ABOUT" },
-  { id: "experience", label: "EXPERIENCE" },
-  { id: "projects", label: "PROJECTS" },
-  { id: "skills", label: "SKILLS" },
-  { id: "journey", label: "JOURNEY" },
-  { id: "terminal", label: "TERMINAL" },
+  { id: "about", label: "About" },
+  { id: "projects", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "journey", label: "Journey" },
+  { id: "terminal", label: "Terminal" },
 ];
 
 interface Props {
@@ -73,23 +73,26 @@ export default function Navigation({ recruiterMode, setRecruiterMode }: Props) {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "py-3 bg-[rgba(6,8,14,0.85)] backdrop-blur-xl border-b border-[rgba(255,255,255,0.08)] shadow-2xl" : "py-5 bg-transparent"
+        scrolled ? "py-3 backdrop-blur-xl border-b border-[rgba(255,255,255,0.06)]" : "py-5 bg-transparent"
       }`}
     >
       <div className="max-w-[1280px] mx-auto px-5 md:px-8 flex items-center justify-between">
         {/* Brand / Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 font-label-caps tracking-widest text-[var(--on-surface)] transition-opacity duration-200 hover:opacity-90"
+          className="group flex items-center gap-3 text-[var(--on-surface)] transition-opacity duration-200 hover:opacity-90"
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-[var(--primary)] status-pulse" />
-          <span className="font-bold text-sm md:text-base tracking-wider font-mono">
-            SHUBHANKAR_TIWARI
+          <span className="grid place-items-center w-9 h-9 rounded-full border border-[rgba(255,255,255,0.14)] bg-[#141414] font-serif-italic text-[17px] leading-none">
+            st
+          </span>
+          <span className="flex flex-col leading-tight">
+            <span className="text-[15px] font-medium tracking-tight">Shubhankar Tiwari</span>
+            <span className="text-[11px] text-[var(--text-muted)]">AI · Software Engineer</span>
           </span>
         </Link>
 
         {/* Desktop Nav Items */}
-        <nav className="hidden lg:flex items-center gap-1 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] px-2.5 py-1.5 rounded-full backdrop-blur-md relative">
+        <nav className="hidden lg:flex items-center gap-0.5 bg-[#131313] border border-[rgba(255,255,255,0.08)] p-1 rounded-full relative">
           {isHome ? (
             sections.map((sec) => {
               const isActive = activeSection === sec.id;
@@ -97,16 +100,16 @@ export default function Navigation({ recruiterMode, setRecruiterMode }: Props) {
                 <a
                   key={sec.id}
                   href={`#${sec.id}`}
-                  className={`font-label-caps px-3.5 py-1.5 rounded-full text-xs transition-colors duration-200 relative ${
+                  className={`px-3.5 py-1.5 rounded-full text-[13px] transition-colors duration-200 relative ${
                     isActive
-                      ? "text-[var(--primary)] font-semibold"
+                      ? "text-white"
                       : "text-[var(--text-muted)] hover:text-[var(--on-surface)]"
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="activeNavPill"
-                      className="absolute inset-0 rounded-full bg-[rgba(0,255,157,0.12)] border border-[rgba(0,255,157,0.25)] shadow-[0_0_12px_rgba(0,255,157,0.15)] -z-10"
+                      className="absolute inset-0 rounded-full bg-[rgba(255,255,255,0.09)] -z-10"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -117,18 +120,20 @@ export default function Navigation({ recruiterMode, setRecruiterMode }: Props) {
           ) : (
             <Link
               href="/"
-              className="font-label-caps px-3.5 py-1.5 rounded-full text-xs text-[var(--text-muted)] hover:text-[var(--on-surface)]"
+              className="px-3.5 py-1.5 rounded-full text-[13px] text-[var(--text-muted)] hover:text-[var(--on-surface)]"
             >
-              ← BACK TO HOME
+              ← Home
             </Link>
           )}
 
           <Link
             href="/blog"
-            className="font-label-caps px-3.5 py-1.5 rounded-full text-xs text-[var(--secondary)] hover:bg-[rgba(99,102,241,0.12)] flex items-center gap-1.5 rounded-full transition-colors"
+            className={`px-3.5 py-1.5 rounded-full text-[13px] flex items-center gap-1.5 transition-colors ${
+              pathname.startsWith("/blog") ? "bg-[rgba(255,255,255,0.09)] text-white" : "text-[var(--text-muted)] hover:text-[var(--on-surface)]"
+            }`}
           >
-            <PenLine size={13} />
-            BLOG
+            <PenLine size={12} />
+            Writing
           </Link>
         </nav>
 
@@ -139,34 +144,35 @@ export default function Navigation({ recruiterMode, setRecruiterMode }: Props) {
             href="/Shubhankar_Tiwari_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-code-sm text-xs px-3 py-1.5 rounded-full border border-[rgba(255,255,255,0.1)] text-[var(--text-muted)] hover:text-[var(--primary)] hover:border-[rgba(0,255,157,0.3)] bg-[rgba(255,255,255,0.02)] transition-all duration-200 flex items-center gap-1.5 cursor-pointer"
-            title="Open Official Resume PDF"
+            className="text-[13px] px-3 py-1.5 rounded-full text-[var(--text-muted)] hover:text-white transition-colors duration-200 flex items-center gap-1.5"
+            title="Résumé (PDF)"
           >
-            <FileText size={13} className="text-[var(--secondary)]" />
-            <span>RESUME</span>
+            <FileText size={13} />
+            <span>Résumé ↗</span>
           </a>
 
           {/* Recruiter Toggle Switch */}
           <button
             type="button"
             onClick={() => setRecruiterMode(!recruiterMode)}
-            className={`font-code-sm text-xs px-3 py-1.5 rounded-full border transition-all duration-200 flex items-center gap-2 cursor-pointer ${
+            aria-pressed={recruiterMode}
+            className={`text-[13px] px-3 py-1.5 rounded-full border transition-all duration-200 flex items-center gap-2 cursor-pointer ${
               recruiterMode
-                ? "bg-[rgba(0,255,157,0.12)] border-[var(--primary)] text-[var(--primary)] shadow-[0_0_12px_rgba(0,255,157,0.2)]"
-                : "bg-[rgba(255,255,255,0.03)] border-[rgba(255,255,255,0.1)] text-[var(--text-muted)] hover:border-[rgba(255,255,255,0.2)]"
+                ? "bg-[rgba(127,227,185,0.1)] border-[rgba(127,227,185,0.4)] text-[var(--primary)]"
+                : "border-[rgba(255,255,255,0.1)] text-[var(--text-muted)] hover:border-[rgba(255,255,255,0.2)] hover:text-white"
             }`}
-            title="Toggle between recruiter bullet view and narrative engineering view"
+            title="Switch experience between short bullets and the longer story"
           >
             {recruiterMode ? <Check size={13} /> : <ShieldAlert size={13} />}
-            <span>Recruiter Mode: {recruiterMode ? "ON" : "OFF"}</span>
+            <span>Recruiter view {recruiterMode ? "on" : "off"}</span>
           </button>
 
           {/* Contact Button */}
           <a
             href="mailto:st3907@columbia.edu"
-            className="font-code-sm text-xs font-semibold px-4 py-1.5 rounded-full bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-110 transition-all duration-200 tracking-wide uppercase"
+            className="text-[13px] font-medium px-4 py-1.5 rounded-full bg-white text-black hover:bg-[#e6e6e6] transition-colors duration-200"
           >
-            GET_IN_TOUCH
+            Get in touch
           </a>
         </div>
 
@@ -189,7 +195,7 @@ export default function Navigation({ recruiterMode, setRecruiterMode }: Props) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden fixed top-[72px] left-0 right-0 bg-[rgba(6,8,14,0.98)] backdrop-blur-2xl border-b border-[rgba(255,255,255,0.1)] p-6 space-y-4 shadow-2xl"
+            className="lg:hidden fixed top-[68px] left-0 right-0 backdrop-blur-2xl border-b border-[rgba(255,255,255,0.1)] p-6 space-y-4 shadow-2xl"
           >
             <div className="flex flex-col space-y-3">
               {isHome ? (
@@ -198,7 +204,7 @@ export default function Navigation({ recruiterMode, setRecruiterMode }: Props) {
                     key={sec.id}
                     href={`#${sec.id}`}
                     onClick={() => setMobileOpen(false)}
-                    className="font-label-caps text-sm py-2 px-3 rounded-lg text-[var(--on-surface)] hover:bg-[rgba(0,255,157,0.1)] hover:text-[var(--primary)]"
+                    className="text-base py-2 px-3 rounded-lg text-[var(--on-surface)] hover:bg-[rgba(255,255,255,0.06)]"
                   >
                     {sec.label}
                   </a>
@@ -207,19 +213,19 @@ export default function Navigation({ recruiterMode, setRecruiterMode }: Props) {
                 <Link
                   href="/"
                   onClick={() => setMobileOpen(false)}
-                  className="font-label-caps text-sm py-2 px-3 rounded-lg text-[var(--on-surface)]"
+                  className="text-base py-2 px-3 rounded-lg text-[var(--on-surface)]"
                 >
-                  ← BACK TO HOME
+                  ← Home
                 </Link>
               )}
 
               <Link
                 href="/blog"
                 onClick={() => setMobileOpen(false)}
-                className="font-label-caps text-sm py-2 px-3 rounded-lg text-[var(--secondary)] flex items-center gap-2"
+                className="text-base py-2 px-3 rounded-lg text-[var(--on-surface)] flex items-center gap-2"
               >
                 <PenLine size={16} />
-                BLOG
+                Writing
               </Link>
             </div>
 
@@ -231,7 +237,7 @@ export default function Navigation({ recruiterMode, setRecruiterMode }: Props) {
                 onClick={() => setMobileOpen(false)}
                 className="font-code-sm text-xs py-2 px-4 rounded-lg border border-[rgba(255,255,255,0.15)] text-[var(--on-surface)] flex items-center justify-between hover:border-[var(--primary)]"
               >
-                <span className="flex items-center gap-2"><FileText size={14} className="text-[var(--secondary)]" /> Official Resume</span>
+                <span className="flex items-center gap-2"><FileText size={14} /> Résumé</span>
                 <span className="text-[var(--primary)] text-[10px]">PDF ↗</span>
               </a>
 
@@ -243,16 +249,16 @@ export default function Navigation({ recruiterMode, setRecruiterMode }: Props) {
                 }}
                 className="font-code-sm text-xs py-2 px-4 rounded-lg border border-[var(--primary)] text-[var(--primary)] flex items-center justify-between"
               >
-                <span>Recruiter Mode</span>
-                <span>{recruiterMode ? "ON" : "OFF"}</span>
+                <span>Recruiter view</span>
+                <span>{recruiterMode ? "On" : "Off"}</span>
               </button>
 
               <a
                 href="mailto:st3907@columbia.edu"
                 onClick={() => setMobileOpen(false)}
-                className="font-code-sm text-xs font-semibold py-2.5 px-4 text-center rounded-lg bg-[var(--primary)] text-[var(--on-primary)] uppercase"
+                className="text-sm font-medium py-2.5 px-4 text-center rounded-full bg-white text-black"
               >
-                GET_IN_TOUCH
+                Get in touch
               </a>
             </div>
           </motion.div>

@@ -61,7 +61,7 @@ export default function BlogPage() {
             >
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 <span className="font-mono text-xs" style={{ color: "var(--muted-fg)" }}>
-                  {new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
+                  {new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })}
                 </span>
                 <span className="font-mono text-xs" style={{ color: "var(--muted-fg)" }}>&middot;</span>
                 <span className="font-mono text-xs" style={{ color: "var(--muted-fg)" }}>{post.readTime}</span>

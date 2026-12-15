@@ -1,3 +1,12 @@
+export type ProjectCategory = "columbia" | "llm" | "ml-systems" | "nlp-cv-data";
+
+export const categoryLabels: Record<ProjectCategory, string> = {
+  columbia: "Columbia",
+  llm: "LLMs & reliability",
+  "ml-systems": "ML systems",
+  "nlp-cv-data": "NLP, vision & data science",
+};
+
 export interface Project {
   slug: string;
   title: string;
@@ -7,8 +16,15 @@ export interface Project {
   github?: string;
   link?: string;
   featured: boolean;
-  image: string;
-  status: "Active" | "Completed" | "In Progress";
+  /** Real screenshot or figure. Projects without one get a typographic cover. */
+  image?: string;
+  status: "Active" | "Completed" | "In Progress" | "Submitted";
+  category: ProjectCategory;
+  /** Columbia coursework: course name, team and my part. */
+  course?: string;
+  team?: string;
+  myPart?: string[];
+  statusNote?: string;
   year: string;
   highlights: string[];
   techStack: {
@@ -20,11 +36,165 @@ export interface Project {
   keyInsight?: string;
   systemCapabilities?: string[];
   demoGif?: string;
+  imageAlt?: string;
+  imageFit?: "cover" | "contain";
 }
 
 export const projects: Project[] = [
   {
+    slug: "investment-committee",
+    image: "/projects/investment-committee.jpg",
+    imageAlt: "The Investment Committee app answering whether AAPL is cheap on live data, with the value and technical analysts, the vote table and the verdict",
+    category: "columbia",
+    title: "AI Investment Committee",
+    course: "Agentic AI · Columbia University",
+    team: "Team of five with Jai Gupta, Saakshi Mittal, Dora Chatterjee and Anushka Nevgi",
+    statusNote: "Ongoing. Final report and code due Dec 18, 2026.",
+    shortDescription:
+      "A multi-agent assistant that answers plain-English questions about a stock, ETF or portfolio. I built the fact checker and the market briefer.",
+    fullDescription: `A multi-agent assistant for plain-English questions about a stock, an ETF or a portfolio. A language model routes each question to four specialist agents, Python computes every number from real data sources, fixed rules settle disagreements between the specialists, and a fact checker drops any sentence whose number isn't in the run's tool log.
+
+Every tool call is written to a SQLite log, so each number in an answer can be traced back to the call that produced it. On a 60-question benchmark across three live runs, the system stated 321 of 324 key numbers correctly; a chatbot with no data access stated 4 of 108. The app made zero untraceable claims; the chatbot made 51 out of 51.
+
+The idea for the non-LLM baselines and the time-horizon vote came from our course mentor. I built them.`,
+    myPart: [
+      "Fact checker: checks every number in an answer against the SQLite tool-call log and drops sentences it can't trace",
+      "Market briefer agent",
+      "Conflict rules between specialists, a time-horizon vote, and a statistical check on that vote that halved the technical analyst's weight (25% vs 44%)",
+      "Guardrails and a 69-case red-team set",
+      "Five non-LLM baselines with Anushka, tested walk-forward. None beat always-up, which is why the agents report evidence rather than predictions",
+      "WRDS data access inside the app",
+    ],
+    tags: ["Multi-agent", "LangGraph", "FastAPI", "Python"],
+    github: "https://github.com/jaigt/team07-investment-committee",
+    featured: true,
+    status: "In Progress",
+    year: "Fall 2026",
+    highlights: [
+      "321 of 324 key numbers stated correctly across three live runs; a no-data chatbot got 4 of 108",
+      "0 untraceable claims, against 51 of 51 for the chatbot",
+      "60 of 60 questions routed correctly in each of three runs, 1,028 tests",
+    ],
+    techStack: [
+      { category: "Agents", items: ["LangGraph", "Python", "OpenAI API"] },
+      { category: "Backend", items: ["FastAPI", "SQLite tool log"] },
+      { category: "Data", items: ["SEC EDGAR", "FRED", "yfinance", "WRDS"] },
+    ],
+    keyInsight:
+      "Letting Python compute every number and having the language model only route and word the answer made the numbers checkable. The fact checker could then be strict without being clever.",
+  },
+  {
+    slug: "small-models-real-tools",
+    category: "columbia",
+    title: "Small Models, Real Tools",
+    image: "https://images.unsplash.com/photo-1514443031610-8c063c7a9822?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "A workshop wall of hand tools in black and white (stock photo by Carlos Irineu da Costa on Unsplash)",
+    course: "Natural Language Processing · Columbia University",
+    team: "With Paramveer (data) and Dora (evaluation), mentored by Andrew Tang",
+    statusNote: "Ongoing. Final report due Dec 17, 2026; results are not final yet.",
+    shortDescription:
+      "Fine-tuning 0.5B and 1.5B Qwen2.5 models to call tools, and measuring how data size and data mixing affect tool use and forgetting. I led training.",
+    fullDescription: `Can a small open model learn to call tools reliably? We fine-tuned Qwen2.5 0.5B and 1.5B on tool-calling data and studied three questions: how performance scales with the amount of training data, LoRA versus full fine-tuning, and how much general ability the models forget along the way.
+
+I led training. I wrote our own PyTorch training loop for LoRA and full fine-tuning, and found and fixed a bug where the new tool-call tokens kept untrained embeddings. Final numbers are still being scored, so this page will be updated after the report is in.
+
+The code stays private because the tool-calling dataset is gated for research use only.`,
+    myPart: [
+      "Owned training: our own PyTorch loop for LoRA and full fine-tuning (train_lora.py and the training notebook)",
+      "Found and fixed untrained embeddings for the added tool-call tokens",
+      "Ran the extra seeds, a fixed-step control, the 1.5B repeat, full fine-tuning and the data-mixing runs",
+    ],
+    tags: ["LLM fine-tuning", "LoRA", "PyTorch", "Tool calling"],
+    featured: true,
+    status: "In Progress",
+    year: "Fall 2026",
+    highlights: [
+      "Data-scaling study on Qwen2.5 0.5B and 1.5B for tool calling",
+      "LoRA vs full fine-tuning, and how much general ability each forgets",
+      "Code private: the training data is gated for research use",
+    ],
+    techStack: [
+      { category: "Models", items: ["Qwen2.5 0.5B", "Qwen2.5 1.5B"] },
+      { category: "Training", items: ["PyTorch", "LoRA", "Hugging Face"] },
+    ],
+  },
+  {
+    slug: "yellowgrid",
+    image: "/projects/yellowgrid.jpg",
+    imageAlt: "YellowGrid charts: forecast error by 2024 test month for each model, and Random Forest error by borough and hour",
+    imageFit: "contain",
+    category: "columbia",
+    title: "YellowGrid: NYC Taxi Demand Forecasting",
+    course: "Machine Learning for OR & FE · Columbia University",
+    team: "With Saakshi, Anushka, Praneeth and Dora",
+    statusNote: "Finished Dec 13, 2026.",
+    shortDescription:
+      "Forecasting hourly yellow-taxi demand across 262 NYC zones with six models, plus a plan for moving empty taxis. I built the validation, evaluation and the final notebook.",
+    fullDescription: `YellowGrid forecasts hourly yellow-taxi pickups across all 262 NYC taxi zones and compares six models, from a historical mean to gradient boosting. A random forest cut mean absolute error from about 5.0 to about 3.0 trips per zone-hour: 39% lower on December 2023 and 27% lower on 2024.
+
+The team also built a linear program that repositions empty taxis using the forecasts (Dora's part), and a feature-leakage test (Anushka's).
+
+My part was making the comparison honest: time-ordered validation, the evaluation, two research studies, and putting everything into one notebook that reproduces the report.`,
+    myPart: [
+      "Time-ordered validation with five expanding monthly folds, so no model ever trains on the future",
+      "Evaluation with MAE, RMSE and MASE on December 2023 and on 2024",
+      "Study of pooling Uber and Lyft trips into training (2.4% lower yellow-taxi error) and a training-size study",
+      "Integration into one Colab notebook with 16 tests that reproduces the report within 0.75%, including a test that test labels can't change forecasts",
+    ],
+    tags: ["Forecasting", "Random forest", "Linear programming", "Python"],
+    featured: true,
+    status: "Completed",
+    year: "Fall 2026",
+    highlights: [
+      "Random forest MAE about 3.0 against 5.0 for the historical mean",
+      "39% lower error on December 2023, 27% on 2024",
+      "One notebook, 16 tests, report reproduced within 0.75%",
+    ],
+    techStack: [
+      { category: "Models", items: ["Random forest", "Gradient boosting", "Baselines"] },
+      { category: "Tools", items: ["Python", "pandas", "scikit-learn", "Colab"] },
+    ],
+  },
+  {
+    slug: "ev-charging",
+    image: "/projects/ev-charging.jpg",
+    imageAlt: "The EV charging advisor agent in Google ADK answering when electricity is cheapest and how many EVs need charging",
+    category: "columbia",
+    title: "Price Forecasts for EV Charging",
+    course: "AI for OR & FE · Columbia University",
+    team: "With Sarthak Agrawal",
+    statusNote: "Submitted. Revisions allowed until Dec 18, 2026.",
+    shortDescription:
+      "Forecasting day-ahead electricity prices to schedule EV charging, judged by charging cost rather than forecast error. Built with Sarthak.",
+    fullDescription: `We forecast day-ahead electricity prices to decide when to charge an electric vehicle, and judged models by what matters: how much of the gap between naive charging and perfect-foresight charging they close.
+
+A gradient-boosting model closed 78.3% of that cost gap and a five-seed BiLSTM ensemble closed 77.3%, against a 50% target. Both predict the price's deviation from its 7-day mean, use 20 engineered features, and weight the hours when cars actually charge.
+
+One finding we like: shifting every forecast up by 50 EUR/MWh made the error 4.5 times worse but left charging cost unchanged, because only the ordering of hours matters for scheduling. Daily forecast error and daily cost regret were essentially uncorrelated.
+
+We also built an advisor agent with Google's ADK and Gemini, and tried reinforcement learning; a policy-gradient agent learned to match the simple charge-as-fast-as-possible rule.`,
+    myPart: [
+      "Joint work with Sarthak across the forecasting models, the cost-gap evaluation and the report",
+    ],
+    tags: ["Time series", "Gradient boosting", "BiLSTM", "Agents"],
+    featured: true,
+    status: "Submitted",
+    year: "Fall 2026",
+    highlights: [
+      "Gradient boosting closed 78.3% of the cost gap, BiLSTM ensemble 77.3% (target 50%)",
+      "A +50 EUR/MWh shift: 4.5x worse error, same charging cost",
+      "Advisor agent built with Google ADK and Gemini",
+    ],
+    techStack: [
+      { category: "Models", items: ["Gradient boosting", "BiLSTM ensemble", "Policy gradient"] },
+      { category: "Tools", items: ["Python", "PyTorch", "Google ADK", "Gemini"] },
+    ],
+    keyInsight:
+      "Lower forecast error didn't mean cheaper charging. Scheduling only needs the hours in the right order, so we judged models by cost, not error.",
+  },
+  {
     slug: "llm-generation-control",
+    category: "llm",
     title: "AI Reliability Platform for LLM Evaluation",
     shortDescription:
       "Built a full-stack system to monitor and control LLM generation at the token level, with adaptive instability detection and real-time intervention.",
@@ -90,6 +260,7 @@ Prevents degeneration loops. Improves generation stability in real time by catch
   },
   {
     slug: "drift-aware-fraud-detection",
+    category: "ml-systems",
     title: "Drift-Aware Fraud Detection: ML Lifecycle & Model Governance",
     shortDescription:
       "Built an end-to-end ML system that detects data drift, evaluates model degradation, and governs retraining decisions.",
@@ -110,7 +281,7 @@ Prevents revenue loss from misclassification trade-offs. Candidate models are re
     github: "https://github.com/shubhankartiwari99/drift-aware-fraud-detection",
     link: "https://credit-transaction-anomaly-detectio.vercel.app",
     featured: true,
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwxfHxmaW5hbmNpYWwlMjBkYXRhJTIwZGFzaGJvYXJkJTIwZGFya3xlbnwwfHx8fDE3MDk2NTYwMDB8MA&ixlib=rb-4.1.0&q=85",
+    image: "/projects/fraud-console.jpg",
     status: "Completed",
     year: "Feb 2026 - Jul 2026",
     highlights: [
@@ -148,10 +319,11 @@ Prevents revenue loss from misclassification trade-offs. Candidate models are re
       "Automated retraining triggered by drift with cooldown constraints",
       "Live observability dashboard with shadow vs. production comparison"
     ],
-    demoGif: "https://raw.githubusercontent.com/shubhankartiwari99/drift-aware-fraud-detection/main/demo-fraud-ml.gif"
+    demoGif: "/projects/fraud-console-demo.gif"
   },
   {
     slug: "ai-quality-assurance-financial-services",
+    category: "llm",
     title: "Conservative Auto-Regeneration Policy for AI-Generated Financial Narratives",
     shortDescription:
       "Production validation system for AI-generated outputs in financial services: threshold optimisation, conservative AND escalation policy, priority-scored human review queue, and audit-grade provenance.",
@@ -197,6 +369,7 @@ Prevents silent model degradation by guaranteeing failing narratives are caught 
     ],
   },  {
     slug: "indian-multilingual-llm",
+    category: "llm",
     title: "Indian Desi Multilingual LLM: Training Pipeline",
     shortDescription:
       "End-to-end multilingual LLM training pipeline targeting Hindi/English code-switching. Dataset curation, LoRA fine-tuning, inference evaluation, and deployment packaging across 6 Kaggle notebooks.",
@@ -206,7 +379,7 @@ The goal was to address a real gap: most open-source LLMs handle formal Hindi re
 
 Recognised mid-project that Sarvam AI had advanced significantly in the same space with more compute and a dedicated research team. Rather than continuing a follower project, pivoted toward the more interesting problem hiding inside the work: building rigorous behavioral reliability evaluation infrastructure for open-source LLMs. That pivot evolved into the overarching LLM Inference Systems project, moving from raw training to systemic distribution shaping, guardrails, and audit-grade performance evaluation.`,
     tags: ["Python", "LLM", "NLP", "LoRA", "HuggingFace", "Transformers"],
-    github: "https://github.com/shubhankartiwari99/indian-multilingual-llm",
+    github: "https://github.com/shubhankartiwari99/llm-behavior-evaluation",
     link: "https://www.kaggle.com/code/shubhankartiwari/canonical-dataset-for-indian-desi-multilingual-llm",
     featured: false,
     image: "https://images.pexels.com/photos/17485657/pexels-photo-17485657.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -241,6 +414,7 @@ Recognised mid-project that Sarvam AI had advanced significantly in the same spa
   },
   {
     slug: "song-recommender-system",
+    category: "nlp-cv-data",
     title: "Song Recommender System",
     shortDescription:
       "ML-based workout song recommender using BPM and VADER sentiment analysis. Co-authored research with K-Means clustering on Billboard Top 100 to match songs to exercise intensity.",
@@ -280,12 +454,13 @@ Billboard Top 100 lyrics were extracted via the Genius API, sentiment scores com
   },
   {
     slug: "kaggle-portfolio",
+    category: "nlp-cv-data",
     title: "Kaggle Portfolio",
     shortDescription:
-      "Notebooks Expert rank #2,441 / 59,663 (personal best #707). 34 notebooks, 11 datasets, 3 models, 1 competition entry. 10 bronze medals across ML, DL, NLP, Computer Vision, and regression.",
+      "Notebooks Expert rank #2,724 / 56,582 (personal best #707). 34 notebooks, 11 datasets, 3 models, 1 competition entry. 10 bronze medals across ML, DL, NLP, Computer Vision, and regression.",
     fullDescription: `My Kaggle journey spanning machine learning, deep learning, NLP, and computer vision. Achieved Notebooks Expert status through consistent contributions and community engagement.
 
-Early in my career I pushed notebooks consistently across domains (regression, classification, NLP, CV) and reached a personal best rank of #707. After joining Bank of America in 2022 I shifted focus to production engineering. Returning to active Kaggle work in 2025 alongside the Indian multilingual LLM research, current rank is #2,441 out of 59,663.
+Early in my career I pushed notebooks consistently across domains (regression, classification, NLP, CV) and reached a personal best rank of #707. After joining Bank of America in 2022 I shifted focus to production engineering. Returning to active Kaggle work in 2025 alongside the Indian multilingual LLM research, current rank is #2,724 out of 56,582.
 
 The portfolio includes exploratory data analysis, model implementations, and educational notebooks across the full ML stack. The LLM reliability benchmark research is the most recent published work.`,
     tags: ["Data Science", "ML", "Deep Learning", "NLP", "CV"],
@@ -295,7 +470,7 @@ The portfolio includes exploratory data analysis, model implementations, and edu
     status: "Active",
     year: "2020-Present",
     highlights: [
-      "Notebooks Expert: current rank #2,441 / 59,663 | personal best #707",
+      "Notebooks Expert: current rank #2,724 / 56,582 | personal best #707",
       "34 published notebooks with 10 bronze medals",
       "11 datasets contributed to the community",
       "1 competition entry",
@@ -323,6 +498,7 @@ The portfolio includes exploratory data analysis, model implementations, and edu
   },
   {
     slug: "headlines-text-generation",
+    category: "nlp-cv-data",
     title: "Headlines Text Generation using LSTM",
     shortDescription:
       "Predicted and generated new headlines using NLP and LSTM networks.",
@@ -346,6 +522,7 @@ The model learns sequential patterns in headline text and generates plausible ne
   },
   {
     slug: "trigger-word-detection",
+    category: "nlp-cv-data",
     title: "Trigger Word Detection",
     shortDescription:
       "Speech recognition system that detects the trigger word 'activate' using NLP and plays a chime sound upon detection.",
@@ -369,6 +546,7 @@ This project explores audio signal processing, feature extraction (spectrograms)
   },
   {
     slug: "face-recognition-system",
+    category: "nlp-cv-data",
     title: "Face Recognition System",
     shortDescription:
       "Built a face recognition system using OpenCV in Python to detect faces, eyes, and smiles, identifying individuals with confidence scores.",
@@ -392,6 +570,7 @@ Demonstrates computer vision fundamentals including Haar cascade classifiers, fa
   },
   {
     slug: "estadisticos",
+    category: "nlp-cv-data",
     title: "Estadísticos: Stock Prediction & Classification",
     shortDescription:
       "Predicted Tesla stock prices using ML algorithms with descriptive, prescriptive, and predictive analysis. Also applied classification algorithms to PIMA India Diabetes dataset.",
@@ -423,4 +602,8 @@ export function getProject(slug: string): Project | undefined {
 
 export function getAllProjects(): Project[] {
   return projects;
+}
+
+export function getColumbiaProjects(): Project[] {
+  return projects.filter((p) => p.category === "columbia");
 }

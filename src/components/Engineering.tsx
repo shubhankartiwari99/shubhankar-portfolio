@@ -79,7 +79,7 @@ export default function Engineering() {
                   initial={reveal.initial}
                   whileInView={reveal.whileInView}
                   viewport={reveal.viewport}
-                  transition={{ ...reveal.transition, delay: i * 0.06 }}
+                  transition={{ ...reveal.transition, delay: i * 0.04 }}
                   className="font-body-md p-4 lg:p-5"
                   style={{
                     color: "var(--text-muted)",
