@@ -11,22 +11,10 @@ const milestones = [
     columbia: true,
   },
   {
-    title: "Software Engineer I A · SME",
-    place: "Bank of America",
-    line: "Subject Matter Expert for the backend services behind CashPro Search. Named inventor on a pending patent application.",
-    year: "2024 – 2026",
-  },
-  {
-    title: "Software Engineer I B",
-    place: "Bank of America",
-    line: "Feature work, production support and service reliability on CashPro Search.",
-    year: "2023 – 2024",
-  },
-  {
-    title: "Apprentice",
-    place: "Bank of America",
-    line: "Started on CashPro Search with Java, Spring Boot and Agile delivery.",
-    year: "2022 – 2023",
+    title: "Software Engineer",
+    place: "Bank of America · Hyderabad",
+    line: "Apprentice, then Software Engineer I B, then Software Engineer I A and Subject Matter Expert for the backend services behind CashPro Search. Named inventor on a pending patent application.",
+    year: "2022 – 2026",
   },
   {
     title: "Kaggle Notebooks Expert",
