@@ -119,7 +119,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease }}
-          className="absolute inset-x-0 top-[4%] xl:top-[max(19vh,11.5rem)] flex justify-center z-0"
+          className="absolute inset-x-0 top-[4%] xl:top-[19vh] flex justify-center z-0"
         >
           <span className="hero-name hero-name-fill text-[18.5vw] xl:text-[15.5vw]">SHUBHANKAR</span>
         </motion.div>
@@ -144,7 +144,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease }}
-          className="absolute inset-x-0 top-[4%] xl:top-[max(19vh,11.5rem)] flex justify-center z-20 pointer-events-none"
+          className="absolute inset-x-0 top-[4%] xl:top-[19vh] flex justify-center z-20 pointer-events-none"
         >
           <span className="hero-name hero-name-outline text-[18.5vw] xl:text-[15.5vw]">SHUBHANKAR</span>
         </motion.div>
@@ -153,7 +153,7 @@ export default function Hero() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.9, delay: 0.35, ease }}
-          className="absolute z-20 right-[5%] bottom-[9%] xl:bottom-auto xl:top-[calc(max(19vh,11.5rem)+11.5vw)] xl:right-[8vw]"
+          className="absolute z-20 right-[5%] bottom-[9%] xl:bottom-auto xl:top-[calc(19vh+11.5vw)] xl:right-[8vw]"
         >
           <span className="font-serif-italic gradient-text-emerald text-[15vw] xl:text-[7.5vw] leading-none pr-[0.08em]">
             Tiwari
