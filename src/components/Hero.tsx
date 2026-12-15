@@ -96,6 +96,19 @@ export default function Hero() {
     >
       <h1 className="sr-only">Shubhankar Tiwari</h1>
 
+      {/* Outline for the copy of the name that sits over the photo. Drawn from
+          the letters' filled shape instead of text-stroke, because phone
+          browsers stroke the font's overlapping inner contours and show boxes
+          inside the letters. */}
+      <svg width="0" height="0" className="absolute" aria-hidden focusable="false">
+        <filter id="hero-name-outline" x="-2%" y="-10%" width="104%" height="120%" colorInterpolationFilters="sRGB">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="0.75" result="grown" />
+          <feComposite in="grown" in2="SourceAlpha" operator="out" result="ring" />
+          <feFlood floodColor="#ffffff" floodOpacity="0.28" />
+          <feComposite in2="ring" operator="in" />
+        </filter>
+      </svg>
+
       <div className="absolute inset-0 opacity-50 pointer-events-none" aria-hidden>
         <HeroCanvas />
       </div>

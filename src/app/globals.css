@@ -443,8 +443,9 @@ h2 > .font-serif-italic {
 }
 
 .hero-name-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+  /* Solid letters that the SVG filter in Hero.tsx turns into a thin outline. */
+  color: #fff;
+  filter: url(#hero-name-outline);
 }
 
 .hero-photo {
