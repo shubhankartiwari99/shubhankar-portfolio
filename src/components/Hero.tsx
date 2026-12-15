@@ -100,12 +100,13 @@ export default function Hero() {
         <HeroCanvas />
       </div>
 
-      {/* Pills: top on every size */}
+      {/* Pills: top on every size. On large screens they sit just above the
+          name, tied to its 19vh position so they never overlap the letters. */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease }}
-        className="relative z-30 max-w-[1280px] mx-auto px-5 md:px-8 pt-28 xl:pt-32"
+        className="relative z-30 max-w-[1280px] mx-auto px-5 md:px-8 pt-28 xl:absolute xl:inset-x-0 xl:pt-0 xl:top-[max(5.5rem,calc(19vh-2.75rem))]"
       >
         <Pills />
       </motion.div>
