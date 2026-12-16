@@ -91,16 +91,19 @@ export default function Hero() {
           <Pills />
         </motion.div>
 
-        {/* First and last name at the same size and weight, one per line */}
+        {/* The name: SHUBHANKAR, with Tiwari at about seven tenths of its size,
+            lined up under its right end. Both are no larger than before. */}
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 mt-8 xl:mt-10" aria-hidden>
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease }}
-            className="-ml-[0.08em] text-[12.4vw] md:text-[11.8vw] xl:text-[min(11.6vw,166px)]"
+            className="inline-block -ml-[0.08em] text-[12.4vw] md:text-[11vw] xl:text-[min(10.5vw,150px)]"
           >
-            <div><span className="inline-block hero-name hero-name-solo">SHUBHANKAR</span></div>
-            <div className="mt-[0.06em]"><span className="inline-block hero-name gradient-text-emerald">TIWARI</span></div>
+            <span className="block hero-name hero-name-solo">SHUBHANKAR</span>
+            <div className="text-right text-[0.7em] leading-none -mt-[0.02em] pr-[0.12em]">
+              <span className="inline-block font-serif-italic gradient-text-emerald pr-[0.08em]">Tiwari</span>
+            </div>
           </motion.div>
         </div>
 
