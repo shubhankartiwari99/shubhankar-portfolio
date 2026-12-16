@@ -9,7 +9,7 @@ import { useRecruiterMode } from "./Providers";
 
 const experiences = [
   {
-    title: "Software Engineer I A · SME",
+    title: "Software Engineer 1 A · SME",
     company: "Bank of America",
     period: "Aug 2024 - Jul 2026",
     type: "Backend / Platform Engineering · SME",
@@ -31,7 +31,7 @@ const experiences = [
     patent: true,
   },
   {
-    title: "Software Engineer I B",
+    title: "Software Engineer 1 B",
     company: "Bank of America",
     period: "Apr 2023 - Aug 2024",
     type: "Backend Engineering",
