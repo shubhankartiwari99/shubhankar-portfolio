@@ -62,7 +62,7 @@ export default function Hero() {
     <section
       data-testid="hero-section"
       id="top"
-      className="relative overflow-hidden border-b border-[rgba(255,255,255,0.06)] flex flex-col justify-center md:min-h-[72svh] xl:min-h-[86svh]"
+      className="relative overflow-hidden border-b border-[rgba(255,255,255,0.06)] flex flex-col justify-center min-h-[100svh]"
     >
       <h1 className="sr-only">Shubhankar Tiwari</h1>
 
@@ -70,7 +70,7 @@ export default function Hero() {
         <HeroCanvas />
       </div>
 
-      <div className="relative z-10 w-full pt-28 pb-14 xl:pt-24 xl:pb-16">
+      <div className="relative z-10 w-full pt-24 pb-12">
         {/* Small round photo at the top, with the status pill beside it */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
