@@ -194,8 +194,8 @@ We also built an advisor agent with Google's ADK and Gemini, and tried reinforce
     category: "llm",
     title: "AI Reliability Platform for LLM Evaluation",
     shortDescription:
-      "Built a full-stack system to monitor and control LLM generation at the token level, with adaptive instability detection and real-time intervention.",
-    fullDescription: `Built a full-stack system to monitor and control LLM generation at the token level.
+      "Engineered a full-stack system to monitor and control LLM generation at the token level, with adaptive instability detection and real-time intervention.",
+    fullDescription: `Engineered a full-stack system to monitor and control LLM generation at the token level.
 
 The system tracks entropy during decoding, detects instability patterns such as repetition loops and entropy collapse, and applies corrective actions (temperature adjustment, regeneration).
 
@@ -260,8 +260,8 @@ Prevents degeneration loops. Improves generation stability in real time by catch
     category: "ml-systems",
     title: "Drift-Aware Fraud Detection: ML Lifecycle & Model Governance",
     shortDescription:
-      "Built an end-to-end ML system that detects data drift, evaluates model degradation, and governs retraining decisions.",
-    fullDescription: `Built an end-to-end ML system that detects data drift, evaluates model degradation, and governs retraining decisions.
+      "Designed an end-to-end ML system that detects data drift, evaluates model degradation, and governs retraining decisions.",
+    fullDescription: `Designed an end-to-end ML system that detects data drift, evaluates model degradation, and governs retraining decisions.
 
 The system continuously monitors feature distribution shifts and model performance, triggering retraining when degradation is detected. Candidate models are compared against production before deployment.
 
@@ -499,7 +499,7 @@ The portfolio includes exploratory data analysis, model implementations, and edu
     title: "Headlines Text Generation using LSTM",
     shortDescription:
       "Predicted and generated new headlines using NLP and LSTM networks.",
-    fullDescription: `Built a text generation model using LSTM (Long Short-Term Memory) networks to predict and generate new headlines from a corpus of news data.
+    fullDescription: `Trained a text generation model using LSTM (Long Short-Term Memory) networks to predict and generate new headlines from a corpus of news data.
 
 The model learns sequential patterns in headline text and generates plausible new headlines by predicting the next word in a sequence. Demonstrates understanding of sequence modeling and natural language generation.`,
     tags: ["Python", "NLP", "LSTM", "Deep Learning", "TensorFlow"],
@@ -523,7 +523,7 @@ The model learns sequential patterns in headline text and generates plausible ne
     title: "Trigger Word Detection",
     shortDescription:
       "Speech recognition system that detects the trigger word 'activate' using NLP and plays a chime sound upon detection.",
-    fullDescription: `Built a trigger word detection system using NLP techniques to identify the spoken word "activate" in an audio stream. Upon detection, the system initiates a chime sound, demonstrating real-time speech recognition pipeline design.
+    fullDescription: `Developed a trigger word detection system using NLP techniques to identify the spoken word "activate" in an audio stream. Upon detection, the system initiates a chime sound, demonstrating real-time speech recognition pipeline design.
 
 This project explores audio signal processing, feature extraction (spectrograms), and sequence classification for voice-activated interfaces.`,
     tags: ["Python", "NLP", "Speech Recognition", "Deep Learning"],
@@ -546,8 +546,8 @@ This project explores audio signal processing, feature extraction (spectrograms)
     category: "nlp-cv-data",
     title: "Face Recognition System",
     shortDescription:
-      "Built a face recognition system using OpenCV in Python to detect faces, eyes, and smiles, identifying individuals with confidence scores.",
-    fullDescription: `Built a face recognition system using OpenCV in Python. The system can detect a face and its various parts like eyes and smile. It also identifies the person by name and displays a confidence level in relation to the trained dataset.
+      "Created a face recognition system using OpenCV in Python to detect faces, eyes, and smiles, identifying individuals with confidence scores.",
+    fullDescription: `Created a face recognition system using OpenCV in Python. The system can detect a face and its various parts like eyes and smile. It also identifies the person by name and displays a confidence level in relation to the trained dataset.
 
 Demonstrates computer vision fundamentals including Haar cascade classifiers, face encoding, and real-time video processing.`,
     tags: ["Python", "OpenCV", "Computer Vision", "Deep Learning"],
