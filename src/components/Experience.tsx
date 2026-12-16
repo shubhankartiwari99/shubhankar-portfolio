@@ -53,13 +53,13 @@ const experiences = [
     company: "Bank of America",
     period: "Apr 2022 - Apr 2023",
     type: "Backend Engineering",
-    summary: "Built foundational experience in enterprise software engineering on the CashPro Search platform.",
+    summary: "Gained foundational experience in enterprise software engineering on the CashPro Search platform.",
     narrative: [
-      "Built foundational experience in enterprise software engineering by contributing to the CashPro Search platform using Java, Spring Boot, and Agile delivery practices.",
+      "Gained foundational experience in enterprise software engineering by contributing to the CashPro Search platform using Java, Spring Boot, and Agile delivery practices.",
       "Worked on feature development, defect resolution and production support alongside senior engineers.",
     ],
     bullets: [
-      "Built foundational experience in enterprise software engineering contributing to the CashPro Search platform using Java, Spring Boot, and Agile delivery",
+      "Gained foundational experience in enterprise software engineering contributing to the CashPro Search platform using Java, Spring Boot, and Agile delivery",
       "Worked on feature development, defect resolution and production support alongside senior engineers",
     ],
     tags: ["Java", "Spring Boot", "JUnit", "Microservices", "Agile"],

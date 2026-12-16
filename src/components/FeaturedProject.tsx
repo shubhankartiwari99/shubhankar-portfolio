@@ -62,7 +62,7 @@ export default function FeaturedProject() {
             </h3>
 
             <p className="font-body-lg mb-8 max-w-xl" style={{ color: "var(--text-muted)" }}>
-              {featuredProject?.shortDescription || 'Built a full-stack system to monitor and control LLM generation at the token level.'}
+              {featuredProject?.shortDescription || 'Engineered a full-stack system to monitor and control LLM generation at the token level.'}
             </p>
 
             {/* Feature checklist */}
