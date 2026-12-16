@@ -71,12 +71,23 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 w-full pt-28 pb-16 xl:pt-24 xl:pb-20">
+        {/* Small round photo at the top, with the status pill beside it */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease }}
-          className="max-w-[1280px] mx-auto px-5 md:px-8"
+          className="max-w-[1280px] mx-auto px-5 md:px-8 flex items-center gap-4 md:gap-5"
         >
+          <div className="relative shrink-0 w-[72px] h-[72px] md:w-[88px] md:h-[88px] xl:w-[104px] xl:h-[104px] rounded-full overflow-hidden ring-1 ring-[rgba(255,255,255,0.14)] shadow-[0_0_40px_rgba(127,227,185,0.12)]">
+            <Image
+              src="/profile-black.jpg"
+              alt="Shubhankar Tiwari"
+              fill
+              priority
+              sizes="104px"
+              className="object-cover object-[50%_30%]"
+            />
+          </div>
           <Pills />
         </motion.div>
 
@@ -103,35 +114,16 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Intro on the left, a small portrait on the right. The portrait sits
-            below Tiwari, so it never crosses into the name. */}
-        <div className="max-w-[1280px] mx-auto px-5 md:px-8 mt-8 xl:mt-10 flex flex-col-reverse md:flex-row md:items-end md:justify-between gap-8">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3, ease }}
-            className="max-w-[460px] md:pb-4"
-          >
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.3, ease }}
+          className="max-w-[1280px] mx-auto px-5 md:px-8 mt-10 xl:mt-14"
+        >
+          <div className="max-w-[460px]">
             <Intro />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease }}
-            className="relative self-center md:self-auto shrink-0 aspect-square h-[220px] md:h-[260px] xl:h-[clamp(240px,34vh,340px)] md:mr-[2%] xl:mr-[4vw]"
-            aria-hidden
-          >
-            <Image
-              src="/profile-cutout.webp"
-              alt=""
-              fill
-              priority
-              sizes="(max-width: 768px) 220px, 340px"
-              className="object-contain object-bottom hero-photo"
-            />
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
