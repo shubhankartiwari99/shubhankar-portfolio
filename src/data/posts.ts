@@ -160,7 +160,7 @@ This part of the project doesn't make for a good demo, but every number in the r
     content: `
 For our NLP project at Columbia, we asked whether a small open model can learn to call tools reliably. We fine-tuned Qwen2.5 at 0.5B and 1.5B parameters on tool-calling data, and compared how much data it takes, LoRA against full fine-tuning, and how much general ability the models lose along the way.
 
-I led training, and wrote our own PyTorch training loop for both LoRA and full fine-tuning. This post is about the first problem that loop ran into.
+I ran training, and wrote our own PyTorch training loop for both LoRA and full fine-tuning. This post is about the first problem that loop ran into.
 
 ---
 
