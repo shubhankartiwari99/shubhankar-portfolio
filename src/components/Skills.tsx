@@ -9,12 +9,12 @@ const skillGroups = [
   {
     title: "AI & ML Systems",
     icon: <Cpu size={22} className="text-[var(--primary)]" />,
-    skills: ["Evaluation pipelines", "Control policies", "Drift detection", "Failure-mode metrics", "Shadow deployment"],
+    skills: ["Multi-agent systems", "Fact checking & guardrails", "Red-team testing", "Evaluation pipelines", "Drift detection"],
   },
   {
     title: "Modeling & Deep Learning",
     icon: <Database size={22} className="text-[var(--on-surface-variant)]" />,
-    skills: ["Transformers", "XGBoost", "Probabilistic metrics", "Statistical modeling", "Entropy analysis"],
+    skills: ["LoRA & full fine-tuning", "Time-series forecasting", "Gradient boosting & random forests", "BiLSTM", "Statistical testing"],
   },
   {
     title: "Backend & Infrastructure",
@@ -24,9 +24,10 @@ const skillGroups = [
 ];
 
 const technologies = [
-  { category: "AI & Machine Learning", items: ["Python", "PyTorch", "Transformers", "Scikit-learn", "XGBoost", "Time-series forecasting", "Keras", "OpenCV", "TensorFlow"] },
-  { category: "Agents & LLMs", items: ["LangGraph", "Multi-agent systems", "Tool calling", "LoRA & full fine-tuning", "Hugging Face", "Google ADK", "FastAPI"] },
-  { category: "ML Systems & Reliability", items: ["LLM Evaluation", "AI Reliability", "Model Governance", "Behavioral Testing", "LLM Guardrails", "Prompt Engineering", "PSI & KL Drift"] },
+  { category: "AI & Machine Learning", items: ["Python", "PyTorch", "Transformers", "Scikit-learn", "XGBoost", "Random forests", "Gradient boosting", "BiLSTM", "Keras", "OpenCV", "TensorFlow"] },
+  { category: "Agents & LLMs", items: ["LangGraph", "Multi-agent systems", "Tool calling", "LoRA & full fine-tuning", "PEFT", "Hugging Face", "vLLM", "Google ADK", "Gemini", "FastAPI"] },
+  { category: "Data & Evaluation", items: ["Time-series forecasting", "Time-ordered & walk-forward validation", "McNemar tests", "SEC EDGAR", "FRED", "yfinance", "WRDS", "SQLite"] },
+  { category: "ML Systems & Reliability", items: ["LLM Evaluation", "AI Reliability", "LLM Guardrails", "Red-team testing", "Model Governance", "Behavioral Testing", "Prompt Engineering", "PSI & KL Drift"] },
   { category: "Enterprise Backend", items: ["Java", "Spring Boot", "REST APIs", "SQL", "OpenShift", "Jenkins", "Ansible", "Linux", "JUnit"] },
 ];
 
