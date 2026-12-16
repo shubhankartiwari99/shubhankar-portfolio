@@ -7,13 +7,6 @@ import HeroCanvas from "./HeroCanvas";
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
-const stats = [
-  { key: "yrs", value: "4+ yrs", label: "Backend engineering at Bank of America" },
-  { key: "ms", value: "M.S. AI", label: "Columbia University, Dec 2027" },
-  { key: "kaggle", value: "Top 4.8%", label: "Kaggle Notebooks Expert, #2,724" },
-  { key: "patent", value: "Patent", label: "Named inventor, application pending" },
-];
-
 function Pills() {
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -29,9 +22,8 @@ function Intro() {
   return (
     <div className="space-y-5">
       <p className="font-body-md text-[15px] leading-relaxed text-[var(--on-surface-variant)]">
-        Software engineer, now an AI grad student. Four years on backend services for{" "}
-        <span className="text-white">CashPro Search</span> at Bank of America. This fall at Columbia:{" "}
-        <span className="text-white">LLM agents, tool-calling models and forecasting.</span>
+        Four years of backend engineering at Bank of America, now an{" "}
+        <span className="text-white">AI grad student at Columbia</span>.
       </p>
       <div className="flex flex-wrap items-center gap-2.5">
         <a
@@ -62,19 +54,6 @@ function Intro() {
         </a>
       </div>
     </div>
-  );
-}
-
-function Stats() {
-  return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-5">
-      {stats.map((s) => (
-        <div key={s.key} className="border-t border-[rgba(255,255,255,0.1)] pt-3">
-          <dt className="font-headline-md text-xl text-white">{s.value}</dt>
-          <dd className="font-code-sm text-[11px] leading-snug text-[var(--text-muted)] mt-1">{s.label}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 
@@ -117,7 +96,7 @@ export default function Hero() {
 
       {/* Stage: name, photo, then the name again over the photo */}
       <div
-        className="relative mt-4 h-[clamp(400px,112vw,660px)] xl:absolute xl:inset-0 xl:mt-0 xl:h-auto"
+        className="relative mt-4 h-[clamp(300px,84vw,500px)] xl:absolute xl:inset-0 xl:mt-0 xl:h-auto"
         aria-hidden
       >
         <motion.div
@@ -133,14 +112,14 @@ export default function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.1, ease }}
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[90%] xl:h-[76vh] aspect-square z-10"
+          className="absolute bottom-0 xl:bottom-[14vh] left-1/2 -translate-x-1/2 h-[90%] xl:h-[57vh] aspect-square z-10"
         >
           <Image
             src="/profile-cutout.webp"
             alt=""
             fill
             priority
-            sizes="(max-width: 1280px) 112vw, 76vh"
+            sizes="(max-width: 1280px) 84vw, 57vh"
             className="object-contain object-bottom hero-photo"
           />
         </motion.div>
@@ -168,10 +147,10 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--bg)] to-transparent z-20 pointer-events-none" />
       </div>
 
-      {/* Below the stage on small screens, in the bottom corners on large ones.
+      {/* Below the stage on small screens, in the bottom-left corner on large ones.
           The wrapper itself must not animate: a transform on it would make it the
-          positioning parent of the corner blocks and they would jump on load. */}
-      <div className="relative z-30 max-w-[1280px] mx-auto px-5 md:px-8 pb-14 pt-2 grid gap-10 md:grid-cols-2 xl:block xl:p-0 xl:static">
+          positioning parent of the corner block and it would jump on load. */}
+      <div className="relative z-30 max-w-[1280px] mx-auto px-5 md:px-8 pb-14 pt-2 xl:p-0 xl:static">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -179,14 +158,6 @@ export default function Hero() {
           className="xl:absolute xl:z-30 xl:left-[max(2rem,calc((100vw-1280px)/2+2rem))] xl:bottom-16 xl:w-[340px]"
         >
           <Intro />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.35, ease }}
-          className="xl:absolute xl:z-30 xl:right-[max(2rem,calc((100vw-1280px)/2+2rem))] xl:bottom-16 xl:w-[320px]"
-        >
-          <Stats />
         </motion.div>
       </div>
     </section>
