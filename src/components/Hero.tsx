@@ -91,26 +91,16 @@ export default function Hero() {
           <Pills />
         </motion.div>
 
-        {/* The name, full width, with Tiwari tucked under its right end */}
-        <div className="relative mt-6 xl:mt-10" aria-hidden>
+        {/* First and last name at the same size and weight, one per line */}
+        <div className="max-w-[1280px] mx-auto px-5 md:px-8 mt-8 xl:mt-10" aria-hidden>
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease }}
-            className="flex justify-center"
+            className="-ml-[0.08em] text-[12.4vw] md:text-[11.8vw] xl:text-[min(11.6vw,166px)]"
           >
-            <span className="hero-name hero-name-solo text-[14.2vw]">SHUBHANKAR</span>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.55, delay: 0.25, ease }}
-            className="flex justify-end pr-[6%] xl:pr-[8vw] -mt-[1.2vw]"
-          >
-            <span className="font-serif-italic gradient-text-emerald text-[10vw] xl:text-[7.5vw] leading-none pr-[0.08em]">
-              Tiwari
-            </span>
+            <div><span className="inline-block hero-name hero-name-solo">SHUBHANKAR</span></div>
+            <div className="mt-[0.06em]"><span className="inline-block hero-name gradient-text-emerald">TIWARI</span></div>
           </motion.div>
         </div>
 
