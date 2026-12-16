@@ -14,7 +14,7 @@ const milestones = [
   {
     title: "Software Engineer",
     place: "Bank of America · Hyderabad",
-    line: "Apprentice, then Software Engineer I B, then Software Engineer I A and Subject Matter Expert for the backend services behind CashPro Search. Named inventor on a pending patent application.",
+    line: "Apprentice, then Software Engineer 1 B, then Software Engineer 1 A and Subject Matter Expert for the backend services behind CashPro Search. Named inventor on a pending patent application.",
     year: "2022 – 2026",
   },
   {

@@ -156,8 +156,8 @@ export default function TerminalComponent() {
       case "experience":
         out = (
           <div className="space-y-1 text-xs font-mono text-[var(--on-surface-variant)]">
-            <p><span className="text-[var(--primary)]">2024-2026:</span> Software Engineer I A &bull; SME, CashPro Search</p>
-            <p><span className="text-[var(--primary)]">2023-2024:</span> Software Engineer I B &bull; Backend services</p>
+            <p><span className="text-[var(--primary)]">2024-2026:</span> Software Engineer 1 A &bull; SME, CashPro Search</p>
+            <p><span className="text-[var(--primary)]">2023-2024:</span> Software Engineer 1 B &bull; Backend services</p>
             <p><span className="text-[var(--primary)]">2022-2023:</span> Apprentice &bull; CashPro Search</p>
           </div>
         );
