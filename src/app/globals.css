@@ -448,6 +448,15 @@ h2 > .font-serif-italic {
   color: transparent;
 }
 
+/* The name on its own, with no photo below it: fades less, so the lower
+   half of the letters stays readable. */
+.hero-name-solo {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.7) 55%, rgba(255, 255, 255, 0.32) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .hero-name-outline {
   /* Solid letters that the SVG filter in Hero.tsx turns into a thin outline. */
   color: #fff;

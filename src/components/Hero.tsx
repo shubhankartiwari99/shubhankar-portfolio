@@ -21,11 +21,11 @@ function Pills() {
 function Intro() {
   return (
     <div className="space-y-5">
-      <p className="font-body-md text-[15px] leading-relaxed text-[var(--on-surface-variant)]">
+      <p className="font-body-md text-[15px] md:text-[17px] leading-relaxed text-[var(--on-surface-variant)] text-center">
         Four years of backend engineering at Bank of America, now an{" "}
         <span className="text-white">AI grad student at Columbia</span>.
       </p>
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center justify-center gap-2.5">
         <a
           href="#projects"
           className="font-code-sm inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-medium text-xs hover:bg-[#e6e6e6] transition-all active:scale-95"
@@ -62,102 +62,60 @@ export default function Hero() {
     <section
       data-testid="hero-section"
       id="top"
-      className="relative overflow-hidden border-b border-[rgba(255,255,255,0.06)] xl:min-h-[100svh]"
+      className="relative overflow-hidden border-b border-[rgba(255,255,255,0.06)] flex flex-col justify-center min-h-[100svh]"
     >
       <h1 className="sr-only">Shubhankar Tiwari</h1>
-
-      {/* Outline for the copy of the name that sits over the photo. Drawn from
-          the letters' filled shape instead of text-stroke, because phone
-          browsers stroke the font's overlapping inner contours and show boxes
-          inside the letters. */}
-      <svg width="0" height="0" className="absolute" aria-hidden focusable="false">
-        <filter id="hero-name-outline" x="-2%" y="-10%" width="104%" height="120%" colorInterpolationFilters="sRGB">
-          <feMorphology in="SourceAlpha" operator="dilate" radius="0.75" result="grown" />
-          <feComposite in="grown" in2="SourceAlpha" operator="out" result="ring" />
-          <feFlood floodColor="#ffffff" floodOpacity="0.28" />
-          <feComposite in2="ring" operator="in" />
-        </filter>
-      </svg>
 
       <div className="absolute inset-0 opacity-50 pointer-events-none" aria-hidden>
         <HeroCanvas />
       </div>
 
-      {/* Pills: top on every size. On large screens they sit just above the
-          name, tied to its 19vh position so they never overlap the letters. */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease }}
-        className="relative z-30 max-w-[1280px] mx-auto px-5 md:px-8 pt-28 xl:absolute xl:inset-x-0 xl:pt-0 xl:top-[max(5.5rem,calc(19vh-2.75rem))]"
-      >
-        <Pills />
-      </motion.div>
-
-      {/* Stage: name, photo, then the name again over the photo */}
-      <div
-        className="relative mt-4 h-[clamp(300px,84vw,500px)] xl:absolute xl:inset-0 xl:mt-0 xl:h-auto"
-        aria-hidden
-      >
+      <div className="relative z-10 w-full pt-24 pb-12">
+        {/* Small round photo at the top, with the status pill beside it */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease }}
-          className="absolute inset-x-0 top-[4%] xl:top-[19vh] flex justify-center z-0"
+          transition={{ duration: 0.6, ease }}
+          className="max-w-[1280px] mx-auto px-5 md:px-8 flex flex-wrap items-center justify-center gap-4 md:gap-5"
         >
-          <span className="hero-name hero-name-fill text-[14.2vw]">SHUBHANKAR</span>
+          <div className="relative shrink-0 w-[72px] h-[72px] md:w-[88px] md:h-[88px] xl:w-[104px] xl:h-[104px] rounded-full overflow-hidden ring-1 ring-[rgba(255,255,255,0.14)] shadow-[0_0_40px_rgba(127,227,185,0.12)]">
+            <Image
+              src="/profile-black.jpg"
+              alt="Shubhankar Tiwari"
+              fill
+              priority
+              sizes="104px"
+              className="object-cover object-[50%_30%]"
+            />
+          </div>
+          <Pills />
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.1, ease }}
-          className="absolute bottom-0 xl:bottom-[14vh] left-1/2 -translate-x-1/2 h-[90%] xl:h-[57vh] aspect-square z-10"
-        >
-          <Image
-            src="/profile-cutout.webp"
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 1280px) 84vw, 57vh"
-            className="object-contain object-bottom hero-photo"
-          />
-        </motion.div>
+        {/* The name as one centred unit: Tiwari follows SHUBHANKAR on the same
+            line from tablets up, and sits under it on phones. */}
+        <div className="max-w-[1280px] mx-auto px-5 md:px-8 mt-7 xl:mt-9 text-center" aria-hidden>
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease }}
+            className="inline-flex flex-col md:flex-row items-center md:items-baseline md:gap-[0.22em] text-[12.4vw] md:text-[7.6vw] xl:text-[min(7.4vw,120px)]"
+          >
+            <span className="hero-name hero-name-solo">SHUBHANKAR</span>
+            <span className="font-serif-italic gradient-text-emerald text-[0.72em] leading-none pr-[0.08em] mt-[0.04em] md:mt-0">
+              Tiwari
+            </span>
+          </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease }}
-          className="absolute inset-x-0 top-[4%] xl:top-[19vh] flex justify-center z-20 pointer-events-none"
-        >
-          <span className="hero-name hero-name-outline text-[14.2vw]">SHUBHANKAR</span>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.55, delay: 0.25, ease }}
-          className="absolute z-20 right-[6%] top-[calc(4%+10.5vw)] xl:top-[calc(19vh+10.5vw)] xl:right-[8vw]"
-        >
-          <span className="font-serif-italic gradient-text-emerald text-[10vw] xl:text-[7.5vw] leading-none pr-[0.08em]">
-            Tiwari
-          </span>
-        </motion.div>
-
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--bg)] to-transparent z-20 pointer-events-none" />
-      </div>
-
-      {/* Below the stage on small screens, in the bottom-left corner on large ones.
-          The wrapper itself must not animate: a transform on it would make it the
-          positioning parent of the corner block and it would jump on load. */}
-      <div className="relative z-30 max-w-[1280px] mx-auto px-5 md:px-8 pb-14 pt-2 xl:p-0 xl:static">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3, ease }}
-          className="xl:absolute xl:z-30 xl:left-[max(2rem,calc((100vw-1280px)/2+2rem))] xl:bottom-16 xl:w-[340px]"
+          className="max-w-[1280px] mx-auto px-5 md:px-8 mt-7 xl:mt-9"
         >
-          <Intro />
+          <div className="max-w-[640px] mx-auto">
+            <Intro />
+          </div>
         </motion.div>
       </div>
     </section>
