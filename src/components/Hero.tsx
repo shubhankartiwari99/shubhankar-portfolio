@@ -21,11 +21,11 @@ function Pills() {
 function Intro() {
   return (
     <div className="space-y-5">
-      <p className="font-body-md text-[15px] md:text-[17px] leading-relaxed text-[var(--on-surface-variant)]">
+      <p className="font-body-md text-[15px] md:text-[17px] leading-relaxed text-[var(--on-surface-variant)] text-center">
         Four years of backend engineering at Bank of America, now an{" "}
         <span className="text-white">AI grad student at Columbia</span>.
       </p>
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center justify-center gap-2.5">
         <a
           href="#projects"
           className="font-code-sm inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-medium text-xs hover:bg-[#e6e6e6] transition-all active:scale-95"
@@ -62,7 +62,7 @@ export default function Hero() {
     <section
       data-testid="hero-section"
       id="top"
-      className="relative overflow-hidden border-b border-[rgba(255,255,255,0.06)] flex flex-col justify-center md:min-h-[80svh] xl:min-h-[100svh]"
+      className="relative overflow-hidden border-b border-[rgba(255,255,255,0.06)] flex flex-col justify-center md:min-h-[72svh] xl:min-h-[86svh]"
     >
       <h1 className="sr-only">Shubhankar Tiwari</h1>
 
@@ -70,13 +70,13 @@ export default function Hero() {
         <HeroCanvas />
       </div>
 
-      <div className="relative z-10 w-full pt-28 pb-16 xl:pt-24 xl:pb-20">
+      <div className="relative z-10 w-full pt-28 pb-14 xl:pt-24 xl:pb-16">
         {/* Small round photo at the top, with the status pill beside it */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease }}
-          className="max-w-[1280px] mx-auto px-5 md:px-8 flex items-center gap-4 md:gap-5"
+          className="max-w-[1280px] mx-auto px-5 md:px-8 flex flex-wrap items-center justify-center gap-4 md:gap-5"
         >
           <div className="relative shrink-0 w-[72px] h-[72px] md:w-[88px] md:h-[88px] xl:w-[104px] xl:h-[104px] rounded-full overflow-hidden ring-1 ring-[rgba(255,255,255,0.14)] shadow-[0_0_40px_rgba(127,227,185,0.12)]">
             <Image
@@ -91,19 +91,19 @@ export default function Hero() {
           <Pills />
         </motion.div>
 
-        {/* The name: SHUBHANKAR, with Tiwari at about seven tenths of its size,
-            lined up under its right end. Both are no larger than before. */}
-        <div className="max-w-[1280px] mx-auto px-5 md:px-8 mt-8 xl:mt-10" aria-hidden>
+        {/* The name as one centred unit: Tiwari follows SHUBHANKAR on the same
+            line from tablets up, and sits under it on phones. */}
+        <div className="max-w-[1280px] mx-auto px-5 md:px-8 mt-7 xl:mt-9 text-center" aria-hidden>
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease }}
-            className="inline-block -ml-[0.08em] text-[12.4vw] md:text-[11vw] xl:text-[min(10.5vw,150px)]"
+            className="inline-flex flex-col md:flex-row items-center md:items-baseline md:gap-[0.22em] text-[12.4vw] md:text-[7.6vw] xl:text-[min(7.4vw,120px)]"
           >
-            <span className="block hero-name hero-name-solo">SHUBHANKAR</span>
-            <div className="text-right text-[0.7em] leading-none -mt-[0.02em] pr-[0.12em]">
-              <span className="inline-block font-serif-italic gradient-text-emerald pr-[0.08em]">Tiwari</span>
-            </div>
+            <span className="hero-name hero-name-solo">SHUBHANKAR</span>
+            <span className="font-serif-italic gradient-text-emerald text-[0.72em] leading-none pr-[0.08em] mt-[0.04em] md:mt-0">
+              Tiwari
+            </span>
           </motion.div>
         </div>
 
@@ -111,9 +111,9 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3, ease }}
-          className="max-w-[1280px] mx-auto px-5 md:px-8 mt-10 xl:mt-14"
+          className="max-w-[1280px] mx-auto px-5 md:px-8 mt-7 xl:mt-9"
         >
-          <div className="max-w-[460px]">
+          <div className="max-w-[640px] mx-auto">
             <Intro />
           </div>
         </motion.div>
