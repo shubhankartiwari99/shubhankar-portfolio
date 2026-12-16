@@ -73,7 +73,7 @@ export default function Navigation({ recruiterMode, setRecruiterMode }: Props) {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "py-3 backdrop-blur-xl border-b border-[rgba(255,255,255,0.06)]" : "py-5 bg-transparent"
+        scrolled ? "py-3 bg-[var(--bg)] border-b border-[rgba(255,255,255,0.06)]" : "py-5 bg-transparent"
       }`}
     >
       <div className="max-w-[1280px] mx-auto px-5 md:px-8 flex items-center justify-between">
@@ -195,7 +195,7 @@ export default function Navigation({ recruiterMode, setRecruiterMode }: Props) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden fixed top-[68px] left-0 right-0 backdrop-blur-2xl border-b border-[rgba(255,255,255,0.1)] p-6 space-y-4 shadow-2xl"
+            className="lg:hidden fixed top-[68px] left-0 right-0 bg-[var(--bg)] border-b border-[rgba(255,255,255,0.1)] p-6 space-y-4 shadow-2xl"
           >
             <div className="flex flex-col space-y-3">
               {isHome ? (

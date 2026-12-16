@@ -371,6 +371,12 @@ h1, h2, h3, h4 {
 
 /* ─── Editorial additions ─── */
 /* Word-by-word section headings (see MaskReveal.tsx) */
+/* Even out wrapped heading lines so a short last word, like "AI.", never sits
+   alone on its own line on phones. */
+.word-wrap {
+  text-wrap: balance;
+}
+
 .word-wrap .word {
   display: inline-block;
   opacity: 0;
