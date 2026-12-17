@@ -7,7 +7,7 @@ const milestones = [
   {
     title: "M.S. in Artificial Intelligence",
     place: "Columbia University · Finance & Operations",
-    line: "First semester almost done: four team projects in tool-calling models, agents and forecasting.",
+    line: "First semester: four team projects in tool-calling models, agents and forecasting, all submitted.",
     year: "2026 – 2027",
     columbia: true,
   },

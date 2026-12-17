@@ -146,6 +146,7 @@ export default function TerminalComponent() {
         out = (
           <div className="grid grid-cols-2 gap-2 text-xs font-mono text-[var(--on-surface-variant)]">
             <p>&bull; Investment committee: <span className="text-[var(--primary)]">321 / 324</span> key numbers right (team)</p>
+            <p>&bull; Tool calling: <span className="text-[var(--primary)]">88.8%</span> BFCL non-live at 1.5B (team)</p>
             <p>&bull; YellowGrid: <span className="text-[var(--primary)]">39%</span> lower error than history (team)</p>
             <p>&bull; Fraud model AUC-ROC: <span className="text-[var(--primary)]">0.975</span></p>
             <p>&bull; Kaggle Notebooks: <span className="text-[var(--primary)]">#2,724 / 56,582</span></p>
