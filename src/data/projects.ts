@@ -53,25 +53,27 @@ export const projects: Project[] = [
       "A multi-agent assistant that answers plain-English questions about a stock, ETF or portfolio. Specialist agents work from live market data, fixed rules settle their disagreements, and every number in an answer is checked against the data it came from.",
     fullDescription: `A multi-agent assistant for plain-English questions about a stock, an ETF or a portfolio. A language model routes each question to four specialist agents, Python computes every number from real data sources, fixed rules settle disagreements between the specialists, and a fact checker drops any sentence whose number isn't in the run's tool log.
 
-Every tool call is written to a SQLite log, so each number in an answer can be traced back to the call that produced it. On a 60-question benchmark across three live runs, the system stated 321 of 324 key numbers correctly; a chatbot with no data access stated 4 of 108. The app made zero untraceable claims; the chatbot made 51 out of 51.
+Every tool call is written to a SQLite log, so each number in an answer can be traced back to the call that produced it. On a 60-question benchmark across three live runs, the system stated 321 of 324 key numbers correctly; a chatbot with no data access stated 4 of 108. None of the app's 1,328 numeric claims lacked evidence in its log; all 51 of the chatbot's did.
 
-The idea for the non-LLM baselines and the time-horizon vote came from our course mentor. I built them.`,
+The statistical check on the vote and the non-LLM baselines came out of feedback from our course mentor. I built them.`,
     myPart: [
       "Fact checker: checks every number in an answer against the SQLite tool-call log and drops sentences it can't trace",
       "Market briefer agent",
-      "Conflict rules between specialists, a time-horizon vote, and a statistical check on that vote that halved the technical analyst's weight (25% vs 44%)",
-      "Guardrails and a 69-case red-team set",
+      "Conflict rules between specialists, a time-horizon vote, and a statistical check on that vote. Bullish technical calls were followed by lower 12-month returns than bearish ones (+24.8% vs +44.1%), so the check halved that analyst's weight",
+      "Guardrails and a 69-case red-team set: all 69 pass offline, and 64 of 65 passed against the live model",
+      "The conflict and numeric scoring in the benchmark scorer",
       "Five non-LLM baselines with Anushka, tested walk-forward. None beat always-up, which is why the agents report evidence rather than predictions",
       "WRDS data access inside the app",
     ],
     tags: ["Multi-agent", "LangGraph", "FastAPI", "Python"],
     github: "https://github.com/jaigt/team07-investment-committee",
     featured: true,
-    status: "In Progress",
+    status: "Completed",
+    statusNote: "Final report and code submitted Dec 17, 2026.",
     year: "Fall 2026",
     highlights: [
       "321 of 324 key numbers stated correctly across three live runs; a no-data chatbot got 4 of 108",
-      "0 untraceable claims, against 51 of 51 for the chatbot",
+      "0 of 1,328 numeric claims without evidence in the log, against 51 of 51 for the chatbot",
       "60 of 60 questions routed correctly in each of three runs, 1,028 tests",
     ],
     techStack: [
@@ -89,32 +91,41 @@ The idea for the non-LLM baselines and the time-horizon vote came from our cours
     image: "https://images.unsplash.com/photo-1514443031610-8c063c7a9822?auto=format&fit=crop&w=1200&q=80",
     imageAlt: "A workshop wall of hand tools in black and white (stock photo by Carlos Irineu da Costa on Unsplash)",
     course: "Natural Language Processing · Columbia University",
-    team: "With Paramveer (data) and Dora (evaluation), mentored by Andrew Tang",
+    team: "With Paramveer (data and the main training grid) and Dora (evaluation), mentored by Andrew Tang",
     shortDescription:
-      "Can a small open model learn to call tools reliably? We fine-tuned Qwen2.5 0.5B and 1.5B and measured how data size, LoRA versus full fine-tuning, and data mixing affect tool use and what the models forget.",
-    fullDescription: `Can a small open model learn to call tools reliably? We fine-tuned Qwen2.5 0.5B and 1.5B on tool-calling data and studied three questions: how performance scales with the amount of training data, LoRA versus full fine-tuning, and how much general ability the models forget along the way.
+      "How much data does a small model need to learn tool calling, and what does it forget? A few thousand examples were enough for Qwen2.5 0.5B and 1.5B to match Qwen's own Instruct models on the Berkeley Function Calling Leaderboard.",
+    fullDescription: `Can a small open model learn to call tools reliably? We fine-tuned Qwen2.5 0.5B and 1.5B on tool-calling data and studied three questions: how performance scales with the amount of training data, LoRA versus full fine-tuning, and how much general ability the models forget along the way. Tool calling was scored on the Berkeley Function Calling Leaderboard (BFCL), and forgetting as the change in MMLU and GSM8K accuracy, with paired McNemar tests.
 
-I led training. I wrote our own PyTorch training loop for LoRA and full fine-tuning, and found and fixed a bug where the new tool-call tokens kept untrained embeddings. Final numbers are still being scored, so this page will be updated after the report is in.
+A few thousand examples were enough for both sizes to match Qwen's own Instruct models. The 1.5B trained on 54k examples reached 88.8% on BFCL's non-live tests, against 83.9% for Qwen2.5-1.5B-Instruct and 91.5% for Qwen2.5-7B-Instruct, and it declined correctly on 75.8% of the cases where no tool fits (the 7B: 59.6%).
+
+Forgetting depended on model size. The 0.5B lost up to 5.1 points on MMLU and 17.8 on GSM8K, while the 1.5B kept its MMLU score at every data size and lost GSM8K accuracy significantly only at 54k. Training the 5k set for as many updates as the 20k run gained nothing on BFCL and forgot about as much.
+
+I wrote our PyTorch training loop for LoRA and full fine-tuning, and found and fixed four chat and tool-call token embeddings that had never been trained, which LoRA alone can't update.
 
 The code stays private because the tool-calling dataset is gated for research use only.`,
     myPart: [
-      "Owned training: our own PyTorch loop for LoRA and full fine-tuning (train_lora.py and the training notebook)",
-      "Found and fixed untrained embeddings for the added tool-call tokens",
-      "Ran the extra seeds, a fixed-step control, the 1.5B repeat, full fine-tuning and the data-mixing runs",
+      "Wrote the PyTorch training loop for LoRA and full fine-tuning",
+      "Found and fixed four untrained chat and tool-call token embeddings that stalled our first run (dev loss 0.74 to 0.060)",
+      "Added full fine-tuning and its first learning-rate check",
+      "Trained the pilots, the extra seeds at both sizes, the fixed-step control, and the 5k mixed and general-data-only runs",
     ],
     tags: ["LLM fine-tuning", "LoRA", "PyTorch", "Tool calling"],
     featured: true,
-    status: "In Progress",
+    status: "Completed",
+    statusNote: "Final report and code submitted Dec 17, 2026.",
     year: "Fall 2026",
     highlights: [
-      "Data-scaling study on Qwen2.5 0.5B and 1.5B for tool calling",
-      "LoRA vs full fine-tuning, and how much general ability each forgets",
-      "Code private: the training data is gated for research use",
+      "A few thousand examples matched Qwen's Instruct models on BFCL at both sizes",
+      "1.5B at 54k examples: 88.8% non-live BFCL, within 2.7 points of Qwen2.5-7B-Instruct",
+      "The 0.5B lost up to 17.8 GSM8K points; the 1.5B kept its MMLU score",
     ],
     techStack: [
       { category: "Models", items: ["Qwen2.5 0.5B", "Qwen2.5 1.5B"] },
       { category: "Training", items: ["PyTorch", "LoRA", "Hugging Face"] },
+      { category: "Evaluation", items: ["BFCL", "MMLU", "GSM8K", "vLLM"] },
     ],
+    keyInsight:
+      "A few thousand examples and short training gave the best trade-off. Training longer on the same data made the model forget more without calling tools any better.",
   },
   {
     slug: "yellowgrid",
@@ -175,7 +186,7 @@ We also built an advisor agent with Google's ADK and Gemini, and tried reinforce
     ],
     tags: ["Time series", "Gradient boosting", "BiLSTM", "Agents"],
     featured: true,
-    status: "Submitted",
+    status: "Completed",
     year: "Fall 2026",
     highlights: [
       "Gradient boosting closed 78.3% of the cost gap, BiLSTM ensemble 77.3% (target 50%)",

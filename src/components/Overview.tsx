@@ -33,7 +33,7 @@ const tenets = [
   {
     num: "04",
     title: "Small Models, Real Tools",
-    description: "Fine-tuning 0.5B and 1.5B models to call tools, and measuring what they forget along the way.",
+    description: "Fine-tuned 0.5B and 1.5B models to call tools: a few thousand examples matched Qwen's own Instruct models, and the smaller model forgot far more.",
     icon: <GitBranch size={22} className="text-[var(--on-surface)]" />,
   },
 ];

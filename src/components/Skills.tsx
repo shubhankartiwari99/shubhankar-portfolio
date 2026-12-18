@@ -112,7 +112,7 @@ export default function Skills() {
                 <span className="font-label-caps text-xs">Now and next</span>
               </div>
               <p className="font-body-md text-sm text-[var(--on-surface-variant)] leading-relaxed">
-                Right now at Columbia I&apos;m fine-tuning small models to call tools, building agents that check their own numbers, and forecasting demand and prices. Next comes an industry capstone and AI in finance this spring, and I&apos;m looking for a Summer 2027 role building ML systems.
+                This semester at Columbia I fine-tuned small models to call tools, built agents that check their own numbers, and forecast demand and prices. Next comes an industry capstone and AI in finance this spring, and I&apos;m looking for a Summer 2027 role building ML systems.
               </p>
             </div>
           </div>
