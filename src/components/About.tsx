@@ -61,10 +61,19 @@ export default function About() {
             ) : (
               <div className="p-6 sm:p-8 rounded-2xl glass-panel border-[rgba(255,255,255,0.08)] h-full flex flex-col justify-center space-y-4 font-body-lg text-xs sm:text-sm md:text-base text-[var(--on-surface-variant)] leading-relaxed">
                 <p>
-                  I spent four years at Bank of America building and maintaining backend services for CashPro Search, part of the bank&apos;s digital banking platform for corporate clients. I picked up multiple Global Recognition Awards and got involved in AI initiatives there, and learned the ML side on my own: an LLM evaluation platform, a drift-aware fraud pipeline and Kaggle notebooks.
+                  I&apos;m doing my M.S. in Artificial Intelligence at Columbia, after four years as a software engineer at Bank of America. Right now I&apos;m looking for a Summer 2027 internship where I can build LLM and agent systems, ideally in finance.
                 </p>
                 <p>
-                  Now I&apos;m doing an M.S. in Artificial Intelligence at Columbia (Finance &amp; Operations concentration). This semester that meant four team projects: fine-tuning small models to call tools, building agents for an AI investment committee, and forecasting NYC taxi demand and electricity prices.
+                  At Bank of America I worked on backend services for CashPro in Java and Spring Boot. Near the end I led AI adoption for my team, and I&apos;m a named inventor on a pending patent application for AI in financial services. I also picked up a few Global Recognition Awards along the way.
+                </p>
+                <p>
+                  Columbia has been about going deeper on the AI side. In Fall 2026 I built the fact-checking and market-briefing agents for an AI investment committee, which got 321 of 324 key figures right while a plain chatbot managed 4 of 108. In NLP, our team fine-tuned Qwen2.5 for tool calling, and the 1.5B model ended up beating Qwen&apos;s own 1.5B Instruct on BFCL non-live. I also handled validation and evaluation for a taxi demand forecasting project across 262 NYC zones.
+                </p>
+                <p>
+                  Day to day I work in Python, PyTorch, Hugging Face, LangGraph and FastAPI. I was a Technical Fellow in the Columbia AI Alignment Club and I&apos;m a Kaggle Notebooks Expert.
+                </p>
+                <p>
+                  If you&apos;re hiring for AI or ML engineering roles, especially in fintech, I&apos;d like to hear from you.
                 </p>
               </div>
             )}
