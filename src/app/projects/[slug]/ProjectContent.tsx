@@ -132,7 +132,7 @@ export default function ProjectContent({ project }: Props) {
           </div>
         </motion.div>
 
-        {/* Coursework: course, team, status and my part */}
+        {/* Coursework (or a solo project): course, team, status and my part */}
         {project.course && (
           <motion.section
             initial={{ opacity: 0, y: 20 }}
@@ -142,7 +142,7 @@ export default function ProjectContent({ project }: Props) {
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-sm">
               <div>
-                <p className="font-code-sm text-[11px] text-[var(--text-muted)] mb-1">Course</p>
+                <p className="font-code-sm text-[11px] text-[var(--text-muted)] mb-1">{project.solo ? "Project" : "Course"}</p>
                 <p className="text-[var(--on-surface)]">{project.course}</p>
               </div>
               {project.team && (

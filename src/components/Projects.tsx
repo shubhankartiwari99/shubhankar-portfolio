@@ -95,7 +95,9 @@ export default function Projects() {
               whileInView={cardReveal.whileInView}
               viewport={cardReveal.viewport}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: idx * 0.08 }}
-              className="relative rounded-3xl glass-panel overflow-hidden flex flex-col group"
+              className={`relative rounded-3xl glass-panel overflow-hidden flex flex-col group ${
+                columbiaProjects.length % 2 === 1 && idx === columbiaProjects.length - 1 ? "md:col-span-2" : ""
+              }`}
             >
               <div className="relative w-full h-44 overflow-hidden border-b border-[rgba(255,255,255,0.06)]">
                 <ProjectCover project={project} sizes="(max-width: 768px) 100vw, 50vw" />

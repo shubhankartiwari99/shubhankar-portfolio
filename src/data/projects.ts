@@ -25,6 +25,8 @@ export interface Project {
   team?: string;
   myPart?: string[];
   statusNote?: string;
+  /** Solo project: no team, shown with a "Project" label instead of "Course". */
+  solo?: boolean;
   year: string;
   highlights: string[];
   techStack: {
@@ -199,6 +201,34 @@ We also built an advisor agent with Google's ADK and Gemini, and tried reinforce
     ],
     keyInsight:
       "Lower forecast error didn't mean cheaper charging. Scheduling only needs the hours in the right order, so we judged models by cost, not error.",
+  },
+  {
+    slug: "ai-trading-desk",
+    category: "columbia",
+    solo: true,
+    title: "AI Trading Desk: does an LLM-driven desk beat equal weight once you test it honestly?",
+    course: "Solo project · builds on Fall 2026 coursework",
+    shortDescription:
+      "A solo project that takes ideas from my Fall 2026 coursework (small fine-tuned LLMs, finance agents, forecasting feeding an optimizer) and joins them into one desk on real data. Then it asks whether any of it earns its keep.",
+    fullDescription: `The test: 20 large US stocks, with real SEC 8-K filings and prices from 2012 to 2025. Every layer is compared with equal weight, SPY and momentum after 5 bps costs. All choices were made on pre-2023 data, and 2023-25 was run once, at the end.
+
+The answer: no layer beat equal weight in 2023-25. The filing signals matched it at best (Sharpe 1.16 vs 1.14, within luck). The risk-limited optimizer fell behind (0.49), the agents' vetoes did no better than random ones, and SPY beat everything (1.41).
+
+Why it holds up: trades happen only the day after a filing, every stage passes a look-ahead check, random vetoes serve as a control, and one command rebuilds every number from cache with no model calls.
+
+The layers: a local 7B LLM labels each filing's guidance, tone and new risks. LightGBM forecasts next month's returns, walk-forward. An optimizer sizes positions under limits. Analyst, fact-checker and risk agents review the largest trades.`,
+    tags: ["Python", "Ollama", "LightGBM", "cvxpy", "LangGraph", "Streamlit"],
+    featured: true,
+    status: "Completed",
+    year: "Dec 2026",
+    highlights: [
+      "No layer beat equal weight in 2023-25 after costs",
+      "Filing signals matched it at best: Sharpe 1.16 vs 1.14, within luck",
+      "The agents' vetoes did no better than random ones, and SPY beat everything (1.41)",
+    ],
+    techStack: [
+      { category: "Stack", items: ["Python", "Ollama", "LightGBM", "cvxpy", "LangGraph", "Streamlit"] },
+    ],
   },
   {
     slug: "llm-generation-control",

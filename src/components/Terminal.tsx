@@ -128,6 +128,7 @@ export default function TerminalComponent() {
             <p><Link href="/projects/small-models-real-tools" className="text-[var(--primary)]">small-models-real-tools</Link> &bull; NLP, fine-tuning small models to call tools</p>
             <p><Link href="/projects/yellowgrid" className="text-[var(--primary)]">yellowgrid</Link> &bull; ML for OR &amp; FE, NYC taxi demand forecasting</p>
             <p><Link href="/projects/ev-charging" className="text-[var(--primary)]">ev-charging</Link> &bull; AI for OR &amp; FE, price forecasts for EV charging</p>
+            <p><Link href="/projects/ai-trading-desk" className="text-[var(--primary)]">ai-trading-desk</Link> &bull; Solo, an LLM-driven research desk tested against equal weight</p>
           </div>
         );
         break;
